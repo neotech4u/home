@@ -88,6 +88,93 @@
         return 'status-unspecified';
     }
 
+    function escapeCalendarText(value) {
+        return value
+            .replace(/\\/g, '\\\\')
+            .replace(/\r\n|\r|\n/g, '\\n')
+            .replace(/,/g, '\\,')
+            .replace(/;/g, '\\;');
+    }
+
+    function formatCalendarDate(date) {
+        return dateKey(date).replace(/-/g, '');
+    }
+
+    function createGoogleCalendarLink(event) {
+        const endDate = new Date(event.date);
+        endDate.setDate(endDate.getDate() + 1);
+        const parameters = new URLSearchParams({
+            action: 'TEMPLATE',
+            text: event.activity,
+            dates: formatCalendarDate(event.date) + '/' + formatCalendarDate(endDate),
+            details: scheduleTitle + '\nStatus: ' + event.status
+        });
+        const link = createElement('a', 'calendar-google-link', 'Add to Google Calendar');
+        link.href = 'https://calendar.google.com/calendar/render?' + parameters.toString();
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        return link;
+    }
+
+    function foldCalendarLine(line, encoder) {
+        let folded = '';
+        let byteLength = 0;
+
+        Array.from(line).forEach(function (character) {
+            const characterLength = encoder.encode(character).length;
+            if (byteLength + characterLength > 75) {
+                folded += '\r\n ';
+                byteLength = 1;
+            }
+            folded += character;
+            byteLength += characterLength;
+        });
+
+        return folded;
+    }
+
+    function downloadCalendar() {
+        const encoder = new TextEncoder();
+        const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        const lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//PET Engineering College//Civil Engineering Department Calendar//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'X-WR-CALNAME:' + escapeCalendarText(scheduleTitle)
+        ];
+
+        events.forEach(function (event, index) {
+            const endDate = new Date(event.date);
+            endDate.setDate(endDate.getDate() + 1);
+            lines.push(
+                'BEGIN:VEVENT',
+                'UID:' + dateKey(event.date) + '-' + (index + 1) + '@petengg.ac.in',
+                'DTSTAMP:' + timestamp,
+                'DTSTART;VALUE=DATE:' + formatCalendarDate(event.date),
+                'DTEND;VALUE=DATE:' + formatCalendarDate(endDate),
+                'SUMMARY:' + escapeCalendarText(event.activity),
+                'DESCRIPTION:' + escapeCalendarText(scheduleTitle + '\nStatus: ' + event.status),
+                'END:VEVENT'
+            );
+        });
+        lines.push('END:VCALENDAR');
+
+        const calendarText = lines.map(function (line) {
+            return foldCalendarLine(line, encoder);
+        }).join('\r\n') + '\r\n';
+        const file = new Blob([calendarText], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(file);
+        const link = createElement('a');
+        link.href = url;
+        link.download = 'petec-civil-department-calendar-2026-27.ics';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
     function renderPreview() {
         const preview = document.querySelector('[data-calendar-preview-list]');
         if (!preview) {
@@ -172,7 +259,8 @@
                 const item = createElement('article', 'agenda-event');
                 item.append(
                     createElement('h3', 'agenda-event-title', event.activity),
-                    createElement('span', 'status-pill ' + statusClass(event.status), event.status)
+                    createElement('span', 'status-pill ' + statusClass(event.status), event.status),
+                    createGoogleCalendarLink(event)
                 );
                 eventList.append(item);
             });
@@ -244,6 +332,7 @@
 
         root.querySelector('[data-calendar-previous]').addEventListener('click', function () { moveMonth(-1); });
         root.querySelector('[data-calendar-next]').addEventListener('click', function () { moveMonth(1); });
+        root.querySelector('[data-calendar-download]').addEventListener('click', downloadCalendar);
         root.querySelector('[data-calendar-today]').addEventListener('click', function () {
             const now = new Date();
             selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());

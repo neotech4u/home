@@ -14,7 +14,6 @@
         { href: "faceatp.html", label: "FACEAT&P Chapter" },
         { href: "civiliic.html", label: "Innovation Cell (IIC)" },
         { href: "livic.html", label: "Civerse 2025 Release" },
-        { href: "trail.html", label: "Civerse 2025 Experience" },
     ];
 
     const currentPage = window.location.pathname.split("/").pop() || "index.html";

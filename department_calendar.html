@@ -73,6 +73,8 @@
         .agenda-event { padding: 14px; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 7px; background: #fbfcfd; }
         .agenda-event-title { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.5; }
         .status-pill { display: inline-block; margin-top: 10px; padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+        .calendar-google-link { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; margin-top: 10px; padding: 7px 10px; border: 1px solid #c8d8e6; border-radius: 6px; background: var(--blue-light); color: var(--blue); font-size: 11px; font-weight: 700; text-decoration: none; }
+        .calendar-google-link:hover { border-color: var(--blue); background: #dceaf6; }
         .status-scheduled { background: #e8f2e9; color: #315d3b; }
         .status-in-progress { background: #fff3d8; color: #7e5a10; }
         .status-unspecified { background: #edf0f3; color: #536170; }
@@ -111,6 +113,7 @@
         @media print {
             body { background: #fff; }
             .site-nav, .toolbar-actions, .month-controls, .site-footer { display: none !important; }
+            .calendar-google-link { display: none; }
             .page-header { padding: 20px; border-bottom-width: 2px; print-color-adjust: exact; }
             .main-content { width: 100%; margin: 18px 0; }
             .calendar-layout { grid-template-columns: 1.2fr .8fr; gap: 10px; }
@@ -170,6 +173,7 @@
                     </div>
                     <div class="toolbar-actions">
                         <button data-calendar-today type="button" class="control-button">Today</button>
+                        <button data-calendar-download type="button" class="control-button">Download .ics</button>
                         <button data-calendar-print type="button" class="control-button">Print calendar</button>
                     </div>
                 </div>
@@ -193,7 +197,7 @@
                 <div data-selected-events class="agenda-events"></div>
             </aside>
         </section>
-        <p class="calendar-note">Dates and activity statuses are shown as listed in the department’s 2026–2027 even-semester calendar. Select a date to view its planned activities.</p>
+        <p class="calendar-note">Dates and activity statuses are shown as listed in the department’s 2026–2027 even-semester calendar. Add individual activities to Google Calendar, or download the .ics file to import the full schedule into Google Calendar, Apple Calendar, Outlook, or another compatible app.</p>
     </main>
 
     <footer class="site-footer">
