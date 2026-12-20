@@ -1,5 +1,49 @@
 (function () {
-    const sheetUrl = 'https://docs.google.com/spreadsheets/d/1scIcmvvHltwUOo3VOoR3NVLLsUvw5_jKIqxq6vvhEBs/export?format=csv&gid=942999418';
+    const scheduleTitle = 'Department Academic Calendar 2026–2027 (Even Semester)';
+    const events = [
+        { date: '2026-12-21', activity: 'Commencement of classes and issue of course materials', status: 'Scheduled' },
+        { date: '2026-12-21', activity: 'Activation of Google Classroom', status: 'Scheduled' },
+        { date: '2026-12-21', activity: 'Class committee meeting I', status: 'Scheduled' },
+        { date: '2026-12-30', activity: 'Department Startup Activities review meeting', status: 'Scheduled' },
+        { date: '2026-12-30', activity: 'Zeroth Review', status: 'Scheduled' },
+        { date: '2027-01-04', activity: 'Five days workshop on Revit Architecture for Autodesk Design competition', status: 'Scheduled' },
+        { date: '2027-01-06', activity: 'Submission of students counseling– I Reports to HOD', status: 'Scheduled' },
+        { date: '2027-01-08', activity: 'Unit 1 completion and Unit Test Result Analysis meeting', status: 'Scheduled' },
+        { date: '2027-01-18', activity: 'Internship - Jointly organizing with FACEAT&P', status: 'In Progress' },
+        { date: '2027-01-18', activity: 'Submission of Internal Assessment I question paper with answer key', status: 'Scheduled' },
+        { date: '2027-01-20', activity: 'Five days workshop on Nemetschek software', status: 'Scheduled' },
+        { date: '2027-01-26', activity: 'Unit 2 completion and Test result Analysis meeting', status: 'Scheduled' },
+        { date: '2027-02-05', activity: 'IAT I Registration form submission', status: 'Scheduled' },
+        { date: '2027-02-08', activity: 'Final Year Review I', status: 'Status not provided' },
+        { date: '2027-02-11', activity: 'Commencement of IAT Examination I', status: 'Scheduled' },
+        { date: '2027-02-22', activity: 'Retest/Improvement Test for IAT1', status: 'Scheduled' },
+        { date: '2027-02-24', activity: 'Design Hackathon', status: 'Scheduled' },
+        { date: '2027-02-26', activity: 'Submission of Log Books & Course content File', status: 'Scheduled' },
+        { date: '2027-02-26', activity: 'Unit 3 completion and Test result Analysis', status: 'Scheduled' },
+        { date: '2027-03-01', activity: 'Class committee Meeting 2', status: 'Scheduled' },
+        { date: '2027-03-02', activity: 'Internal Assessment Test–I result analysis meeting', status: 'Scheduled' },
+        { date: '2027-03-05', activity: 'Submission of students counseling– II Reports to HOD', status: 'Scheduled' },
+        { date: '2027-03-10', activity: 'Technical Seminar', status: 'Scheduled' },
+        { date: '2027-03-15', activity: 'Unit 4 completion and Test result Analysis & Final Year Review', status: 'Scheduled' },
+        { date: '2027-03-31', activity: 'Alumni talk', status: 'Scheduled' },
+        { date: '2027-03-31', activity: 'Submission of Internal Assessment II question paper with answer key', status: 'Scheduled' },
+        { date: '2027-03-31', activity: 'Submission of students counseling– III Reports to HOD', status: 'Scheduled' },
+        { date: '2027-04-06', activity: 'Unit 5 completion and Test result Analysis', status: 'Scheduled' },
+        { date: '2027-04-06', activity: 'Class committee meeting 3', status: 'Scheduled' },
+        { date: '2027-04-07', activity: 'Civil Conclave', status: 'Scheduled' },
+        { date: '2027-04-08', activity: 'Commencement of IAT2 & Final Year Review', status: 'Scheduled' },
+        { date: '2027-04-19', activity: 'Retest/Improvement Test for IAT II', status: 'Scheduled' },
+        { date: '2027-04-20', activity: 'Internal Assessment Test–II Result analysis meeting', status: 'Scheduled' },
+        { date: '2027-04-26', activity: 'Model Lab Examination', status: 'Scheduled' },
+        { date: '2027-04-29', activity: 'Submission of Log Books & Course content File', status: 'Scheduled' },
+        { date: '2027-04-30', activity: 'Last working day', status: 'Scheduled' },
+        { date: '2027-05-03', activity: 'Commencement of End Semester Examination', status: 'Scheduled' }
+    ].map(function (event) {
+        const parts = event.date.split('-').map(Number);
+        event.date = new Date(parts[0], parts[1] - 1, parts[2]);
+        return event;
+    });
+
     const dateFormatter = new Intl.DateTimeFormat('en-IN', {
         day: 'numeric',
         month: 'short',
@@ -15,134 +59,6 @@
         month: 'long',
         year: 'numeric'
     });
-
-    function parseCsv(text) {
-        const rows = [];
-        let row = [];
-        let field = '';
-        let inQuotes = false;
-
-        text = text.replace(/^\uFEFF/, '');
-
-        for (let i = 0; i < text.length; i += 1) {
-            const character = text[i];
-
-            if (character === '"') {
-                if (inQuotes && text[i + 1] === '"') {
-                    field += '"';
-                    i += 1;
-                } else {
-                    inQuotes = !inQuotes;
-                }
-            } else if (character === ',' && !inQuotes) {
-                row.push(field);
-                field = '';
-            } else if ((character === '\n' || character === '\r') && !inQuotes) {
-                if (character === '\r' && text[i + 1] === '\n') {
-                    i += 1;
-                }
-                row.push(field);
-                if (row.some(function (value) { return value.trim(); })) {
-                    rows.push(row);
-                }
-                row = [];
-                field = '';
-            } else {
-                field += character;
-            }
-        }
-
-        row.push(field);
-        if (row.some(function (value) { return value.trim(); })) {
-            rows.push(row);
-        }
-
-        return rows;
-    }
-
-    function parseDate(value) {
-        const match = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-        if (!match) {
-            return null;
-        }
-
-        const day = Number(match[1]);
-        const month = Number(match[2]) - 1;
-        let year = Number(match[3]);
-        if (year < 100) {
-            year += 2000;
-        }
-
-        const date = new Date(year, month, day);
-        if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
-            return null;
-        }
-        return date;
-    }
-
-    function readSchedule(csv) {
-        const rows = parseCsv(csv);
-        const headerIndex = rows.findIndex(function (row) {
-            return row.some(function (value) {
-                return value.trim().toLowerCase() === 'planned activity';
-            });
-        });
-
-        if (headerIndex < 0) {
-            throw new Error('The schedule sheet does not contain a Planned Activity column.');
-        }
-
-        const headers = rows[headerIndex].map(function (value) { return value.trim().toLowerCase(); });
-        const serialColumn = headers.indexOf('s no');
-        const dateColumn = headers.indexOf('date');
-        const activityColumn = headers.indexOf('planned activity');
-        const statusColumn = headers.indexOf('status');
-        if (dateColumn < 0 || activityColumn < 0 || statusColumn < 0) {
-            throw new Error('The schedule sheet is missing a required Date, Planned Activity, or Status column.');
-        }
-
-        const events = rows.slice(headerIndex + 1).reduce(function (result, values) {
-            if (serialColumn >= 0 && !/^\d+$/.test((values[serialColumn] || '').trim())) {
-                return result;
-            }
-
-            const activity = (values[activityColumn] || '').trim();
-            if (!activity) {
-                return result;
-            }
-
-            const dateText = (values[dateColumn] || '').trim();
-            const date = parseDate(dateText);
-            if (!date) {
-                throw new Error('Could not read the schedule date "' + dateText + '" for "' + activity + '".');
-            }
-
-            result.push({
-                date: date,
-                activity: activity,
-                status: (values[statusColumn] || '').trim() || 'Status not provided'
-            });
-            return result;
-        }, []);
-
-        if (!events.length) {
-            throw new Error('No planned activities were found in the schedule sheet.');
-        }
-
-        events.sort(function (left, right) { return left.date - right.date; });
-        const titleRow = rows.find(function (row) {
-            return row.some(function (value) {
-                return value.toLowerCase().includes('department academic calendar');
-            });
-        });
-
-        return {
-            title: titleRow ? titleRow.find(function (value) {
-                return value.toLowerCase().includes('department academic calendar');
-            }).trim() : 'Department Academic Calendar',
-            events: events
-        };
-    }
 
     function dateKey(date) {
         return date.getFullYear() + '-' +
@@ -164,73 +80,71 @@
     function statusClass(status) {
         const normalized = status.toLowerCase();
         if (normalized.includes('progress')) {
-            return 'bg-amber-100 text-amber-800';
-        }
-        if (normalized.includes('complete') || normalized.includes('done')) {
-            return 'bg-emerald-100 text-emerald-800';
+            return 'status-in-progress';
         }
         if (normalized.includes('scheduled')) {
-            return 'bg-blue-100 text-blue-800';
+            return 'status-scheduled';
         }
-        return 'bg-slate-100 text-slate-600';
+        return 'status-unspecified';
     }
 
-    function renderPreview(events, title) {
+    function renderPreview() {
         const preview = document.querySelector('[data-calendar-preview-list]');
         if (!preview) {
             return;
         }
 
-        const titleElement = document.querySelector('[data-calendar-preview-title]');
-        if (titleElement) {
-            titleElement.textContent = title;
-        }
-
+        const title = document.querySelector('[data-calendar-preview-title]');
         const status = document.querySelector('[data-calendar-preview-status]');
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         const upcoming = events.filter(function (event) { return event.date >= today; }).slice(0, 3);
 
+        if (title) {
+            title.textContent = scheduleTitle;
+        }
         preview.replaceChildren();
+
         if (!upcoming.length) {
             if (status) {
-                status.textContent = 'No upcoming activities are listed in the schedule.';
+                status.textContent = 'No upcoming activities are listed in this calendar.';
             }
             return;
         }
-
         if (status) {
-            status.textContent = 'Upcoming planned activities, updated from the department schedule.';
+            status.textContent = 'Upcoming planned activities for the even semester.';
         }
 
         upcoming.forEach(function (event) {
-            const item = createElement('li', 'bg-slate-50 border border-slate-200 rounded-2xl p-5');
-            const date = createElement('p', 'text-blue-700 font-black uppercase tracking-widest text-[10px]', dateFormatter.format(event.date));
-            const activity = createElement('h3', 'text-[#002147] font-bold leading-snug mt-2', event.activity);
-            const eventStatus = createElement('span', 'inline-flex mt-4 px-3 py-1 rounded-full text-[10px] font-bold ' + statusClass(event.status), event.status);
-            item.append(date, activity, eventStatus);
+            const item = createElement('li', 'dept-calendar-item');
+            item.append(
+                createElement('p', 'dept-calendar-date', dateFormatter.format(event.date)),
+                createElement('h3', 'dept-calendar-activity', event.activity),
+                createElement('span', 'dept-calendar-badge ' + statusClass(event.status), event.status)
+            );
             preview.append(item);
         });
     }
 
-    function renderCalendar(events, title) {
+    function renderCalendar() {
         const root = document.querySelector('[data-department-calendar]');
         if (!root) {
             return;
         }
 
-        const titleElement = document.querySelector('[data-calendar-title]');
-        if (titleElement) {
-            titleElement.textContent = title;
+        const title = document.querySelector('[data-calendar-title]');
+        if (title) {
+            title.textContent = scheduleTitle;
         }
 
         const grid = root.querySelector('[data-calendar-grid]');
         const monthLabel = root.querySelector('[data-calendar-month]');
         const selectedLabel = root.querySelector('[data-selected-date]');
+        const eventCount = root.querySelector('[data-selected-count]');
         const eventList = root.querySelector('[data-selected-events]');
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        const initialEvent = events.find(function (event) { return event.date >= today; }) || events[0];
+        const initialEvent = events.find(function (event) { return event.date >= today; }) || events[events.length - 1];
         let selectedDate = new Date(initialEvent.date);
         let visibleMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
         const eventsByDate = new Map();
@@ -244,19 +158,22 @@
         });
 
         function renderSelectedEvents() {
-            selectedLabel.textContent = longDateFormatter.format(selectedDate);
-            eventList.replaceChildren();
             const selectedEvents = eventsByDate.get(dateKey(selectedDate)) || [];
+            selectedLabel.textContent = longDateFormatter.format(selectedDate);
+            eventCount.textContent = selectedEvents.length + (selectedEvents.length === 1 ? ' planned activity' : ' planned activities');
+            eventList.replaceChildren();
+
             if (!selectedEvents.length) {
-                eventList.append(createElement('p', 'text-sm text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-5', 'No activities are listed for this date.'));
+                eventList.append(createElement('p', 'calendar-empty', 'No activities are scheduled for this date.'));
                 return;
             }
 
             selectedEvents.forEach(function (event) {
-                const item = createElement('article', 'border border-slate-200 rounded-2xl p-5');
-                const activity = createElement('h4', 'text-[#002147] font-bold leading-snug', event.activity);
-                const status = createElement('span', 'inline-flex mt-4 px-3 py-1 rounded-full text-[10px] font-bold ' + statusClass(event.status), event.status);
-                item.append(activity, status);
+                const item = createElement('article', 'agenda-event');
+                item.append(
+                    createElement('h3', 'agenda-event-title', event.activity),
+                    createElement('span', 'status-pill ' + statusClass(event.status), event.status)
+                );
                 eventList.append(item);
             });
         }
@@ -280,49 +197,53 @@
 
                 const date = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), dayNumber);
                 const dayEvents = eventsByDate.get(dateKey(date)) || [];
-                const isSelected = dateKey(date) === dateKey(selectedDate);
+                const selected = dateKey(date) === dateKey(selectedDate);
                 const isToday = dateKey(date) === dateKey(today);
                 const classes = ['calendar-day'];
+
                 if (dayEvents.length) {
                     classes.push('has-events');
                 }
-                if (isSelected) {
-                    classes.push('selected');
+                if (selected) {
+                    classes.push('is-selected');
                 }
                 if (isToday) {
-                    classes.push('today');
+                    classes.push('is-today');
                 }
 
                 const button = createElement('button', classes.join(' '));
                 button.type = 'button';
                 button.setAttribute('role', 'gridcell');
-                button.setAttribute('aria-pressed', String(isSelected));
+                button.setAttribute('aria-pressed', String(selected));
                 button.setAttribute('aria-label', longDateFormatter.format(date) + ', ' + dayEvents.length + (dayEvents.length === 1 ? ' activity' : ' activities'));
+                button.dataset.date = dateKey(date);
                 button.append(createElement('span', 'calendar-day-number', String(dayNumber)));
                 if (dayEvents.length) {
-                    button.append(createElement('span', 'calendar-day-count', String(dayEvents.length) + (dayEvents.length === 1 ? ' activity' : ' activities')));
+                    button.append(createElement('span', 'calendar-day-count', String(dayEvents.length)));
                 }
                 button.addEventListener('click', function () {
                     selectedDate = date;
                     renderMonth();
                     renderSelectedEvents();
+                    grid.querySelector('[data-date="' + dateKey(date) + '"]').focus();
                 });
                 grid.append(button);
             }
         }
 
-        root.querySelector('[data-calendar-previous]').addEventListener('click', function () {
-            visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
-            selectedDate = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
+        function moveMonth(amount) {
+            visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + amount, 1);
+            const firstEvent = events.find(function (event) {
+                return event.date.getFullYear() === visibleMonth.getFullYear() &&
+                    event.date.getMonth() === visibleMonth.getMonth();
+            });
+            selectedDate = firstEvent ? new Date(firstEvent.date) : new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
             renderMonth();
             renderSelectedEvents();
-        });
-        root.querySelector('[data-calendar-next]').addEventListener('click', function () {
-            visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
-            selectedDate = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
-            renderMonth();
-            renderSelectedEvents();
-        });
+        }
+
+        root.querySelector('[data-calendar-previous]').addEventListener('click', function () { moveMonth(-1); });
+        root.querySelector('[data-calendar-next]').addEventListener('click', function () { moveMonth(1); });
         root.querySelector('[data-calendar-today]').addEventListener('click', function () {
             const now = new Date();
             selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -330,64 +251,12 @@
             renderMonth();
             renderSelectedEvents();
         });
+        root.querySelector('[data-calendar-print]').addEventListener('click', function () { window.print(); });
 
         renderMonth();
         renderSelectedEvents();
     }
 
-    async function loadSchedule() {
-        const loading = document.querySelector('[data-calendar-loading]');
-        const error = document.querySelector('[data-calendar-error]');
-        const content = document.querySelector('[data-calendar-content]');
-        const previewStatus = document.querySelector('[data-calendar-preview-status]');
-
-        if (loading) {
-            loading.hidden = false;
-        }
-        if (error) {
-            error.hidden = true;
-        }
-
-        try {
-            const response = await fetch(sheetUrl, { cache: 'no-store' });
-            if (!response.ok) {
-                throw new Error('The schedule sheet returned HTTP ' + response.status + '.');
-            }
-
-            const schedule = readSchedule(await response.text());
-            renderPreview(schedule.events, schedule.title);
-            renderCalendar(schedule.events, schedule.title);
-            if (loading) {
-                loading.hidden = true;
-            }
-            if (content) {
-                content.hidden = false;
-            }
-        } catch (loadError) {
-            console.error('Unable to load the department calendar:', loadError);
-            if (loading) {
-                loading.hidden = true;
-            }
-            if (content) {
-                content.hidden = true;
-            }
-            if (error) {
-                error.hidden = false;
-                const message = error.querySelector('[data-calendar-error-message]');
-                if (message) {
-                    message.textContent = 'The schedule could not be loaded. Please try again or open the source sheet.';
-                }
-            }
-            if (previewStatus) {
-                previewStatus.textContent = 'Could not load upcoming activities. Open the schedule sheet or try again later.';
-                previewStatus.classList.add('text-red-700');
-            }
-        }
-    }
-
-    const retry = document.querySelector('[data-calendar-retry]');
-    if (retry) {
-        retry.addEventListener('click', loadSchedule);
-    }
-    loadSchedule();
+    renderPreview();
+    renderCalendar();
 }());
