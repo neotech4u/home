@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faculty Directory | Civil Engineering | PET Engineering College</title>
     <link rel="icon" type="image/png" href="assets/favilogo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/tailwind.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
@@ -56,6 +56,8 @@
             display: flex;
         }
     </style>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site-header.js" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 text-pretty">
 
@@ -147,7 +149,7 @@
                             <a href="https://drmohamedusman.com/" title="Personal Website" class="social-btn"><img src="assets/website.png" alt="Website" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1006/1006771.png'"></a>
                             <a href="mailto:civil.usman@petengg.ac.in" class="social-btn"><img src="assets/email.png" alt="Email" onerror="this.src='https://cdn-icons-png.flaticon.com/512/732/732200.png'"></a>
                             <button onclick="openBio('Dr. Mohamed Usman T M', 'Dr. Mohamed Usman serves as the Head of the Civil Engineering Department at PET Engineering College and specializes in environmental engineering with a focus on wastewater treatment and bioenergy recovery. His research emphasizes biohydrogen production from biomass resources, particularly waste activated sludge and macroalgae, through advanced pretreatment and anaerobic fermentation processes to improve energy recovery from organic waste streams. His academic interests also include the application of artificial intelligence in environmental modelling to enhance prediction and optimization of environmental systems.')" title="Know Your Professor" class="social-btn">
-                                <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                                <img src="assets/profile-placeholder.svg" alt="Bio">
                             </button>
                         </div>
                     </div>
@@ -203,7 +205,7 @@
             <div class="bg-white rounded-3xl overflow-hidden card-shadow border border-slate-100 group faculty-card">
                 <div class="photo-container">
                     <i data-lucide="user" class="w-20 h-20 text-slate-100"></i>
-                    <img src="assets/faculty-basheer.jpg" alt="Mr. Basheer Ahamed. M. K" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
+                    <img src="assets/profile-placeholder.svg" alt="Mr. Basheer Ahamed. M. K" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
                 </div>
                 <div class="p-6 flex flex-col flex-grow">
                     <h3 class="text-lg font-black text-[#002147] uppercase tracking-tight leading-tight">Mr. Basheer Ahamed. M. K</h3>
@@ -217,7 +219,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Mr. Basheer Ahamed. M. K', 'Associate professor M.K. Basheer Ahamed is a dedicated educator and distinguished civil engineer...')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -227,7 +229,7 @@
             <div class="bg-white rounded-3xl overflow-hidden card-shadow border border-slate-100 group faculty-card">
                 <div class="photo-container">
                     <i data-lucide="user" class="w-20 h-20 text-slate-100"></i>
-                    <img src="assets/faculty-sokkanathan.jpg" alt="Dr. Sokkanathan G" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
+                    <img src="assets/profile-placeholder.svg" alt="Dr. Sokkanathan G" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
                 </div>
                 <div class="p-6 flex flex-col flex-grow">
                     <h3 class="text-lg font-black text-[#002147] uppercase tracking-tight leading-tight text-pretty">Dr. Sokkanathan G</h3>
@@ -241,7 +243,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Dr. Sokkanathan G', 'Dr. Sokkanathan G. is a distinguished academic and professional engineer currently serving as an Associate Professor...')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -265,7 +267,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Mr. Ruban Daniel V', 'V. Ruban Daniel, stands out as an exceptional blend of an academician and a seasoned industry practitioner...')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -289,7 +291,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Mrs. Reshma Raj P V', 'Assistant Professor Mrs. Reshma Raj is a highly accomplished educator with expertise in Construction Engineering and Management...')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -299,7 +301,7 @@
             <div class="bg-white rounded-3xl overflow-hidden card-shadow border border-slate-100 group faculty-card">
                 <div class="photo-container">
                     <i data-lucide="user" class="w-20 h-20 text-slate-100"></i>
-                    <img src="assets/faculty-sahibulla.jpg" alt="Dr. Mohamed Sahibulla S M" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
+                    <img src="assets/profile-placeholder.svg" alt="Dr. Mohamed Sahibulla S M" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
                 </div>
                 <div class="p-6 flex flex-col flex-grow text-pretty">
                     <h3 class="text-lg font-black text-[#002147] uppercase tracking-tight leading-tight">Dr. Mohamed Sahibulla S M</h3>
@@ -313,7 +315,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Dr. Mohamed Sahibulla S M', 'Dr. S. M. Mohamed Sahibulla is a distinguished academician and practicing structural consultant...')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -323,7 +325,7 @@
             <div class="bg-white rounded-3xl overflow-hidden card-shadow border border-slate-100 group faculty-card">
                 <div class="photo-container">
                     <i data-lucide="user" class="w-20 h-20 text-slate-100"></i>
-                    <img src="assets/faculty-petchi.jpg" alt="Mr. Petchi Muthu E" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
+                    <img src="assets/profile-placeholder.svg" alt="Mr. Petchi Muthu E" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
                 </div>
                 <div class="p-6 flex flex-col flex-grow">
                     <h3 class="text-lg font-black text-[#002147] uppercase tracking-tight leading-tight text-pretty">Mr. Petchi Muthu E</h3>
@@ -337,7 +339,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Mr. Petchi Muthu E', 'Assistant Professor Petchi Muthu is a dedicated educator with expertise in Construction Engineering and Management...')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -347,7 +349,7 @@
             <div class="bg-white rounded-3xl overflow-hidden card-shadow border border-slate-100 group faculty-card">
                 <div class="photo-container">
                     <i data-lucide="user" class="w-20 h-20 text-slate-100"></i>
-                    <img src="assets/faculty-astin.jpg" alt="Ms. Astin Simprose Shenuba. A" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
+                    <img src="assets/profile-placeholder.svg" alt="Ms. Astin Simprose Shenuba. A" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
                 </div>
                 <div class="p-6 flex flex-col flex-grow text-pretty">
                     <h3 class="text-lg font-black text-[#002147] uppercase tracking-tight leading-tight">Ms. Astin Simprose Shenuba. A</h3>
@@ -361,7 +363,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Ms. Astin Simprose Shenuba. A', 'Information to be updated.')" title="Know Your Professor" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
@@ -384,7 +386,7 @@
             <div class="bg-white rounded-3xl overflow-hidden card-shadow border border-slate-100 group faculty-card">
                 <div class="photo-container">
                     <i data-lucide="user" class="w-20 h-20 text-slate-100"></i>
-                    <img src="assets/faculty-basheer.jpg" alt="Mrs. Kathija Remana" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
+                    <img src="assets/profile-placeholder.svg" alt="Mrs. Kathija Remana" class="absolute inset-0 w-full h-full object-contain object-top group-hover:scale-105 transition duration-700 opacity-0" onload="this.style.opacity='1'">
                 </div>
                 <div class="p-6 flex flex-col flex-grow">
                     <h3 class="text-lg font-black text-[#002147] uppercase tracking-tight leading-tight">Mrs. Kathija Remana</h3>
@@ -398,7 +400,7 @@
                         <a href="#" class="social-btn"><img src="assets/website.png" alt="W"></a>
                         <a href="mailto:#" class="social-btn"><img src="assets/email.png" alt="E"></a>
                         <button onclick="openBio('Ms. Kathija Remana', 'Information to be updated.')" title="Profile" class="social-btn">
-                            <img src="assets/professor.png" alt="Bio" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3429/3429433.png'">
+                            <img src="assets/profile-placeholder.svg" alt="Bio">
                         </button>
                     </div>
                 </div>
