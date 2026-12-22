@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peteccivil.github.io/home/sitemap.xml
