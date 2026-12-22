@@ -58,6 +58,51 @@
         .dept-calendar-activity { margin: 0; color: #17324f; font-size: 1rem; font-weight: 700; line-height: 1.5; }
         .dept-calendar-badge { display: inline-block; margin-top: .9rem; padding: .3rem .6rem; border-radius: 999px; background: #eff6ff; color: #1e40af; font-size: .68rem; font-weight: 800; }
         @media (max-width: 700px) { .dept-calendar-grid { grid-template-columns: 1fr; } .dept-calendar-item { min-height: auto; } }
+
+        /* Uniform leadership portrait framing */
+        .leadership-photo-frame {
+            display: block;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+        .site-shell .leadership-photo-frame img {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+        }
+        .leadership-photo-frame .leadership-fallback {
+            display: none;
+            position: absolute;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: #f1f5f9;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .leadership-photo-frame.is-broken img { display: none; }
+        .leadership-photo-frame.is-broken .leadership-fallback { display: flex; }
+
+        /* Horizontal rotating (swing) bridge animation */
+        .swing-bridge-span {
+            transform-box: view-box;
+            transform-origin: 60px 44px;
+            animation: swingBridge 7s ease-in-out infinite;
+        }
+        @keyframes swingBridge {
+            0%, 18% { transform: rotate(0deg); }
+            42%, 62% { transform: rotate(78deg); }
+            86%, 100% { transform: rotate(0deg); }
+        }
     </style>
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site-header.js" defer></script>
@@ -403,44 +448,44 @@
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             <div class="text-center group">
-                <a href="https://petengg.ac.in/college.php?U3F2bWZySFNmTTYzcjgvZGtxSnV0dz09" target="_blank" class="block w-full aspect-[4/5] bg-slate-200 rounded-2xl mb-4 overflow-hidden shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
-                    <img src="assets/trustee.jpg" alt="Managing Trustee" class="w-full h-full object-cover" onerror="this.style.display='none'" loading="lazy" decoding="async" width="498" height="332">
-                    <div class="w-full h-full flex items-center justify-center text-[10px] uppercase font-black text-slate-400 bg-slate-100 p-4 text-center">Managing Trustee</div>
+                <a href="https://petengg.ac.in/college.php?U3F2bWZySFNmTTYzcjgvZGtxSnV0dz09" target="_blank" class="leadership-photo-frame bg-slate-200 rounded-2xl mb-2.5 shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
+                    <img src="assets/trustee.jpg" alt="Mr. Mohamed Farook S, Managing Trustee" style="object-position: 55% 15%;" onerror="this.parentElement.classList.add('is-broken')" loading="lazy" decoding="async" width="498" height="332">
+                    <div class="leadership-fallback">Managing Trustee</div>
                 </a>
-                <h4 class="text-xs font-bold text-[#002147] tracking-tight">Mr. Mohamed Farook S</h4>
-                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest">Managing Trustee</p>
+                <h4 class="text-xs font-bold text-[#002147] tracking-tight leading-snug">Mr. Mohamed Farook S</h4>
+                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest mt-0.5">Managing Trustee</p>
             </div>
             <div class="text-center group">
-                <a href="https://petengg.ac.in/college.php?RUZhQUtpNFg3UTIwbEdkTGhGNXlYUT09" target="_blank" class="block w-full aspect-[4/5] bg-slate-200 rounded-2xl mb-4 overflow-hidden shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
-                    <img src="assets/secretary.jpg" alt="Secretary" class="w-full h-full object-cover" onerror="this.style.display='none'" loading="lazy" decoding="async" width="500" height="333">
-                    <div class="w-full h-full flex items-center justify-center text-[10px] uppercase font-black text-slate-400 bg-slate-100 p-4 text-center">Secretary</div>
+                <a href="https://petengg.ac.in/college.php?RUZhQUtpNFg3UTIwbEdkTGhGNXlYUT09" target="_blank" class="leadership-photo-frame bg-slate-200 rounded-2xl mb-2.5 shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
+                    <img src="assets/secretary.jpg" alt="Mr. Khaja Mohideen S, Secretary" style="object-position: 62% 15%;" onerror="this.parentElement.classList.add('is-broken')" loading="lazy" decoding="async" width="500" height="333">
+                    <div class="leadership-fallback">Secretary</div>
                 </a>
-                <h4 class="text-xs font-bold text-[#002147] tracking-tight">Mr. Khaja Mohideen S</h4>
-                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest">Secretary</p>
+                <h4 class="text-xs font-bold text-[#002147] tracking-tight leading-snug">Mr. Khaja Mohideen S</h4>
+                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest mt-0.5">Secretary</p>
             </div>
             <div class="text-center group">
-                <a href="https://petengg.ac.in/college.php?Q1FSZWszN1dSRGVwNER5ODVXTGloQT09" target="_blank" class="block w-full aspect-[4/5] bg-slate-200 rounded-2xl mb-4 overflow-hidden shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
-                    <img src="assets/treasurer.jpg" alt="Treasurer" class="w-full h-full object-cover" onerror="this.style.display='none'" loading="lazy" decoding="async" width="498" height="332">
-                    <div class="w-full h-full flex items-center justify-center text-[10px] uppercase font-black text-slate-400 bg-slate-100 p-4 text-center">Treasurer</div>
+                <a href="https://petengg.ac.in/college.php?Q1FSZWszN1dSRGVwNER5ODVXTGloQT09" target="_blank" class="leadership-photo-frame bg-slate-200 rounded-2xl mb-2.5 shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
+                    <img src="assets/treasurer.jpg" alt="Mr. Mohamed Abdul Razak K, Treasurer" style="object-position: 55% 15%;" onerror="this.parentElement.classList.add('is-broken')" loading="lazy" decoding="async" width="498" height="332">
+                    <div class="leadership-fallback">Treasurer</div>
                 </a>
-                <h4 class="text-xs font-bold text-[#002147] tracking-tight">Mr. Mohamed Abdul Razak K</h4>
-                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest">Treasurer</p>
+                <h4 class="text-xs font-bold text-[#002147] tracking-tight leading-snug">Mr. Mohamed Abdul Razak K</h4>
+                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest mt-0.5">Treasurer</p>
             </div>
             <div class="text-center group">
-                <a href="#" class="block w-full aspect-[4/5] bg-slate-200 rounded-2xl mb-4 overflow-hidden shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300">
-                    <img src="assets/dean.jpeg" alt="Dean" class="w-full h-full object-cover" onerror="this.style.display='none'" loading="lazy" decoding="async" width="900" height="675">
-                    <div class="w-full h-full flex items-center justify-center text-[10px] uppercase font-black text-slate-400 bg-slate-100 p-4 text-center">Dean</div>
+                <a href="#" class="leadership-photo-frame bg-slate-200 rounded-2xl mb-2.5 shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300">
+                    <img src="assets/dean.jpeg" alt="Dr. S. Tharvish Mohideen, Dean" style="object-position: 35% 15%;" onerror="this.parentElement.classList.add('is-broken')" loading="lazy" decoding="async" width="900" height="675">
+                    <div class="leadership-fallback">Dean</div>
                 </a>
-                <h4 class="text-xs font-bold text-[#002147] tracking-tight">Dr. S. Tharvish Mohideen</h4>
-                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest">Dean</p>
+                <h4 class="text-xs font-bold text-[#002147] tracking-tight leading-snug">Dr. S. Tharvish Mohideen</h4>
+                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest mt-0.5">Dean</p>
             </div>
             <div class="text-center group">
-                <a href="https://petengg.ac.in/college.php?d2w0L3lVclRZOUkxWVZFK2ZjVTNPdz09" target="_blank" class="block w-full aspect-[4/5] bg-slate-200 rounded-2xl mb-4 overflow-hidden shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
-                    <img src="assets/principal.jpg" alt="Principal" class="w-full h-full object-cover" onerror="this.style.display='none'" loading="lazy" decoding="async" width="346" height="336">
-                    <div class="w-full h-full flex items-center justify-center text-[10px] uppercase font-black text-slate-400 bg-slate-100 p-4 text-center">Principal</div>
+                <a href="https://petengg.ac.in/college.php?d2w0L3lVclRZOUkxWVZFK2ZjVTNPdz09" target="_blank" class="leadership-photo-frame bg-slate-200 rounded-2xl mb-2.5 shadow-inner border border-slate-200 group-hover:border-blue-400 group-hover:scale-[1.02] transition-all duration-300" rel="noopener noreferrer">
+                    <img src="assets/principal.jpg" alt="Dr. Madhan Kumar K, Principal" style="object-position: 38% 12%;" onerror="this.parentElement.classList.add('is-broken')" loading="lazy" decoding="async" width="346" height="336">
+                    <div class="leadership-fallback">Principal</div>
                 </a>
-                <h4 class="text-xs font-bold text-[#002147] tracking-tight">Dr. Madhan Kumar K</h4>
-                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest">Principal</p>
+                <h4 class="text-xs font-bold text-[#002147] tracking-tight leading-snug">Dr. Madhan Kumar K</h4>
+                <p class="text-[9px] text-pink-600 font-black uppercase tracking-widest mt-0.5">Principal</p>
             </div>
         </div>
     </section>
@@ -497,13 +542,65 @@
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
             <div>
                 <h2 class="text-3xl font-black text-[#002147] mb-6 uppercase tracking-widest">Visit Department</h2>
-                <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-2xl mb-8 shadow-sm">
-                    <div class="flex items-center gap-4 mb-3">
-                        <i data-lucide="refresh-cw" class="w-6 h-6 text-blue-600 animate-spin-slow"></i>
-                        <h4 class="font-bold text-[#002147] uppercase tracking-tight">Landmark Attraction</h4>
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-2xl mb-8 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="w-28 h-20 rounded-xl bg-[#002147] border border-blue-200 flex items-center justify-center flex-shrink-0 shadow-inner overflow-hidden" aria-hidden="true">
+                            <svg viewBox="0 0 120 88" width="112" height="82" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Channel water -->
+                                <rect x="34" y="0" width="52" height="88" fill="#1d5b96" opacity="0.55"/>
+                                <path d="M44 10 Q52 14 60 10 T76 10" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.5"/>
+                                <path d="M42 74 Q51 78 60 74 T78 74" fill="none" stroke="#93c5fd" stroke-width="1" opacity="0.5"/>
+                                <!-- Dashed horizontal swing arc -->
+                                <circle cx="60" cy="44" r="35" fill="none" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+                                <!-- Fixed left & right approach abutments -->
+                                <rect x="0" y="34" width="22" height="20" rx="2" fill="#cbd5e1"/>
+                                <rect x="98" y="34" width="22" height="20" rx="2" fill="#cbd5e1"/>
+                                <line x1="22" y1="34" x2="22" y2="54" stroke="#f59e0b" stroke-width="2"/>
+                                <line x1="98" y1="34" x2="98" y2="54" stroke="#f59e0b" stroke-width="2"/>
+                                <!-- Rotating horizontal truss bridge deck -->
+                                <g class="swing-bridge-span">
+                                    <rect x="23" y="36" width="74" height="16" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+                                    <!-- Truss cross-bracing -->
+                                    <path d="M25 38 L37 50 L49 38 L60 50 L71 38 L83 50 L95 38" fill="none" stroke="#1d5b96" stroke-width="1.4"/>
+                                    <path d="M25 50 L37 38 L49 50 L60 38 L71 50 L83 38 L95 50" fill="none" stroke="#1d5b96" stroke-width="1.4" opacity="0.6"/>
+                                    <!-- Side parapets -->
+                                    <line x1="23" y1="36" x2="97" y2="36" stroke="#c8983d" stroke-width="2"/>
+                                    <line x1="23" y1="52" x2="97" y2="52" stroke="#c8983d" stroke-width="2"/>
+                                </g>
+                                <!-- Fixed central pivot pier -->
+                                <circle cx="60" cy="44" r="6" fill="#092947" stroke="#c8983d" stroke-width="2"/>
+                                <circle cx="60" cy="44" r="2" fill="#f8fafc"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 text-[9px] font-black uppercase tracking-widest mb-1">Campus Landmark Attraction</span>
+                            <h3 class="text-lg font-black text-[#002147] leading-tight">The Rotating (Swing) Bridge</h3>
+                            <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Student-Built Working Structural Model · Plan View Animation</p>
+                        </div>
                     </div>
-                    <p class="text-sm font-black text-slate-800 mb-1 italic">The Rotating Bridge</p>
-                    <p class="text-xs text-slate-600 leading-relaxed font-medium">A unique structural innovation right at our doorstep, showcasing civil engineering ingenuity.</p>
+
+                    <p class="text-xs text-slate-700 leading-relaxed font-medium">
+                        Right outside the department stands a <strong>working horizontal swing-bridge model</strong> designed and built by our Civil Engineering students—bringing movable-bridge mechanics and structural balance to life for visitors and learners.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-2.5 text-[11px]">
+                        <div class="bg-white/90 border border-blue-100 rounded-xl p-3">
+                            <strong class="text-[#002147] block uppercase text-[9px] tracking-wider mb-0.5">Mechanism</strong>
+                            <span class="text-slate-600">Horizontal rotation around a central pivot pier to clear the passage below.</span>
+                        </div>
+                        <div class="bg-white/90 border border-blue-100 rounded-xl p-3">
+                            <strong class="text-[#002147] block uppercase text-[9px] tracking-wider mb-0.5">Structural Balance</strong>
+                            <span class="text-slate-600">Dual symmetric deck arms counterbalance dead load to reduce turning torque.</span>
+                        </div>
+                        <div class="bg-white/90 border border-blue-100 rounded-xl p-3">
+                            <strong class="text-[#002147] block uppercase text-[9px] tracking-wider mb-0.5">Superstructure</strong>
+                            <span class="text-slate-600">Lightweight braced truss framing minimizes rotational inertia; ends seat firmly on abutments when closed.</span>
+                        </div>
+                        <div class="bg-white/90 border border-blue-100 rounded-xl p-3">
+                            <strong class="text-[#002147] block uppercase text-[9px] tracking-wider mb-0.5">Learning Value</strong>
+                            <span class="text-slate-600">Demonstrates movable-bridge kinematics, equilibrium, bearing design &amp; civil-mechanical integration.</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="space-y-4 text-sm font-bold text-slate-700">
                     <p><i data-lucide="map-pin" class="inline w-4 h-4 mr-2 text-blue-600"></i> Vallioor, Tirunelveli - 627 117</p>
