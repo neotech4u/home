@@ -3,661 +3,1181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PETEC | Civil Engineering Professional Portal</title>
-    <link rel="stylesheet" href="assets/tailwind.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        
-        :root {
-            --primary: #2563eb;
-            --secondary: #1e40af;
-            --accent: #3b82f6;
-            --bg: #f8fafc;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: #1e293b;
-            scroll-behavior: smooth;
-        }
-
-        .discipline-card {
-            height: 320px;
-            border-radius: 1rem;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .card-bg {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            transition: transform 0.5s ease, filter 0.3s ease;
-            z-index: 1;
-        }
-
-        .card-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 100%);
-            z-index: 2;
-        }
-
-        .card-content {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .card-details {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .discipline-card:hover .card-details {
-            max-height: 250px;
-            opacity: 1;
-            margin-top: 1rem;
-        }
-
-        .discipline-card:hover .card-bg {
-            transform: scale(1.1);
-            filter: blur(2px);
-        }
-
-        .discipline-card:hover .card-content {
-            background: rgba(0, 0, 0, 0.6);
-            justify-content: center;
-        }
-
-        .software-tag {
-            background: rgba(59, 130, 246, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            color: #93c5fd;
-            display: inline-block;
-            margin: 2px;
-        }
-
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .modal-overlay {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(8px);
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--primary);
-            transition: width 0.3s;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .form-input {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            transition: all 0.3s;
-        }
-
-        .form-input:focus {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #3b82f6;
-            outline: none;
-        }
-
-        .software-item {
-            transition: all 0.2s;
-        }
-        .software-item:hover {
-            background: rgba(37, 99, 235, 0.1);
-            transform: translateX(4px);
-        }
-    </style>
-    <link rel="stylesheet" href="assets/site.css">
-    <script src="assets/site-header.js" defer></script>
+    <title>Student Knowledge Hub &amp; Portal | Civil Engineering | PETEC</title>
+    <meta name="description" content="Comprehensive civil engineering student handbook inspired by MIT, University of Leeds, Imperial, and leading global universities: year-by-year roadmap, IS codes, formulas, lab &amp; site safety, technical writing, ethics, software workflows, careers, and exam prep.">
     <link rel="icon" type="image/png" href="assets/favilogo.png">
-    <meta name="description" content="Curated learning portals, civil engineering software, NPTEL courses, and academic resources for students at PET Engineering College.">
     <link rel="canonical" href="https://peteccivil.github.io/home/student_portal.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PETEC Civil Engineering">
-    <meta property="og:title" content="Student Portal | Civil Engineering | PETEC">
-    <meta property="og:description" content="Curated learning portals, civil engineering software, NPTEL courses, and academic resources for students at PET Engineering College.">
+    <meta property="og:title" content="Student Knowledge Hub &amp; Portal | Civil Engineering | PETEC">
+    <meta property="og:description" content="In-page civil engineering handbook covering roadmap, IS codes, formulas, lab safety, technical report writing, sustainability, software workflows, and career/exam prep.">
     <meta property="og:url" content="https://peteccivil.github.io/home/student_portal.html">
     <meta property="og:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Student Portal | Civil Engineering | PETEC">
-    <meta name="twitter:description" content="Curated learning portals, civil engineering software, NPTEL courses, and academic resources for students at PET Engineering College.">
+    <meta name="twitter:title" content="Student Knowledge Hub &amp; Portal | Civil Engineering | PETEC">
+    <meta name="twitter:description" content="In-page civil engineering handbook inspired by MIT, Leeds, and Imperial for B.E. Civil Engineering students.">
     <meta name="twitter:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
+    <link rel="stylesheet" href="assets/tailwind.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site-header.js" defer></script>
+    <style>
+        .sp-hero {
+            background-image: linear-gradient(135deg, rgba(9, 41, 71, 0.94) 0%, rgba(16, 57, 96, 0.88) 100%), url('assets/header-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .sp-jump {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            background: #fff;
+            color: #092947;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.18s, border-color 0.18s, color 0.18s;
+        }
+        .sp-jump:hover {
+            background: #eaf2f9;
+            border-color: #1d5b96;
+            color: #1d5b96;
+        }
+        .sp-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0.5rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.6rem;
+            background: #fff;
+            color: #092947;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .sp-tab-btn:hover { background: #eaf2f9; border-color: #1d5b96; color: #1d5b96; }
+        .sp-tab-btn[aria-selected="true"] {
+            background: #092947;
+            border-color: #092947;
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(9, 41, 71, 0.16);
+        }
+        .sp-panel { display: none; }
+        .sp-panel.is-active { display: block; }
+        .sp-card {
+            background: #fff;
+            border: 1px solid #dce5ed;
+            border-radius: 0.9rem;
+            padding: 1.25rem;
+            box-shadow: 0 2px 10px rgba(9, 41, 71, 0.04);
+        }
+        .sp-table-wrap {
+            overflow-x: auto;
+            border: 1px solid #dce5ed;
+            border-radius: 0.85rem;
+            background: #fff;
+        }
+        .sp-table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        .sp-table th {
+            padding: 0.72rem 0.9rem;
+            background: #f1f5f9;
+            color: #092947;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-align: left;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .sp-table td {
+            padding: 0.68rem 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+            vertical-align: top;
+            line-height: 1.45;
+        }
+        .sp-table tr:last-child td { border-bottom: 0; }
+        .sp-table tr:hover td { background: #f8fafc; }
+        .sp-code {
+            display: inline-block;
+            padding: 0.16rem 0.48rem;
+            border-radius: 0.4rem;
+            background: #eaf2f9;
+            color: #092947;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .sp-formula {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #092947;
+            background: #f1f5f9;
+            padding: 0.45rem 0.65rem;
+            border-radius: 0.45rem;
+            border-left: 3px solid #1d5b96;
+            margin-top: 0.45rem;
+            overflow-x: auto;
+        }
+        .sp-search {
+            width: 100%;
+            max-width: 24rem;
+            min-height: 42px;
+            padding: 0.55rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.6rem;
+            background: #fff;
+            color: #092947;
+            font-size: 0.9rem;
+        }
+        .sp-search:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 1px;
+            border-color: #2563eb;
+        }
+        .sp-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.65rem;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .sp-check-item:has(input:checked) {
+            background: #ecfdf5;
+            border-color: #86efac;
+        }
+        .sp-check-item input {
+            margin-top: 0.18rem;
+            width: 1.05rem;
+            height: 1.05rem;
+            accent-color: #166534;
+            flex-shrink: 0;
+        }
+        .sp-progress-track {
+            height: 0.55rem;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .sp-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #166534;
+            transition: width 0.25s ease;
+        }
+        .sp-disc-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            padding: 1.25rem;
+            border: 1px solid #dce5ed;
+            border-top: 4px solid #1d5b96;
+            border-radius: 0.9rem;
+            background: #fff;
+            cursor: pointer;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+        }
+        .sp-disc-card:hover {
+            transform: translateY(-2px);
+            border-color: #1d5b96;
+            box-shadow: 0 12px 24px rgba(9, 41, 71, 0.1);
+        }
+        .sp-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(9, 41, 71, 0.65);
+            backdrop-filter: blur(4px);
+        }
+        .sp-modal-backdrop[hidden] { display: none; }
+        .sp-modal {
+            width: min(100%, 42rem);
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 1.15rem;
+            background: #fff;
+            padding: 1.75rem;
+            box-shadow: 0 24px 60px rgba(9, 41, 71, 0.3);
+            position: relative;
+        }
+        .sp-cite-box {
+            padding: 0.85rem 1rem;
+            border-radius: 0.6rem;
+            background: #f8fafc;
+            border: 1px solid #dce5ed;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: #1e293b;
+        }
+        .sp-pill {
+            display: inline-block;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: #eaf2f9;
+            color: #1d5b96;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+        .sp-gold-note {
+            border-left: 4px solid #c8983d;
+            background: #fffbeb;
+            border-radius: 0 0.75rem 0.75rem 0;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.84rem;
+            color: #78350f;
+            line-height: 1.5;
+        }
+        .sp-form-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 0.65rem;
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-size: 0.92rem;
+        }
+        .sp-form-input::placeholder { color: rgba(226, 232, 240, 0.55); }
+        .sp-form-input:focus {
+            outline: 2px solid #60a5fa;
+            outline-offset: 1px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+    </style>
 </head>
-<body>
-
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center space-x-2 mr-4">
-                <img src="assets/college-logo.png" alt="PETEC Logo" class="h-9 w-auto" loading="lazy" decoding="async" width="200" height="35">
-                <span class="text-xl font-bold text-slate-900 tracking-tight hidden sm:block">PETEC</span>
-            </a>
-            
-            <div class="hidden lg:flex space-x-4 xl:space-x-5 text-[13px] font-semibold text-slate-600 uppercase tracking-tight">
-                <a href="index.html" class="nav-link text-blue-600">Home</a>
-                <a href="alumni.html" class="nav-link">Alumni</a>
-                <a href="bvisor.html" class="nav-link">Bvisor</a>
-                <a href="consultancy.html" class="nav-link">Consultancy</a>
-                <a href="erace.html" class="nav-link">Erace</a>
-                <a href="faceatp.html" class="nav-link">Faceatp</a>
-                <a href="faculty.html" class="nav-link">Faculty</a>
-                <a href="labs.html" class="nav-link">Labs</a>
-                <a href="magazine.html" class="nav-link">Magazine</a>
-                <a href="placement.html" class="nav-link">Placement</a>
-                <a href="department_calendar.html" class="nav-link">Calendar</a>
-            </div>
-
-            <div class="lg:hidden">
-                <i class="fas fa-bars text-slate-600 cursor-pointer"></i>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="hero" class="relative overflow-hidden bg-white pt-16 pb-20 lg:pt-24 lg:pb-28">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="space-y-8">
-                <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100">
-                    <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Industry Standard Resource</span>
-                </div>
-                <h1 class="text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
-                    Architecting the <br/><span class="text-blue-600">Future of Infrastructure.</span>
+<body class="bg-slate-50 text-slate-900">
+    <!-- Hero -->
+    <section class="sp-hero text-white py-14 md:py-16 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-5">
+                <p class="text-blue-300 text-xs font-bold uppercase tracking-widest">Department Student Knowledge Hub</p>
+                <h1 class="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight">
+                    Civil Engineering Student Portal &amp; Handbook
                 </h1>
-                <p class="text-lg text-slate-500 max-w-lg leading-relaxed">
-                    PETEC Professional Portal: Specialized resources for Civil Engineering excellence, from BIM modeling to national infrastructure governance.
+                <p class="text-slate-200 max-w-2xl text-base leading-relaxed">
+                    Everything a B.E. Civil Engineering student needs in one readable handbook—modeled on undergraduate guides from <strong>MIT CEE</strong>, <strong>University of Leeds</strong>, <strong>Imperial College London</strong>, <strong>UC Berkeley</strong>, and <strong>ETH Zurich</strong>, and adapted for Anna University &amp; Indian Standards (IS Codes).
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#disciplines" class="px-8 py-4 bg-blue-600 text-white rounded-xl font-bold text-center shadow-lg shadow-blue-200 hover:bg-blue-700 transition">Explore Disciplines</a>
-                    <a href="#toolkit" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-xl font-bold text-center hover:bg-slate-50 transition">Career Guide</a>
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <a href="#handbook" class="inline-flex items-center px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition">IS Codes &amp; Formula Handbook</a>
+                    <a href="#roadmap" class="inline-flex items-center px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-bold uppercase tracking-wider transition">4-Year Roadmap</a>
+                    <a href="calculators.html" class="inline-flex items-center px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-bold uppercase tracking-wider transition">Calculators</a>
                 </div>
             </div>
-            <div class="relative">
-                <img src="https://images.unsplash.com/photo-1477288309209-a14ce05a641e?auto=format&fit=crop&q=80&w=1000" alt="Bridge Construction" class="rounded-3xl shadow-2xl z-10 relative" loading="eager" decoding="async" width="1000" height="667">
-                <div class="absolute -top-6 -right-6 w-32 h-32 bg-blue-100 rounded-full blur-3xl -z-10"></div>
-                <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-slate-100 rounded-full blur-3xl -z-10"></div>
+            <div class="lg:col-span-4 hidden lg:block">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 space-y-3 text-sm">
+                    <div class="text-xs font-black uppercase tracking-widest text-blue-200">What&rsquo;s Inside This Page</div>
+                    <ul class="space-y-2 text-slate-100 text-xs leading-relaxed">
+                        <li>&bull; <strong>Year 1–4 Study Roadmap</strong> (MIT-style advising)</li>
+                        <li>&bull; <strong>IS Codes, Material Properties &amp; Formulas</strong></li>
+                        <li>&bull; <strong>Lab Tests &amp; Acceptance Limits</strong></li>
+                        <li>&bull; <strong>Interactive PPE &amp; Site Safety Handbook</strong> (Leeds / ETH style)</li>
+                        <li>&bull; <strong>Technical Report, Citation &amp; AI Integrity Guide</strong></li>
+                        <li>&bull; <strong>Software Learning Workflows &amp; Portfolio Ideas</strong></li>
+                        <li>&bull; <strong>Ethics, Sustainability, Careers &amp; GATE/ESE/ICE Paths</strong></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Grid Content -->
-    <main class="max-w-7xl mx-auto px-4 space-y-12 pb-20">
-        
-        <!-- Disciplines Section (Updated Header) -->
-        <section id="disciplines" class="space-y-4">
-            <div class="flex items-end justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold text-slate-900">Engineering Disciplines and Career Opportunities</h2>
-                    <p class="text-slate-500 text-sm">Specialized tracks and professional career paths</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-                <!-- Structural Engineering -->
-                <div class="discipline-card group" onclick="openDiscipline('structural')">
-                    <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1580982330720-bd5e0fed108b?auto=format&fit=crop&q=80&w=800')"></div>
-                    <div class="card-overlay"></div>
-                    <div class="card-content">
-                        <h3 class="text-xl font-bold text-white mb-1"><i class="fas fa-building mr-2"></i>Structural</h3>
-                        <div class="card-details">
-                            <p class="text-slate-200 text-[10px] mb-2">Safe load paths for skyscrapers and bridges.</p>
-                            <button class="w-full py-1.5 bg-white text-slate-900 rounded text-[10px] font-bold uppercase">Detail</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BIM Modeler (New) -->
-                <div class="discipline-card group" onclick="openDiscipline('bim')">
-                    <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800')"></div>
-                    <div class="card-overlay"></div>
-                    <div class="card-content">
-                        <h3 class="text-xl font-bold text-white mb-1"><i class="fas fa-cube mr-2"></i>BIM Modeler</h3>
-                        <div class="card-details">
-                            <p class="text-slate-200 text-[10px] mb-2">Digital twins and collaborative 3D construction modeling.</p>
-                            <button class="w-full py-1.5 bg-white text-slate-900 rounded text-[10px] font-bold uppercase">Detail</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Government Jobs (New) -->
-                <div class="discipline-card group" onclick="openDiscipline('govt')">
-                    <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&q=80&w=800')"></div>
-                    <div class="card-overlay"></div>
-                    <div class="card-content">
-                        <h3 class="text-xl font-bold text-white mb-1"><i class="fas fa-landmark mr-2"></i>Govt. Sector</h3>
-                        <div class="card-details">
-                            <p class="text-slate-200 text-[10px] mb-2">Public works, railways, and national infrastructure roles.</p>
-                            <button class="w-full py-1.5 bg-white text-slate-900 rounded text-[10px] font-bold uppercase">Detail</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Geotechnical -->
-                <div class="discipline-card group" onclick="openDiscipline('geotechnical')">
-                    <div class="card-bg" style="background-image: url('https://plus.unsplash.com/premium_photo-1754337656780-4b96a4030753?auto=format&fit=crop&q=80&w=800')"></div>
-                    <div class="card-overlay"></div>
-                    <div class="card-content">
-                        <h3 class="text-xl font-bold text-white mb-1"><i class="fas fa-mountain mr-2"></i>Geotechnical</h3>
-                        <div class="card-details">
-                            <button class="w-full py-1.5 bg-white text-slate-900 rounded text-[10px] font-bold uppercase">Detail</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Transportation -->
-                <div class="discipline-card group" onclick="openDiscipline('transportation')">
-                    <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1771228453090-d5f37da74e97?auto=format&fit=crop&q=80&w=800')"></div>
-                    <div class="card-overlay"></div>
-                    <div class="card-content">
-                        <h3 class="text-xl font-bold text-white mb-1"><i class="fas fa-road mr-2"></i>Transportation</h3>
-                        <div class="card-details">
-                            <button class="w-full py-1.5 bg-white text-slate-900 rounded text-[10px] font-bold uppercase">Detail</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Environmental -->
-                <div class="discipline-card group" onclick="openDiscipline('environmental')">
-                    <div class="card-bg" style="background-image: url('https://plus.unsplash.com/premium_photo-1661391644149-4fab855f2815?auto=format&fit=crop&q=80&w=800')"></div>
-                    <div class="card-overlay"></div>
-                    <div class="card-content">
-                        <h3 class="text-xl font-bold text-white mb-1"><i class="fas fa-leaf mr-2"></i>Environmental</h3>
-                        <div class="card-details">
-                            <button class="w-full py-1.5 bg-white text-slate-900 rounded text-[10px] font-bold uppercase">Detail</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Career Toolkit Section -->
-        <section id="toolkit" class="space-y-6">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-3xl font-bold text-slate-900">Career Development Toolkit</h2>
-                <p class="text-slate-500">Essential tips to stand out in the competitive engineering job market.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div onclick="openToolkit('linkedin')" class="cursor-pointer bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition group">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-slate-800 flex items-center"><i class="fab fa-linkedin text-blue-600 mr-3 text-lg"></i>LinkedIn Optimization</span>
-                        <i class="fas fa-arrow-up-right-from-square text-slate-300 group-hover:text-blue-500 transition"></i>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-2">Keywords, Portfolio uploads, and Networking strategies.</p>
-                </div>
-
-                <div onclick="openToolkit('placement')" class="cursor-pointer bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition group">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-slate-800 flex items-center"><i class="fas fa-file-invoice text-blue-600 mr-3 text-lg"></i>Placement Blueprint</span>
-                        <i class="fas fa-arrow-up-right-from-square text-slate-300 group-hover:text-blue-500 transition"></i>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-2">ATS friendly layouts and result-quantified descriptions.</p>
-                </div>
-
-                <div onclick="openToolkit('coverletter')" class="cursor-pointer bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition group">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-slate-800 flex items-center"><i class="fas fa-envelope-open-text text-blue-600 mr-3 text-lg"></i>Cover Letter Strategy</span>
-                        <i class="fas fa-arrow-up-right-from-square text-slate-300 group-hover:text-blue-500 transition"></i>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-2">Personalization tactics and problem-solver highlights.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Academic & Software Links -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div id="faculty-section" class="lg:col-span-2 glass-panel rounded-2xl p-6 shadow-sm">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-lg font-bold flex items-center">
-                        <i class="fas fa-graduation-cap text-blue-600 mr-2"></i>
-                        Faculty & Academic Quick Links
-                    </h2>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <a href="https://nptel.ac.in/courses/civil-engineering" target="_blank" class="flex items-center p-3 rounded-xl border border-slate-100 hover:border-blue-300 hover:bg-blue-50 transition-all" rel="noopener noreferrer">
-                        <div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3"><i class="fas fa-video text-blue-600 text-xs"></i></div>
-                        <span class="text-sm font-semibold">NPTEL IIT Lectures</span>
-                    </a>
-                    <a href="https://www.edx.org/learn/civil-engineering" target="_blank" class="flex items-center p-3 rounded-xl border border-slate-100 hover:border-blue-300 hover:bg-blue-50 transition-all" rel="noopener noreferrer">
-                        <div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3"><i class="fas fa-book-open text-blue-600 text-xs"></i></div>
-                        <span class="text-sm font-semibold">edX Certification</span>
-                    </a>
-                    <a href="https://www.coursera.org/browse/physical-science-and-engineering/civil-engineering" target="_blank" class="flex items-center p-3 rounded-xl border border-slate-100 hover:border-blue-300 hover:bg-blue-50 transition-all" rel="noopener noreferrer">
-                        <div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3"><i class="fas fa-university text-blue-600 text-xs"></i></div>
-                        <span class="text-sm font-semibold">Coursera Engineering</span>
-                    </a>
-                    <a href="https://www.linkedin.com/learning/topics/networking" target="_blank" class="flex items-center p-3 rounded-xl border border-slate-100 hover:border-blue-300 hover:bg-blue-50 transition-all" rel="noopener noreferrer">
-                        <div class="w-8 h-8 rounded bg-blue-100 flex items-center justify-center mr-3"><i class="fab fa-linkedin text-blue-600 text-xs"></i></div>
-                        <span class="text-sm font-semibold">LinkedIn Learning</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Software & Labs (Updated with appealing list and official links) -->
-            <div id="labs-section" class="glass-panel rounded-2xl p-6 shadow-sm">
-                <h2 class="text-lg font-bold flex items-center mb-6">
-                    <i class="fas fa-laptop-code text-blue-600 mr-2"></i>
-                    Software & Labs
-                </h2>
-                <div class="space-y-1">
-                    <a href="https://www.autodesk.com/products/revit/overview" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">Autodesk Revit</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://www.autodesk.com/products/navisworks/overview" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">Navisworks</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://www.oracle.com/industries/construction-engineering/primavera-p6/" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">Oracle Primavera P6</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://www.microsoft.com/en-us/microsoft-365/project/project-management-software" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">Microsoft Project</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://www.bentley.com/software/staad-pro/" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">STAAD.Pro</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://www.sketchup.com/" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">SketchUp</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://qgis.org/" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">QGIS Desktop</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                    <a href="https://www.csiamerica.com/products/etabs" target="_blank" class="software-item flex items-center justify-between p-2 rounded-lg border border-transparent" rel="noopener noreferrer">
-                        <span class="text-xs font-medium text-slate-700">ETABS</span>
-                        <i class="fas fa-external-link-alt text-[10px] text-blue-400"></i>
-                    </a>
-                </div>
-            </div>
+    <!-- Sticky-ish Quick Section Nav -->
+    <div class="bg-slate-100 border-b border-slate-200 py-3 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap gap-2">
+            <a href="#roadmap" class="sp-jump">4-Year Roadmap</a>
+            <a href="#handbook" class="sp-jump">IS Codes &amp; Formulas</a>
+            <a href="#safety" class="sp-jump">Lab &amp; Site Safety</a>
+            <a href="#writing" class="sp-jump">Reports &amp; Citations</a>
+            <a href="#ethics" class="sp-jump">Ethics &amp; Sustainability</a>
+            <a href="#software" class="sp-jump">Software Guide</a>
+            <a href="#disciplines" class="sp-jump">Career Paths</a>
+            <a href="#toolkit" class="sp-jump">Resume &amp; Exams</a>
+            <a href="#classroom" class="sp-jump">Digital Classroom</a>
         </div>
+    </div>
 
-        <!-- Join Classroom Section -->
-        <section id="classroom" class="bg-slate-900 rounded-3xl p-8 text-white">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <div class="space-y-6">
-                    <span class="inline-block px-3 py-1 bg-blue-600 rounded-full text-xs font-bold tracking-widest uppercase">Lifelong Learning</span>
-                    <h2 class="text-3xl font-bold">Join the Digital Classroom</h2>
-                    <p class="text-slate-400 text-sm leading-relaxed">Register your interest to receive specialized continuous learning modules in our Google Classroom environment. Verification is mandatory for access.</p>
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 1. Year-by-Year Roadmap (MIT CEE inspired) -->
+        <section id="roadmap" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">Inspired by MIT CEE Undergraduate Guide</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">4-Year B.E. Civil Engineering Roadmap</h2>
+                    <p class="text-slate-600 text-sm mt-1 max-w-3xl">Year-by-year milestones across academics, hands-on research/fieldwork, student community, and career preparation.</p>
+                </div>
+                <a href="curriculum.html" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-300 bg-white text-[#002147] text-xs font-bold uppercase tracking-wider hover:bg-slate-100 transition whitespace-nowrap">View Full Syllabus &rarr;</a>
+            </div>
+
+            <div role="tablist" aria-label="Year-by-year roadmap" id="roadmap-tabs" class="flex flex-wrap gap-2"></div>
+            <div id="roadmap-panel" role="tabpanel" class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm" aria-live="polite"></div>
+        </section>
+
+        <!-- 2. Technical Quick-Reference Handbook (IS Codes, Materials, Formulas, Lab Tests) -->
+        <section id="handbook" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">In-Page Pocket Reference</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Civil Engineering Quick-Reference Handbook</h2>
+                    <p class="text-slate-600 text-sm mt-1 max-w-3xl">Read essential IS codes, standard unit weights, core formulas, and laboratory acceptance criteria directly here—no downloads needed.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <label for="handbook-search" class="sr-only">Search handbook</label>
+                    <input id="handbook-search" type="search" placeholder="Search code, material, test, formula…" class="sp-search">
+                </div>
+            </div>
+
+            <div role="tablist" aria-label="Reference handbook sections" class="flex flex-wrap gap-2">
+                <button type="button" role="tab" class="sp-tab-btn" data-hb="codes" aria-selected="true">IS Codes Directory</button>
+                <button type="button" role="tab" class="sp-tab-btn" data-hb="materials" aria-selected="false">Materials &amp; Unit Weights</button>
+                <button type="button" role="tab" class="sp-tab-btn" data-hb="formulas" aria-selected="false">Core Formulas</button>
+                <button type="button" role="tab" class="sp-tab-btn" data-hb="labtests" aria-selected="false">Lab Tests &amp; Limits</button>
+            </div>
+
+            <div id="hb-codes" class="sp-panel is-active" role="tabpanel"></div>
+            <div id="hb-materials" class="sp-panel" role="tabpanel"></div>
+            <div id="hb-formulas" class="sp-panel" role="tabpanel"></div>
+            <div id="hb-labtests" class="sp-panel" role="tabpanel"></div>
+
+            <div class="sp-gold-note">
+                <strong>Verification Notice:</strong> This pocket handbook summarizes standard values and formulas for study, lab preparation, and quick revision. Always verify final design parameters against the latest official BIS / IRC / NBC editions before professional construction.
+            </div>
+        </section>
+
+        <!-- 3. Lab, Fieldwork & Site Safety (Leeds Constructionarium / ETH / TU Delft inspired) -->
+        <section id="safety" class="space-y-6">
+            <div>
+                <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">Inspired by University of Leeds Fieldwork &amp; ETH/TU Delft Lab Safety</p>
+                <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Laboratory, Survey Camp &amp; Site Safety Handbook</h2>
+                <p class="text-slate-600 text-sm mt-1 max-w-3xl">Every civil engineer learns safety before stepping onto a test rig or construction site. Use the interactive PPE checklist before labs, industrial visits, or Survey Camp.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Interactive PPE Checklist -->
+                <div class="lg:col-span-5 sp-card space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-lg font-black text-[#002147]">Interactive PPE Checklist</h3>
+                        <span id="ppe-count" class="sp-pill">0 / 8 Ready</span>
+                    </div>
+                    <div class="sp-progress-track" aria-hidden="true">
+                        <div id="ppe-bar" class="sp-progress-bar"></div>
+                    </div>
+                    <div class="space-y-2 text-sm" id="ppe-list"></div>
+                    <button type="button" id="ppe-reset" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold uppercase tracking-wider text-[#002147] hover:bg-slate-100 transition">Reset Checklist</button>
                 </div>
 
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
-                    <h3 class="text-lg font-bold mb-4 text-center">Request Access</h3>
-                    <div class="grid grid-cols-1 gap-4">
-                        <div>
-                            <label class="text-xs text-slate-400 mb-1 block uppercase font-bold tracking-wider">Full Name</label>
-                            <input type="text" placeholder="Student Name" class="w-full px-4 py-3 rounded-xl form-input">
-                        </div>
-                        <div>
-                            <label class="text-xs text-slate-400 mb-1 block uppercase font-bold tracking-wider">Register Number</label>
-                            <input type="text" placeholder="9632XXXXXX" class="w-full px-4 py-3 rounded-xl form-input">
-                        </div>
-                        <div>
-                            <label class="text-xs text-slate-400 mb-1 block uppercase font-bold tracking-wider">Institutional Email</label>
-                            <div class="relative">
-                                <input type="email" placeholder="username" class="w-full px-4 py-3 pr-28 rounded-xl form-input">
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">@petengg.ac.in</span>
-                            </div>
+                <!-- Good Lab Practice & Site Protocol -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                    <div class="sp-card space-y-3">
+                        <h3 class="text-base font-black text-[#002147] border-b border-slate-200 pb-2">Testing Lab Rules</h3>
+                        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc list-inside">
+                            <li>Never operate Compression Testing Machine (CTM), UTM, or sieve shakers without faculty/lab assistant clearance.</li>
+                            <li>Keep protective guards closed during crushing or tensile tests—concrete specimens can spall explosively.</li>
+                            <li>Avoid bare-hand contact with wet cement/alkalis; wash skin promptly and wear nitrile/rubber gloves.</li>
+                            <li>Label soil, bitumen, and water samples clearly with date, batch, and hazard tag; dispose chemical reagents only in designated containers.</li>
+                            <li>Keep aisles, fire extinguishers, eyewash stations, and electrical panels unobstructed at all times.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sp-card space-y-3">
+                        <h3 class="text-base font-black text-[#002147] border-b border-slate-200 pb-2">Survey Camp &amp; Fieldwork</h3>
+                        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc list-inside">
+                            <li>Always work in buddy pairs or groups; sign out with expected location and return time before leaving base.</li>
+                            <li>On roadside surveys, wear high-visibility vests, set warning cones, and never step onto active lanes without a spotter.</li>
+                            <li>Check tripod leg locks and plumb before releasing a Total Station or Auto Level; carry instruments in locked cases.</li>
+                            <li>Plan hydration, sun protection, and shelter breaks; pause fieldwork immediately during lightning or heavy rainfall.</li>
+                            <li>Log raw field notes in ink with date, instrument serial, and benchmark; never erase—strike through errors neatly.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sp-card space-y-3 sm:col-span-2">
+                        <h3 class="text-base font-black text-[#002147] border-b border-slate-200 pb-2">5-Step Risk Assessment (Pre-Visit &amp; Site Safety)</h3>
+                        <div class="grid sm:grid-cols-5 gap-3 text-xs">
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">1. Identify</strong>Spot hazards: excavations, heights, overhead cranes, traffic, electricity, dust.</div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">2. Who&rsquo;s at Risk</strong>Students, faculty, site workers, and nearby public/pedestrians.</div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">3. Control</strong>Eliminate → Isolate → Barricade → Safe procedure → PPE (last line).</div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">4. Brief</strong>Run a 2-minute toolbox talk; confirm emergency contact &amp; assembly point.</div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">5. Report</strong>Log near-misses immediately; stop work if conditions turn unsafe.</div>
                         </div>
                     </div>
-                    <button class="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-900/50 mt-4">
-                        Submit for Verification
-                    </button>
                 </div>
+            </div>
+        </section>
+
+        <!-- 4. Technical Report Writing, Capstone & Citation Guide (Imperial & MIT inspired) -->
+        <section id="writing" class="space-y-6">
+            <div>
+                <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">Inspired by Imperial Library Subject Support &amp; MIT Design Sprints</p>
+                <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Technical Reports, Citations &amp; Research Integrity</h2>
+                <p class="text-slate-600 text-sm mt-1 max-w-3xl">How to structure engineering lab reports, mini-projects, and final-year theses—plus exact citation formats and responsible AI guidelines.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-5">
+                <!-- Report Anatomy -->
+                <div class="sp-card space-y-3">
+                    <h3 class="text-base font-black text-[#002147] border-b border-slate-200 pb-2">Structure of a Civil Engineering Report</h3>
+                    <ol class="space-y-2 text-xs text-slate-700 leading-relaxed list-decimal list-inside">
+                        <li><strong>Title &amp; Abstract (150–250 words):</strong> Problem, method, key numerical result, and main conclusion.</li>
+                        <li><strong>Introduction &amp; Scope:</strong> Site context, objectives, assumptions, and constraints.</li>
+                        <li><strong>Literature &amp; Code Review:</strong> Prior papers plus applicable IS/IRC/NBC clauses.</li>
+                        <li><strong>Methodology / Design Basis:</strong> Materials, loads, boundary conditions, test setup, or software version.</li>
+                        <li><strong>Calculations &amp; Results:</strong> Units on every step, labeled figures/tables, and clear factor-of-safety checks.</li>
+                        <li><strong>Discussion:</strong> Compare lab vs. code expectations; note sources of error, cost, and sustainability.</li>
+                        <li><strong>Conclusions &amp; Recommendations:</strong> Actionable, quantified findings—no new data here.</li>
+                        <li><strong>References &amp; Appendices:</strong> Full citations, raw data sheets, CAD drawings, and software outputs.</li>
+                    </ol>
+                </div>
+
+                <!-- Citation Examples -->
+                <div class="sp-card space-y-3">
+                    <h3 class="text-base font-black text-[#002147] border-b border-slate-200 pb-2">Quick Citation Templates</h3>
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <div class="font-bold text-[#002147] mb-1">IS Code (Standard Reference)</div>
+                            <div class="sp-cite-box">Bureau of Indian Standards, <em>IS 456:2000 — Plain and Reinforced Concrete: Code of Practice</em> (4th Revision). New Delhi: BIS, 2000.</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-[#002147] mb-1">Journal Article (IEEE Style)</div>
+                            <div class="sp-cite-box">A. Author and B. Author, &ldquo;Strength properties of recycled aggregate concrete,&rdquo; <em>Journal Name</em>, vol. 12, no. 3, pp. 45–56, 2025.</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-[#002147] mb-1">Textbook (Harvard Style)</div>
+                            <div class="sp-cite-box">Shetty, M.S. and Jain, A.K. (2019) <em>Concrete Technology: Theory and Practice</em>. 8th edn. New Delhi: S. Chand Publishing.</div>
+                        </div>
+                        <p class="text-slate-500 leading-relaxed">Tip: Store PDFs and BibTeX/RIS entries in <strong>Zotero</strong> or <strong>Mendeley</strong> from Semester V so your final-year bibliography generates automatically.</p>
+                    </div>
+                </div>
+
+                <!-- Integrity & Capstone Sprints -->
+                <div class="sp-card space-y-3">
+                    <h3 class="text-base font-black text-[#002147] border-b border-slate-200 pb-2">Academic Integrity &amp; AI Policy</h3>
+                    <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc list-inside">
+                        <li><strong>Never fabricate data:</strong> Report actual readings—even unexpected failures teach real engineering behaviour.</li>
+                        <li><strong>Verify AI outputs:</strong> Treat AI-generated formulas, code clauses, or citations as untrusted until verified against official IS codes, textbooks, or primary papers.</li>
+                        <li><strong>No blind software trust:</strong> Always run a hand-calculation sanity check (equilibrium, ΣF = 0, deflection magnitude) on ETABS / STAAD.Pro / PLAXIS outputs.</li>
+                        <li><strong>Disclose tools:</strong> State software versions (e.g., Revit 2025, QGIS 3.x) and cite external datasets/drawings honestly.</li>
+                    </ul>
+                    <div class="mt-3 p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900">
+                        <strong>Capstone Sprint Model (MIT/Imperial Style):</strong> Split your 16-week project into 3 sprints — <em>Sprint 1:</em> Problem brief, site data &amp; code basis → <em>Sprint 2:</em> Analysis, model &amp; prototype/testing → <em>Sprint 3:</em> Costing, sustainability check, drawings, poster &amp; viva.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Ethics & Sustainable Engineering (Leeds JBM / MIT Climate focus) -->
+        <section id="ethics" class="bg-[#002147] text-white rounded-3xl p-6 md:p-10 space-y-6">
+            <div>
+                <p class="text-blue-300 text-xs font-bold uppercase tracking-widest mb-1">Inspired by Leeds JBM Ethics &amp; Global Sustainability Standards</p>
+                <h2 class="text-2xl md:text-3xl font-black uppercase tracking-tight">Engineering Ethics &amp; Low-Carbon Infrastructure</h2>
+                <p class="text-slate-300 text-sm mt-1 max-w-3xl">Every structural calculation carries a social contract. Core principles you will be tested on in viva, interviews, and real site practice.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white/10 border border-white/15 rounded-xl p-5 space-y-1.5">
+                    <h3 class="font-black text-sm uppercase tracking-wider text-blue-200">Public Safety First</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Never approve under-strength concrete, missing rebar, or unshored excavations to meet deadlines or lower tender costs. Life safety overrides profit.</p>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-5 space-y-1.5">
+                    <h3 class="font-black text-sm uppercase tracking-wider text-blue-200">Honesty in Testing &amp; Signing</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Sign or certify only drawings, cube test reports, and site inspections you personally verified and are competent to assess.</p>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-5 space-y-1.5">
+                    <h3 class="font-black text-sm uppercase tracking-wider text-blue-200">Embodied Carbon Reduction</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Portland cement accounts for ~8% of global CO₂. Consider fly ash / GGBS blended cements, optimized member sizing, and recycled aggregates.</p>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-5 space-y-1.5">
+                    <h3 class="font-black text-sm uppercase tracking-wider text-blue-200">Lifecycle vs. Upfront Cost</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Evaluate durability, maintenance, energy efficiency, and flood/heat resilience over a 50–100 year design life—not just initial BOQ cost.</p>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-5 space-y-1.5">
+                    <h3 class="font-black text-sm uppercase tracking-wider text-blue-200">Water &amp; Biodiversity</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Design with rainwater harvesting, permeable pavements, greywater reuse, and minimal disruption to natural drainage channels and topsoil.</p>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-5 space-y-1.5">
+                    <h3 class="font-black text-sm uppercase tracking-wider text-blue-200">Whistleblowing &amp; Fairness</h3>
+                    <p class="text-xs text-slate-200 leading-relaxed">Disclose conflicts of interest, treat workers and local communities with dignity, and escalate unsafe shortcuts through proper engineering channels.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Software Learning Guide (Actionable workflows, not just links) -->
+        <section id="software" class="space-y-6">
+            <div>
+                <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">From Classroom to Industry Stack</p>
+                <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Civil Engineering Software Roadmap</h2>
+                <p class="text-slate-600 text-sm mt-1 max-w-3xl">What each tool does, when to start learning it, and a portfolio mini-project you can actually finish to impress recruiters.</p>
+            </div>
+            <div id="software-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 7. Engineering Disciplines & Career Paths (Upgraded interactive modals) -->
+        <section id="disciplines" class="space-y-6">
+            <div>
+                <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">Specialization Explorer</p>
+                <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Engineering Disciplines &amp; Career Opportunities</h2>
+                <p class="text-slate-600 text-sm mt-1">Select any specialization to inspect typical job roles, matching strengths, software stack, and key certifications.</p>
+            </div>
+            <div id="discipline-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 8. Career Toolkit, Resume Rewrites & Competitive Exams (Readable in-page!) -->
+        <section id="toolkit" class="space-y-6">
+            <div>
+                <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">Employability &amp; Licensure</p>
+                <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Career Toolkit, Exams &amp; Licensure Pathways</h2>
+                <p class="text-slate-600 text-sm mt-1">Practical templates and exam roadmaps directly readable here.</p>
+            </div>
+
+            <div role="tablist" aria-label="Career and exam toolkit" class="flex flex-wrap gap-2">
+                <button type="button" role="tab" class="sp-tab-btn" data-tk="resume" aria-selected="true">Resume &amp; Placement</button>
+                <button type="button" role="tab" class="sp-tab-btn" data-tk="linkedin" aria-selected="false">LinkedIn &amp; Portfolio</button>
+                <button type="button" role="tab" class="sp-tab-btn" data-tk="cover" aria-selected="false">Cover Letter Template</button>
+                <button type="button" role="tab" class="sp-tab-btn" data-tk="exams" aria-selected="false">GATE / Govt. / Global Chartership</button>
+            </div>
+
+            <div id="tk-resume" class="sp-panel is-active sp-card" role="tabpanel">
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-black text-[#002147]">The 1-Page Civil Engineering Resume Formula</h3>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+                            <li><strong>Header:</strong> Name, phone, email, Vallioor/relocation, LinkedIn, and portfolio link (PDF/GitHub/Behance with Revit renders).</li>
+                            <li><strong>Education:</strong> B.E. Civil Engineering, PETEC (CGPA, expected graduation, key electives/Honours/Minor).</li>
+                            <li><strong>Technical Skills (Grouped):</strong> <em>Design/Analysis:</em> ETABS, STAAD.Pro, AutoCAD · <em>BIM/GIS:</em> Revit, Navisworks, QGIS · <em>Mgmt:</em> Primavera P6, MS Project, Excel BOQ.</li>
+                            <li><strong>Projects &amp; Internships (3–4 bullets each):</strong> Action verb + tool/IS code + quantified result.</li>
+                            <li><strong>Fieldwork &amp; Leadership:</strong> Survey Camp, ERACE, FACEAT&amp;P, IIC ideas, Bvisor tasks, certifications.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-black text-[#002147]">Weak vs. Strong Resume Bullets</h3>
+                        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900">
+                            <strong class="uppercase tracking-wider block mb-1">Weak</strong>
+                            &ldquo;Did concrete cube testing during internship and helped the site engineer.&rdquo;
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            <strong class="uppercase tracking-wider block mb-1">Strong</strong>
+                            &ldquo;Tested 45 M25 concrete cubes as per IS 516 during a 4-week internship, tracking 7-day/28-day strengths and flagging 2 low-slump batches before slab casting.&rdquo;
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900">
+                            <strong class="uppercase tracking-wider block mb-1">Weak</strong>
+                            &ldquo;Learned Revit and made a house plan.&rdquo;
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            <strong class="uppercase tracking-wider block mb-1">Strong</strong>
+                            &ldquo;Modeled a G+3 RCC residential building in Autodesk Revit (LOD 300), extracted BOQ quantities, and ran clash checks in Navisworks reducing rework items by 18%.&rdquo;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tk-linkedin" class="sp-panel sp-card" role="tabpanel">
+                <div class="grid md:grid-cols-2 gap-6 text-sm text-slate-700">
+                    <div class="space-y-2.5">
+                        <h3 class="text-lg font-black text-[#002147]">Profile Setup Checklist</h3>
+                        <ul class="space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong>Headline Formula:</strong> <em>Final-Year B.E. Civil Engineering Student | Structural Design &amp; BIM (ETABS, Revit) | Open to Graduate Engineer Trainee Roles</em></li>
+                            <li><strong>Photo:</strong> Clean headshot with good lighting (formal or neat site helmet/vest photo).</li>
+                            <li><strong>Featured Section:</strong> Pin your best PDF portfolio (2–4 pages of plans, BMD/SFD, Revit 3D views, Survey Camp map, or lab graphs).</li>
+                            <li><strong>Skills:</strong> Add specific keywords recruiters filter: <em>IS 456, BBS, BOQ, AutoCAD, Revit, STAAD.Pro, ETABS, QGIS, Quality Control</em>.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2.5">
+                        <h3 class="text-lg font-black text-[#002147]">What to Post (Monthly Habit)</h3>
+                        <ul class="space-y-2 list-disc list-inside leading-relaxed">
+                            <li>A 3-photo breakdown of a lab experiment (slump, Proctor, sieve analysis) and what the curve tells engineers.</li>
+                            <li>A quick before/after screenshot of a rebar detailing sheet, QGIS watershed map, or Primavera Gantt schedule.</li>
+                            <li>Key takeaways from an industrial visit, ERACE symposium, or NPTEL course completion.</li>
+                            <li>Polite connection note to alumni on <a href="alumni.html" class="text-blue-700 font-semibold hover:underline">PETEC Alumni Network</a> asking one specific career question.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tk-cover" class="sp-panel sp-card" role="tabpanel">
+                <h3 class="text-lg font-black text-[#002147] mb-3">4-Paragraph Civil Engineering Cover Letter Template</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">1. Hook (Role + Company)</strong>State the exact role (e.g., Graduate Engineer Trainee – Structures / Site) and mention one real project or focus area of the firm (metros, highways, green buildings, water treatment).</div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">2. Proof of Technical Skill</strong>Highlight one concrete project or internship using software/codes: <em>&ldquo;In my G+4 RCC design using ETABS and IS 456/IS 1893, I verified drift limits and prepared BBS sheets.&rdquo;</em></div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">3. Field &amp; Team Readiness</strong>Mention practical exposure (Survey Camp, quality checks, safety discipline, ERACE teamwork) showing you integrate smoothly on site or in a design office.</div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-[#002147] block mb-1">4. Clean Call to Action</strong>Thank them, note your attached 1-page resume and portfolio link, and express readiness for a technical interview or site test.</div>
+                </div>
+            </div>
+
+            <div id="tk-exams" class="sp-panel sp-card" role="tabpanel">
+                <div class="sp-table-wrap">
+                    <table class="sp-table">
+                        <thead>
+                            <tr>
+                                <th>Exam / Pathway</th>
+                                <th>Who Runs It</th>
+                                <th>Career / Outcome</th>
+                                <th>Core Preparation Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-bold text-[#002147]">GATE (CE)</td>
+                                <td>IITs / IISc</td>
+                                <td>M.Tech at IITs/NITs, PSU jobs (IOCL, NTPC, NHAI, ONGC, etc.)</td>
+                                <td>Engineering Math, Strength of Materials, Structural Analysis, RCC/Steel, Geotech, Fluid/Hydraulics, Environmental, Transport, Geomatics</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-[#002147]">ESE / IES</td>
+                                <td>UPSC</td>
+                                <td>Group A Central Engineering Services (CPWD, Railways, BRO, CWC, etc.)</td>
+                                <td>General Studies &amp; Aptitude + deep Prelims/Mains Civil papers (objective + descriptive design)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-[#002147]">TNPSC CES / AE / JDO</td>
+                                <td>TNPSC</td>
+                                <td>Tamil Nadu Govt. Assistant Engineer (PWD, WRD, Highways, TWAD, TNHB)</td>
+                                <td>Tamil Eligibility + General Studies + Degree/Diploma-level Civil core &amp; IS codal provisions</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-[#002147]">SSC JE (Civil)</td>
+                                <td>SSC</td>
+                                <td>Junior Engineer in CPWD, MES, BRO, CWPRS</td>
+                                <td>Reasoning, General Awareness + rapid-fire Civil core (Building Materials, Estimation, Surveying, RCC, Soil)</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-[#002147]">IEI Chartered Engineer (CEng India)</td>
+                                <td>Institution of Engineers (India)</td>
+                                <td>Professional recognition for independent consultancy, valuation &amp; tender sign-off</td>
+                                <td>B.E. Civil + AMIE/MIE corporate membership + documented engineering experience</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold text-[#002147]">ICE / IStructE / FE &amp; PE</td>
+                                <td>UK (ICE, IStructE) &amp; USA (NCEES)</td>
+                                <td>Global chartership / licensure for international structural &amp; civil roles (UK, Middle East, US, Singapore)</td>
+                                <td>Accredited degree + Initial Professional Development logbook + design review/exams (e.g., FE Civil)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Global Open Learning Resources (Compact supplemental links) -->
+        <section id="open-learning" class="space-y-4">
+            <div>
+                <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-1">Supplemental Learning Portals</p>
+                <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight">Free Global Open Courseware &amp; Libraries</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://nptel.ac.in/courses/civil-engineering" target="_blank" rel="noopener noreferrer" class="sp-card hover:border-blue-400 transition block">
+                    <span class="sp-pill">India · IITs</span>
+                    <h3 class="font-black text-[#002147] mt-2 text-sm">NPTEL Civil Lectures</h3>
+                    <p class="text-xs text-slate-600 mt-1">Full IIT semester courses &amp; certification exams mapped to Anna University topics.</p>
+                </a>
+                <a href="https://ocw.mit.edu/search/?d=Civil%20and%20Environmental%20Engineering" target="_blank" rel="noopener noreferrer" class="sp-card hover:border-blue-400 transition block">
+                    <span class="sp-pill">MIT · USA</span>
+                    <h3 class="font-black text-[#002147] mt-2 text-sm">MIT OpenCourseWare (CEE)</h3>
+                    <p class="text-xs text-slate-600 mt-1">Free Course 1 lecture notes, problem sets, and exams from MIT CEE.</p>
+                </a>
+                <a href="https://books.open.tudelft.nl/home/catalog" target="_blank" rel="noopener noreferrer" class="sp-card hover:border-blue-400 transition block">
+                    <span class="sp-pill">TU Delft · NL</span>
+                    <h3 class="font-black text-[#002147] mt-2 text-sm">TU Delft OPEN Books</h3>
+                    <p class="text-xs text-slate-600 mt-1">Peer-reviewed open-access textbooks on risk, hydraulics, mechanics, and structures.</p>
+                </a>
+                <a href="https://www.edx.org/learn/civil-engineering" target="_blank" rel="noopener noreferrer" class="sp-card hover:border-blue-400 transition block">
+                    <span class="sp-pill">Global MOOC</span>
+                    <h3 class="font-black text-[#002147] mt-2 text-sm">edX &amp; Coursera Tracks</h3>
+                    <p class="text-xs text-slate-600 mt-1">Self-paced specializations in BIM, GIS, structural dynamics, and sustainable cities.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 10. Digital Classroom Access (Working validated mailto + copy) -->
+        <section id="classroom" class="bg-[#092947] rounded-3xl p-6 md:p-10 text-white">
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-4">
+                    <span class="inline-block px-3 py-1 bg-blue-600 rounded-full text-xs font-bold tracking-widest uppercase">Lifelong Learning</span>
+                    <h2 class="text-2xl md:text-3xl font-black uppercase tracking-tight">Join the Digital Classroom</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Request access to department lecture notes, solved IS-code examples, and continuous learning modules on Google Classroom. Requests are verified against your PETEC Register Number.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2 text-xs">
+                        <a href="calculators.html" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 transition">Try Civil Calculators</a>
+                        <a href="department_calendar.html" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 transition">View Academic Calendar</a>
+                        <a href="labs.html" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 transition">Explore Labs</a>
+                    </div>
+                </div>
+
+                <form id="classroom-form" class="bg-white/5 border border-white/15 rounded-2xl p-6 space-y-4" novalidate>
+                    <h3 class="text-lg font-bold">Request Verification Access</h3>
+                    <div>
+                        <label for="cls-name" class="text-xs text-slate-300 mb-1 block uppercase font-bold tracking-wider">Full Name *</label>
+                        <input id="cls-name" type="text" required placeholder="Student Name" class="sp-form-input">
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="cls-reg" class="text-xs text-slate-300 mb-1 block uppercase font-bold tracking-wider">Register Number *</label>
+                            <input id="cls-reg" type="text" required placeholder="e.g. 9632..." class="sp-form-input">
+                        </div>
+                        <div>
+                            <label for="cls-sem" class="text-xs text-slate-300 mb-1 block uppercase font-bold tracking-wider">Current Year / Sem</label>
+                            <select id="cls-sem" class="sp-form-input" style="background:#0f3356;">
+                                <option value="Year I (Sem I/II)">Year I (Sem I/II)</option>
+                                <option value="Year II (Sem III/IV)">Year II (Sem III/IV)</option>
+                                <option value="Year III (Sem V/VI)">Year III (Sem V/VI)</option>
+                                <option value="Year IV (Sem VII/VIII)">Year IV (Sem VII/VIII)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cls-email" class="text-xs text-slate-300 mb-1 block uppercase font-bold tracking-wider">Institutional Email *</label>
+                        <div class="relative">
+                            <input id="cls-email" type="text" required placeholder="username" class="sp-form-input pr-32">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 font-bold text-xs">@petengg.ac.in</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button type="submit" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition">Send Request Email</button>
+                        <button type="button" id="cls-copy" class="px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition">Copy Request</button>
+                    </div>
+                    <p id="cls-status" class="text-xs font-semibold" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
 
     </main>
 
-    <footer class="max-w-7xl mx-auto mt-8 pb-8 text-center text-slate-400 text-xs border-t border-slate-200 pt-6">
-        <div class="flex justify-center space-x-4 mb-4">
-            <a href="magazine.html" class="hover:text-blue-600">Magazine</a>
-            <a href="alumni.html" class="hover:text-blue-600">Alumni Portal</a>
-            <a href="consultancy.html" class="hover:text-blue-600">Consultancy</a>
+    <footer class="bg-[#002147] text-white py-10 px-4 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-300">
+            <p>&copy; 2026 Department of Civil Engineering | PET Engineering College, Vallioor</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="curriculum.html" class="hover:text-white">Curriculum</a>
+                <a href="magazine.html" class="hover:text-white">Magazine</a>
+                <a href="alumni.html" class="hover:text-white">Alumni</a>
+                <a href="consultancy.html" class="hover:text-white">Consultancy</a>
+                <a href="contact.html" class="hover:text-white">Contact</a>
+            </div>
         </div>
-        <p>&copy; 2026 PETEC Civil Engineering Hub. Curated academic resources based on standard engineering principles.</p>
     </footer>
 
-    <!-- Unified Modal for Discipline & Toolkit -->
-    <div id="generalModal" class="modal-overlay" onclick="closeModal(event)">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 shadow-2xl relative" onclick="event.stopPropagation()">
-            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900 transition">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-            <div id="modalContent" class="space-y-6">
-                <!-- Content injected via JS -->
-            </div>
+    <!-- Discipline Detail Modal -->
+    <div id="discModal" class="sp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="discModalTitle" hidden>
+        <div class="sp-modal">
+            <button type="button" id="discModalClose" aria-label="Close details" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#092947] font-black text-lg flex items-center justify-center">&times;</button>
+            <div id="discModalContent" class="space-y-4"></div>
         </div>
     </div>
 
     <script>
-        const disciplineData = {
-            structural: {
-                title: "Structural Engineering",
-                focus: "Focuses on the bones and muscles of buildings. You'll ensure safe load paths for global landmarks.",
-                suitable: "Excel in Engineering Mechanics and Math.",
-                qualities: "Enjoy complex problem solving. Have a keen interest in stability and physics.",
-                roles: ["Seismic Analyst", "High-Rise Designer", "Offshore Platform Engineer", "Bridge Engineer"],
-                software: ["STAAD.Pro", "ETABS", "SAP2000", "Revit Structure"]
-            },
-            bim: {
-                title: "BIM & Digital Twins",
-                focus: "Manage the digital lifecycle of infrastructure. Coordinate disciplines and optimize construction through 3D/4D/5D data.",
-                suitable: "Tech-savvy students with a strong spatial imagination.",
-                qualities: "Highly detail-oriented. Enjoys inter-disciplinary collaboration.",
-                roles: ["BIM Modeler", "VDC Coordinator", "BIM Manager", "Digital Twin Specialist"],
-                software: ["Autodesk Revit", "Navisworks", "BIM 360", "Tekla Structures"]
-            },
-            govt: {
-                title: "Government & Public Sector",
-                focus: "Work on national-scale infrastructure including Railways, Highways (NHAI), and Aerospace (ISRO).",
-                suitable: "Students seeking stability and national service impact.",
-                qualities: "Strong adherence to codes and standards. Competitive exam focus.",
-                roles: ["IES Officer", "Assistant Engineer (PWD/WRD)", "Junior Engineer (SSC)", "Planning Officer"],
-                software: ["AutoCAD", "MS Project", "Excel for Estimations", "Primavera"]
-            },
-            geotechnical: {
-                title: "Geotechnical Engineering",
-                focus: "Master the earth. You'll design the critical systems that keep structures rooted and stable.",
-                suitable: "Fascinated by geology and soil mechanics.",
-                qualities: "Detail-oriented. Enjoy site investigations and laboratory analysis.",
-                roles: ["Foundation Engineer", "Site Investigation Specialist", "Tunnel Engineer", "Earth Dam Designer"],
-                software: ["PLAXIS", "GeoStudio", "gINT", "FLAC3D"]
-            },
-            transportation: {
-                title: "Transportation Engineering",
-                focus: "Architect of the grid. Design the networks that connect cities and move civilizations.",
-                suitable: "Logical thinkers with interest in logistics and planning.",
-                qualities: "Strong spatial awareness and interest in urban data/traffic flow.",
-                roles: ["Traffic Signal Engineer", "Highway Geometric Designer", "Airport Architect", "Transit Planner"],
-                software: ["Civil 3D", "Bentley OpenRoads", "PTV Vissim", "Synchro"]
-            },
-            environmental: {
-                title: "Environmental Engineering",
-                focus: "Guardian of the flow. Manage the world's most precious resource and solve pollution challenges through technology.",
-                suitable: "Passionate about sustainability and biology/chemistry.",
-                qualities: "Strong simulation skills and environmental ethics.",
-                roles: ["Water Quality Analyst", "EHS Specialist", "Solid Waste Manager", "Environmental Consultant"],
-                software: ["QGIS", "HEC-RAS", "EPANET", "SWMM"]
-            }
-        };
+    (() => {
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-        const toolkitData = {
-            linkedin: {
-                title: "LinkedIn Optimization",
-                icon: "fab fa-linkedin",
-                content: `
-                    <div class="space-y-4">
-                        <p class="text-slate-600">Your digital presence is your first impression in the industry.</p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                <h4 class="font-bold text-blue-700 text-sm mb-2">Profile Hygiene</h4>
-                                <ul class="text-sm text-slate-600 space-y-2">
-                                    <li>• Professional Headshot in site/office gear</li>
-                                    <li>• Keyword-rich headline (e.g., Structural Engineer | Revit Expert)</li>
-                                    <li>• Summarize your project achievements</li>
-                                </ul>
-                            </div>
-                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                                <h4 class="font-bold text-blue-700 text-sm mb-2">Content Strategy</h4>
-                                <ul class="text-sm text-slate-600 space-y-2">
-                                    <li>• Post certifications from edX/Coursera</li>
-                                    <li>• Share insights from your lab projects</li>
-                                    <li>• Engage with senior PEs and site managers</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                `
+        // 1. 4-Year Roadmap (MIT CEE inspired, adapted to PETEC Civil)
+        const roadmap = [
+            {
+                tab: 'Year 1',
+                title: 'First Year — Build Strong Fundamentals & Habits',
+                summary: 'Master mathematics, mechanics, drawing, and Python—the foundations behind every structural and digital civil engineering tool.',
+                pillars: [
+                    ['Academics', ['Focus deeply on Calculus, Linear Algebra, Engineering Mechanics, and Engineering Drawing (orthographic/isometric thinking).', 'Learn Python basics early—automate unit conversions, truss checks, and lab graphs instead of only manual sheets.', 'Practice reading dimensions and units accurately in every assignment (kN vs N, mm vs m).']],
+                    ['Hands-On & Fieldwork', ['Use Makerspace / Engineering Practices Lab to see real carpentry, plumbing, welding, and masonry joints.', 'Start keeping a neat engineering notebook with date, sketches, and clear assumptions.', 'Ask seniors and faculty about ongoing Bvisor or IIC ideas you can observe.']],
+                    ['Community & Clubs', ['Join ERACE Student Association and FACEAT&P Student Chapter from semester one.', 'Attend department symposiums, alumni talks, and technical quiz sessions to discover which civil domain excites you.']],
+                    ['Career Foundations', ['Create a clean LinkedIn profile and institutional email signature.', 'Complete 1 beginner NPTEL or CAD/BIM orientation course during semester break.', 'Keep your CGPA strong (7.5+ target) to stay eligible for top recruiters and GATE/Honours tracks.']]
+                ]
             },
-            placement: {
-                title: "Placement Blueprint",
-                icon: "fas fa-file-invoice",
-                content: `
-                    <div class="space-y-4">
-                        <p class="text-slate-600">Strategic approach to landing roles in top-tier engineering firms.</p>
-                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
-                            <h4 class="font-bold text-blue-800 text-sm mb-2">The 1-Page Rule</h4>
-                            <p class="text-xs text-slate-700">Keep it concise. Quantify impact: "Reduced material waste by 12% through better calculation" is better than "Managed material usage".</p>
-                        </div>
-                        <ul class="text-sm text-slate-600 space-y-2">
-                            <li>• <b>ATS Ready:</b> Use standard section headers like "Experience" and "Skills".</li>
-                            <li>• <b>Project Highlights:</b> Include a QR code linking to your BIM models or site photos.</li>
-                            <li>• <b>Certification Stack:</b> Highlight Revit and Primavera expertise clearly.</li>
-                        </ul>
-                    </div>
-                `
+            {
+                tab: 'Year 2',
+                title: 'Second Year — Master Core Civil Subjects & Lab Craft',
+                summary: 'Transition from general engineering to Fluid Mechanics, Strength of Materials, Concrete Technology, Soil Mechanics, Surveying, and RCC basics.',
+                pillars: [
+                    ['Academics', ['Treat Strength of Materials (SFD/BMD), Fluid Mechanics, and Soil Mechanics as non-negotiable pillars for both placements and GATE.', 'Start reading IS 456:2000 and IS 10262 clauses alongside class notes rather than memorizing tables.', 'Consider Honours/Minor interests ahead of Year 3 registration (R2025).']],
+                    ['Hands-On & Fieldwork', ['In Surveying, Soil, Concrete, and Hydraulics labs, learn calibration, error sources, and why a result passes or fails.', 'Learn AutoCAD / Computer-Aided Building Drawing to read real G+2 architectural and structural plans.', 'Apply for a 2–4 week summer site internship observing excavation, formwork, rebar tying, and concreting.']],
+                    ['Community & Clubs', ['Volunteer to coordinate an ERACE workshop or write a short technical note for Civiverse magazine.', 'Visit the department IIC repository and test one small problem-solving prototype idea.']],
+                    ['Career Foundations', ['Build your first 2 portfolio artifacts: (1) a residential CAD floor plan + elevation, (2) one lab analysis Excel workbook.', 'Start light weekly revision of core formulas for GATE/TNPSC/SSC JE.']]
+                ]
             },
-            coverletter: {
-                title: "Cover Letter Strategy",
-                icon: "fas fa-envelope-open-text",
-                content: `
-                    <div class="space-y-4">
-                        <p class="text-slate-600">The narrative bridge between your CV and the company's needs.</p>
-                        <div class="grid grid-cols-1 gap-4">
-                            <div class="p-4 border-l-4 border-blue-500 bg-slate-50">
-                                <h4 class="font-bold text-slate-800 text-sm mb-1">Focus on "The Gap"</h4>
-                                <p class="text-xs text-slate-600">Identify a problem the firm is solving (e.g., smart city drainage) and explain how your specific skill set solves it.</p>
-                            </div>
-                            <div class="p-4 border-l-4 border-blue-500 bg-slate-50">
-                                <h4 class="font-bold text-slate-800 text-sm mb-1">Call to Action</h4>
-                                <p class="text-xs text-slate-600">Don't just wait. Propose a specific time for an interview or a project discussion.</p>
-                            </div>
-                        </div>
-                    </div>
-                `
+            {
+                tab: 'Year 3',
+                title: 'Third Year — Specialize, Software Stack & Internships',
+                summary: 'Tackle Structural Analysis, Foundation Engineering, Steel Design, Wastewater, Survey Camp, and pick your elective stream/vertical.',
+                pillars: [
+                    ['Academics', ['Choose Programme/Professional Electives aligned to a coherent track (Structures, BIM/Construction, Geotech, Transport, Water/Env, or Infrastructure).', 'Pair analysis courses with IS 800, IS 1893, and IS 13920 ductile detailing fundamentals.', 'Start using Zotero/Mendeley to organize standards and papers for your upcoming capstone project.']],
+                    ['Hands-On & Fieldwork', ['Take full ownership of your 2-week Survey Camp—traverse closure, contouring, and Total Station workflow.', 'Complete a serious Summer Internship (design office or construction site) and maintain a daily site diary with photos and observations.', 'Explore Revit (BIM), ETABS/STAAD.Pro, Primavera P6, or QGIS through one complete model project.']],
+                    ['Community & Clubs', ['Take leadership roles in ERACE, FACEAT&P, IIC, or the Civiverse editorial committee.', 'Collaborate with faculty on a small research study or consultancy observation through Bvisor.']],
+                    ['Career Foundations', ['Finalize a crisp 1-page ATS resume + 3-page visual project portfolio PDF.', 'Begin structured mock tests if targeting GATE, ESE, TNPSC AE, or SSC JE.', 'Attend placement training and technical mock interviews early.']]
+                ]
+            },
+            {
+                tab: 'Year 4',
+                title: 'Fourth Year — Capstone, Placements & Career Launch',
+                summary: 'Deliver a rigorous final-year project, solidify software & codal fluency, and transition confidently to industry or postgraduate study.',
+                pillars: [
+                    ['Academics', ['Run your Capstone Project in 3 sprints: Problem & Code Basis → Analysis/Testing → Costing, Sustainability & Drawings.', 'Focus on Estimation, Costing & Valuation (BOQ/BBS), Prestressed Concrete, and Irrigation/Project Management.', 'Always validate software outputs with hand-calculated equilibrium and sanity checks.']],
+                    ['Hands-On & Fieldwork', ['Present your work at a student conference, poster session, or submit a paper with your guide.', 'Document your project cleanly with drawings, test curves, embodied-carbon notes, and cost summary.']],
+                    ['Community & Clubs', ['Mentor Year 1–2 juniors through ERACE / Discover Civil sessions and share internship lessons.', 'Connect with PETEC Alumni before graduation to build your long-term professional network.']],
+                    ['Career Foundations', ['Sit for campus drives, apply strategically with tailored cover letters, and sit GATE/ESE/competitive exams as planned.', 'Keep copies of all transcripts, internship certificates, lab manuals, and clean portfolio PDFs archived.', 'Start planning long-term professional registration (IEI CEng / ICE / IStructE / FE Civil).']]
+                ]
             }
-        };
+        ];
 
-        function openDiscipline(id) {
-            const data = disciplineData[id];
-            const content = document.getElementById('modalContent');
-            content.innerHTML = `
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-drafting-compass text-white text-xl"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold text-slate-900">${data.title}</h2>
+        const rmTabs = document.getElementById('roadmap-tabs');
+        const rmPanel = document.getElementById('roadmap-panel');
+        function renderRoadmap(idx) {
+            const y = roadmap[idx];
+            rmTabs.querySelectorAll('.sp-tab-btn').forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
+            rmPanel.innerHTML = `
+                <div class="mb-5 pb-4 border-b border-slate-200">
+                    <h3 class="text-xl md:text-2xl font-black text-[#002147]">${esc(y.title)}</h3>
+                    <p class="text-sm text-slate-600 mt-1">${esc(y.summary)}</p>
                 </div>
-                <div class="space-y-4">
-                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                        <h4 class="text-sm font-bold text-blue-700 uppercase mb-1">Core Focus</h4>
-                        <p class="text-slate-700 text-sm leading-relaxed">${data.focus}</p>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <h4 class="text-sm font-bold text-slate-900 mb-1">Suitable Students:</h4>
-                            <p class="text-xs text-slate-600">${data.suitable}</p>
-                            <h4 class="text-sm font-bold text-slate-900 mt-4 mb-2">Suggested Software:</h4>
-                            <div class="flex flex-wrap gap-2">
-                                ${data.software.map(s => `<span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-[10px] font-bold">${s}</span>`).join('')}
-                            </div>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-bold text-slate-900 mb-2">Career Roles:</h4>
-                            <div class="space-y-2">
-                                ${data.roles.map(r => `<div class="p-2 bg-slate-50 rounded-lg text-xs text-slate-700 font-medium"><i class="fas fa-user-tie text-blue-400 mr-2"></i> ${r}</div>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            showModal();
+                <div class="grid md:grid-cols-2 gap-4">
+                    ${y.pillars.map(([name, pts]) => `
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="text-xs font-black uppercase tracking-wider text-blue-700 mb-2">${esc(name)}</h4>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+                                ${pts.map(p => `<li>${esc(p)}</li>`).join('')}
+                            </ul>
+                        </div>`).join('')}
+                </div>`;
+        }
+        rmTabs.innerHTML = roadmap.map((y, i) => `<button type="button" role="tab" class="sp-tab-btn" aria-selected="${i === 0}" data-rm="${i}">${esc(y.tab)}</button>`).join('');
+        rmTabs.querySelectorAll('.sp-tab-btn').forEach(b => b.addEventListener('click', () => renderRoadmap(Number(b.dataset.rm))));
+        renderRoadmap(0);
+
+        // 2. Quick-Reference Handbook Data
+        const isCodes = [
+            ['IS 456:2000', 'Structures / RCC', 'Plain and reinforced concrete — design loads, durability, cover, L/d, flexure, shear & deflection.'],
+            ['IS 800:2007', 'Structures / Steel', 'General construction in steel — Limit State design of tension, compression, flexural & bolted/welded members.'],
+            ['IS 875 (Parts 1–5)', 'Loading', 'Design loads for buildings: Dead (Pt 1), Imposed/Live (Pt 2), Wind (Pt 3), Snow (Pt 4), Special/Combos (Pt 5).'],
+            ['IS 1893 (Part 1):2016', 'Earthquake', 'Criteria for earthquake resistant design — seismic zones II–V, response spectrum, base shear, drift limits.'],
+            ['IS 13920:2016', 'Seismic Detailing', 'Ductile design and detailing of RC structures subjected to seismic forces (stirrup spacing, confinement).'],
+            ['IS 10262:2019', 'Concrete Mix', 'Guidelines for concrete mix proportioning (target strength, W/C ratio, SCMs like fly ash/GGBS).'],
+            ['IS 383:2016', 'Aggregates', 'Coarse and fine aggregate for concrete — grading zones I–IV, flakiness, elongation, recycled aggregates.'],
+            ['IS 516 / IS 1199', 'Concrete Testing', 'Strength testing (cube/cylinder/flexure, NDT) and fresh concrete sampling/workability (slump, compaction).'],
+            ['IS 1786:2008', 'Rebar Steel', 'High strength deformed steel bars (Fe415, Fe500, Fe500D, Fe550D) — yield, elongation, bend/rebend.'],
+            ['IS 2720 (Parts)', 'Geotechnical', 'Methods of test for soils — water content, grain size, Atterberg limits, Proctor, permeability, shear, consolidation.'],
+            ['IS 1498 / IS 6403', 'Foundations', 'Soil classification (IS 1498) and bearing capacity calculation of shallow foundations (IS 6403).'],
+            ['IS 10500:2012', 'Water Quality', 'Drinking water specification — pH (6.5–8.5), TDS (500/2000 mg/L), hardness, chloride, fluoride, coliform.'],
+            ['IS 1200 (Parts)', 'Measurement', 'Standard method of measurement of building and civil engineering works for BOQ & billing.'],
+            ['IRC 37 / IRC 58', 'Pavements', 'Design of flexible pavements (IRC 37) and rigid plain-jointed cement concrete pavements (IRC 58).'],
+            ['NBC 2016', 'Building Code', 'National Building Code of India — fire safety, ventilation, structural safety, sustainability & plumbing.']
+        ];
+
+        const materials = [
+            ['Plain Cement Concrete (PCC)', '24.0 kN/m³', 'Approx. 2400 kg/m³; typical blinding/levelling & gravity mass concrete'],
+            ['Reinforced Cement Concrete (RCC)', '25.0 kN/m³', 'Approx. 2500 kg/m³ (IS 875 Pt 1 standard design unit weight)'],
+            ['Structural / Rebar Steel', '78.5 kN/m³', '7850 kg/m³; unit weight per metre ≈ D² / 162.2 kg/m (D in mm)'],
+            ['OPC Cement (Loose / Bulk)', '14.4 kN/m³', '1440 kg/m³; 1 standard bag = 50 kg ≈ 0.0347 m³'],
+            ['Dry Sand / Fine Aggregate', '15.5–16.5 kN/m³', 'Bulk density varies with moisture (bulking peaks around 4–6% moisture)'],
+            ['Coarse Aggregate (20 mm)', '15.0–16.5 kN/m³', 'Check flakiness/elongation & specific gravity (~2.65–2.75) per IS 2386'],
+            ['Common Burnt Clay Brick Masonry', '18.5–20.0 kN/m³', 'Standard modular brick 190 × 90 × 90 mm (nominal 200 × 100 × 100 mm)'],
+            ['AAC Block Masonry', '6.0–7.5 kN/m³', 'Lightweight thermal/acoustic walling; reduces dead load on frames'],
+            ['Fresh Water', '9.81 kN/m³', '1000 kg/m³ at 4°C; 1 m³ = 1000 litres'],
+            ['Bitumen (Paving Grade)', '10.1–10.6 kN/m³', 'VG-10 / VG-30 / VG-40 selected by regional climate & traffic'],
+            ['Timber (Seasoned Hardwood)', '6.0–8.5 kN/m³', 'Depends strongly on species and moisture content'],
+            ['Concrete Elastic Modulus Ec', '5000 √fck MPa', 'IS 456: M20 ≈ 22.36 GPa · M25 = 25.0 GPa · M30 ≈ 27.39 GPa']
+        ];
+
+        const formulas = [
+            ['Mechanics & Beams', 'Maximum Bending Moment & Shear (SSB)', 'UDL: Mmax = wL²/8, Vmax = wL/2   |   Central Point: Mmax = PL/4, Vmax = P/2', 'Check equilibrium (ΣV=0, ΣM=0) and units (kN, m, kN·m) before sizing sections.'],
+            ['Mechanics & Beams', 'Flexural & Shear Stress', 'σ = M·y / I   |   τ = (V·Q) / (I·b)   |   Deflection (UDL SSB): δ = 5wL⁴ / (384EI)', 'Euler critical buckling load: Pcr = π²·E·I / (Le)².'],
+            ['RCC (IS 456 LSM)', 'Limiting Neutral Axis & Moment', 'xu,max/d = 0.53 (Fe250), 0.48 (Fe415), 0.46 (Fe500)', 'Mu,lim = 0.148 fck bd² (Fe250), 0.138 fck bd² (Fe415), 0.133 fck bd² (Fe500).'],
+            ['RCC (IS 456)', 'Development Length & Cover', 'Ld = (φ · σs) / (4 · τbd)   |   Min Clear Cover: Footing 50, Col 40, Beam 25, Slab 20 mm', 'Nominal cover increases for Moderate/Severe/Very Severe exposure (IS 456 Table 16).'],
+            ['Steel Design', 'Steel Bar Weight & Net Area', 'W (kg/m) = D² / 162.2 (D in mm)   |   12 m bar ≈ (D² / 162.2) × 12', 'Example: 12 mm bar → 0.888 kg/m ≈ 10.65 kg per 12 m bar.'],
+            ['Soil Mechanics', 'Phase Relationships', 'e = Vv/Vs   |   n = e/(1+e)   |   S·e = w·G   |   γd = γ / (1 + w)', 'Proctor dry density curves peak at Optimum Moisture Content (OMC) and MDD.'],
+            ['Soil Mechanics', 'Bearing Capacity (Terzaghi Strip)', 'qu = c·Nc + q·Nq + 0.5·γ·B·Nγ   |   Allowable = qu / FOS (typical 2.5–3)', 'Correct water table location if within depth B below foundation base.'],
+            ['Hydraulics', 'Flow, Friction & Open Channel', 'Q = A·V   |   Re = ρVD / μ   |   Manning: V = (1/n)·R^(2/3)·S^(1/2)', 'Darcy-Weisbach head loss: hf = f·L·V² / (2gD). Laminar if Re < 2000 (pipe).'],
+            ['Surveying', 'Curvature, Refraction & Area', 'Combined Corr. = -0.0673·d² (m, d in km)   |   Simpson: (d/3)[O0+On+4ΣOodd+2ΣOeven]', 'Always close traverse and distribute angular/linear closing errors (Bowditch).'],
+            ['Transportation', 'Sight Distance & Superelevation', 'SSD = 0.278·V·t + V² / (254·f)   |   e + f = V² / (127·R)', 'V in km/h, R in m, t ≈ 2.5 s reaction time, f ≈ 0.35–0.40 longitudinal / 0.15 lateral.']
+        ];
+
+        const labTests = [
+            ['Concrete Slump Test', 'IS 1199', 'Low: 25–75 mm (lightly reinforced) · Medium: 75–100 mm (normal RCC) · High/Pumpable: 100–150 mm.'],
+            ['Concrete Cube Compressive Strength', 'IS 516', '3 cubes per test sample (150 mm); typical 7-day ≈ 65–70% of fck, 28-day mean ≥ fck (IS 456 compliance criteria).'],
+            ['Normal Consistency & Setting Time (Cement)', 'IS 4031', 'OPC 43/53: Initial setting ≥ 30 min · Final setting ≤ 600 min · Soundness (Le Chatelier) ≤ 10 mm.'],
+            ['Fine Aggregate Sieve Analysis', 'IS 383 / 2386', 'Zone I (coarse) to Zone IV (fine). Fineness Modulus typical: Fine 2.2–2.6 · Medium 2.6–2.9 · Coarse 2.9–3.2.'],
+            ['Steel Rebar Tensile & Bend Test', 'IS 1786', 'Verify yield stress (e.g., Fe500D ≥ 500 MPa), TS/YS ratio (≥ 1.10 for Fe500D), and elongation without cracking.'],
+            ['Atterberg Limits (LL, PL, PI)', 'IS 2720 Pt 5', 'PI = LL − PL. Used with Casagrande A-line plasticity chart (IS 1498) to classify clays (CL/CH) vs silts (ML/MH).'],
+            ['Standard / Modified Proctor', 'IS 2720 Pt 7/8', 'Plots dry density γd vs water content w to find OMC & MDD for embankment/subgrade compaction control (often ≥ 95–98% MDD).'],
+            ['Aggregate Impact & Los Angeles Abrasion', 'IS 2386 Pt 4', 'Road surface wearing course: typical max Impact ≤ 30%, Los Angeles Abrasion ≤ 30–35% (per MoRTH).'],
+            ['Bitumen Penetration & Softening Point', 'IS 1203 / 1205', 'VG-30 typically 50–70 (0.1 mm) penetration at 25°C; softening point ≥ 47°C.'],
+            ['Drinking Water Check', 'IS 10500', 'pH 6.5–8.5 · TDS 500 mg/L (acceptable) / 2000 mg/L (permissible) · Hardness 200/600 mg/L · E. coli: absent.']
+        ];
+
+        const hbCodes = document.getElementById('hb-codes');
+        const hbMaterials = document.getElementById('hb-materials');
+        const hbFormulas = document.getElementById('hb-formulas');
+        const hbLabtests = document.getElementById('hb-labtests');
+        const hbSearch = document.getElementById('handbook-search');
+
+        function renderHandbook(query = '') {
+            const q = query.trim().toLowerCase();
+
+            const fc = q ? isCodes.filter(r => r.join(' ').toLowerCase().includes(q)) : isCodes;
+            hbCodes.innerHTML = fc.length
+                ? `<div class="sp-table-wrap"><table class="sp-table"><thead><tr><th>Code</th><th>Domain</th><th>What It Covers</th></tr></thead><tbody>${fc.map(([c, d, t]) => `<tr><td><span class="sp-code">${esc(c)}</span></td><td class="font-semibold text-[#002147] whitespace-nowrap">${esc(d)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div>`
+                : `<p class="text-sm text-slate-500 p-4">No IS codes match &ldquo;${esc(query)}&rdquo;.</p>`;
+
+            const fm = q ? materials.filter(r => r.join(' ').toLowerCase().includes(q)) : materials;
+            hbMaterials.innerHTML = fm.length
+                ? `<div class="sp-table-wrap"><table class="sp-table"><thead><tr><th>Material / Property</th><th>Typical Design Value</th><th>Notes</th></tr></thead><tbody>${fm.map(([m, v, n]) => `<tr><td class="font-semibold text-[#002147]">${esc(m)}</td><td><span class="sp-code">${esc(v)}</span></td><td>${esc(n)}</td></tr>`).join('')}</tbody></table></div>`
+                : `<p class="text-sm text-slate-500 p-4">No materials match &ldquo;${esc(query)}&rdquo;.</p>`;
+
+            const ff = q ? formulas.filter(r => r.join(' ').toLowerCase().includes(q)) : formulas;
+            hbFormulas.innerHTML = ff.length
+                ? `<div class="grid md:grid-cols-2 gap-4">${ff.map(([cat, title, eq, note]) => `<div class="sp-card"><span class="sp-pill">${esc(cat)}</span><h3 class="text-sm font-black text-[#002147] mt-2">${esc(title)}</h3><div class="sp-formula">${esc(eq)}</div><p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(note)}</p></div>`).join('')}</div>`
+                : `<p class="text-sm text-slate-500 p-4">No formulas match &ldquo;${esc(query)}&rdquo;.</p>`;
+
+            const fl = q ? labTests.filter(r => r.join(' ').toLowerCase().includes(q)) : labTests;
+            hbLabtests.innerHTML = fl.length
+                ? `<div class="sp-table-wrap"><table class="sp-table"><thead><tr><th>Test Name</th><th>Reference</th><th>Key Range / Acceptance Notes</th></tr></thead><tbody>${fl.map(([n, c, d]) => `<tr><td class="font-semibold text-[#002147]">${esc(n)}</td><td><span class="sp-code">${esc(c)}</span></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div>`
+                : `<p class="text-sm text-slate-500 p-4">No lab tests match &ldquo;${esc(query)}&rdquo;.</p>`;
         }
 
-        function openToolkit(id) {
-            const data = toolkitData[id];
-            const content = document.getElementById('modalContent');
-            content.innerHTML = `
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
-                        <i class="${data.icon} text-white text-xl"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold text-slate-900">${data.title}</h2>
-                </div>
-                <div class="mt-4">
-                    ${data.content}
-                </div>
-            `;
-            showModal();
-        }
+        document.querySelectorAll('[data-hb]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.hb;
+                document.querySelectorAll('[data-hb]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+                ['codes', 'materials', 'formulas', 'labtests'].forEach(k => {
+                    document.getElementById(`hb-${k}`).classList.toggle('is-active', k === key);
+                });
+            });
+        });
+        hbSearch.addEventListener('input', () => renderHandbook(hbSearch.value));
+        renderHandbook('');
 
-        function showModal() {
-            document.getElementById('generalModal').style.display = 'flex';
+        // 3. Interactive PPE Checklist
+        const ppeItems = [
+            ['Safety Helmet (Hard Hat)', 'IS 2925 / EN 397 compliant — mandatory on construction sites and under active lifting.'],
+            ['Steel / Composite-Toe Boots', 'Slip- and puncture-resistant sole for CTM/concrete labs, workshops, and sites.'],
+            ['High-Visibility Reflective Vest', 'Required for roadside surveying, traffic counts, and active earthwork zones.'],
+            ['Safety Goggles / Glasses', 'For aggregate crushing, grinding, welding, chemical mixing, and drilling dust.'],
+            ['Task-Matched Gloves', 'Nitrile/rubber for wet cement & water lab chemicals; cotton/cut-resistant for rebar & tools.'],
+            ['Cotton Lab Coat / Coverall', 'Protects skin/clothing during chemistry, environmental, soil, and bitumen testing.'],
+            ['Dust Mask (N95 / FFP2)', 'Essential when sieving dry cement, fly ash, lime, or fine soil aggregates.'],
+            ['Ear Protection (Plugs / Muffs)', 'For loud compaction rigs, aggregate crushers, concrete vibrators, and workshops.']
+        ];
+        const ppeList = document.getElementById('ppe-list');
+        const ppeCount = document.getElementById('ppe-count');
+        const ppeBar = document.getElementById('ppe-bar');
+        ppeList.innerHTML = ppeItems.map(([t, d], i) => `
+            <label class="sp-check-item">
+                <input type="checkbox" data-ppe="${i}">
+                <span><strong class="text-[#002147] block text-xs">${esc(t)}</strong><span class="text-xs text-slate-600">${esc(d)}</span></span>
+            </label>`).join('');
+        function updatePpe() {
+            const checks = ppeList.querySelectorAll('input[type="checkbox"]');
+            const done = Array.from(checks).filter(c => c.checked).length;
+            ppeCount.textContent = `${done} / ${checks.length} Ready`;
+            ppeBar.style.width = `${(done / checks.length) * 100}%`;
+        }
+        ppeList.addEventListener('change', updatePpe);
+        document.getElementById('ppe-reset').addEventListener('click', () => {
+            ppeList.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = false; });
+            updatePpe();
+        });
+
+        // 4. Software Learning Roadmap
+        const software = [
+            { cat: 'CAD & BIM', name: 'AutoCAD & Civil 3D', when: 'Start Sem II–III', use: '2D drafting, architectural/structural drawings, road alignment & earthwork contours.', project: 'Draft a complete G+1 floor plan, foundation plan, sections, and rebar schedule.', url: 'https://www.autodesk.com/' },
+            { cat: 'BIM', name: 'Autodesk Revit & Navisworks', when: 'Start Sem IV–V', use: '3D BIM modelling, quantity take-off (BOQ), discipline coordination & clash detection.', project: 'Model a G+3 RCC building to LOD 300 with automated door/window & concrete schedules.', url: 'https://www.autodesk.com/products/revit/overview' },
+            { cat: 'Structural', name: 'ETABS / STAAD.Pro', when: 'Start Sem V–VI', use: '3D frame analysis, seismic/wind load combinations (IS 875 / IS 1893), RCC & steel design.', project: 'Analyze a G+5 frame under seismic Zone III & verify base shear by hand calculation.', url: 'https://www.csiamerica.com/products/etabs' },
+            { cat: 'GIS & Water', name: 'QGIS & EPANET / HEC-RAS', when: 'Start Sem IV–VI', use: 'Free open-source mapping, watershed delineation, pipe network hydraulics & flood modelling.', project: 'Delineate a campus watershed DEM in QGIS or size a looped water distribution network in EPANET.', url: 'https://qgis.org/' },
+            { cat: 'Planning', name: 'Primavera P6 / MS Project', when: 'Start Sem VI–VII', use: 'WBS, CPM critical path schedules, resource levelling, Gantt charts & earned-value tracking.', project: 'Build a 12-month G+2 construction schedule with linked tasks and S-curve baseline.', url: 'https://www.oracle.com/industries/construction-engineering/primavera-p6/' },
+            { cat: 'Scripting & Data', name: 'Python & Excel (BOQ/Design)', when: 'Start Sem I–II', use: 'Parametric beam/slab checks, BBS automation, lab curve plotting, and Monte Carlo checks.', project: 'Create an interactive Excel or Python sheet checking IS 456 singly/doubly reinforced beams.', url: 'calculators.html', internal: true }
+        ];
+        document.getElementById('software-grid').innerHTML = software.map(s => `
+            <div class="sp-card flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="sp-pill">${esc(s.cat)}</span>
+                        <span class="text-[11px] font-bold text-slate-500">${esc(s.when)}</span>
+                    </div>
+                    <h3 class="text-base font-black text-[#002147]">${esc(s.name)}</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">${esc(s.use)}</p>
+                    <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong class="text-[#002147]">Portfolio Starter:</strong> ${esc(s.project)}</p>
+                </div>
+                <a href="${esc(s.url)}" ${s.internal ? '' : 'target="_blank" rel="noopener noreferrer"'} class="text-xs font-bold text-blue-700 hover:underline">${s.internal ? 'Open PETEC Calculators →' : 'Official Resource ↗'}</a>
+            </div>`).join('');
+
+        // 5. Discipline Cards & Accessible Modal
+        const disciplines = [
+            {
+                id: 'structural', title: 'Structural Engineering', tag: 'Design & Analysis',
+                blurb: 'Ensure safe load paths, seismic resilience, and efficient RCC/steel design for buildings, bridges, and towers.',
+                focus: 'Focuses on the load-bearing skeleton of buildings, bridges, and industrial frames using mechanics, dynamics, and codal design (IS 456, IS 800, IS 1893, IS 13920).',
+                suitable: 'Students strong in Engineering Mechanics, Strength of Materials, and Structural Analysis.',
+                roles: ['Structural Design Engineer', 'Seismic Analyst', 'Bridge Engineer', 'Rehabilitation / Retrofit Consultant'],
+                software: ['ETABS', 'STAAD.Pro', 'SAP2000', 'Revit Structure', 'SAFE']
+            },
+            {
+                id: 'bim', title: 'BIM & Digital Construction', tag: '3D / 4D / 5D',
+                blurb: 'Coordinate architecture, structure, and MEP using digital twins, BOQ extraction, and clash detection.',
+                focus: 'Manages the digital lifecycle of infrastructure—connecting 3D geometry with construction scheduling (4D), cost estimation (5D), and operations.',
+                suitable: 'Detail-oriented, tech-savvy students who enjoy cross-team visualization and spatial planning.',
+                roles: ['BIM Modeler', 'VDC Coordinator', 'BIM Manager', 'Digital Twin Specialist'],
+                software: ['Autodesk Revit', 'Navisworks', 'Civil 3D', 'Tekla Structures', 'ACC / BIM 360']
+            },
+            {
+                id: 'govt', title: 'Government & Public Sector', tag: 'Public Infrastructure',
+                blurb: 'Build national-scale roads, dams, railways, housing, and water utilities through PWD, WRD, NHAI, CPWD, and PSUs.',
+                focus: 'Public works planning, tendering, contract execution, quality assurance, and infrastructure asset management following IS/IRC/CPWD specifications.',
+                suitable: 'Students aiming for high-impact public service and structured competitive exam pathways (GATE, ESE, TNPSC, SSC JE).',
+                roles: ['Assistant Engineer (PWD/WRD/Highways)', 'IES Officer (CPWD/Railways)', 'Junior Engineer (SSC/MES)', 'Urban Planning Officer'],
+                software: ['AutoCAD', 'MS Project', 'Primavera P6', 'Excel BOQ/BBS']
+            },
+            {
+                id: 'geotechnical', title: 'Geotechnical Engineering', tag: 'Earth & Foundations',
+                blurb: 'Investigate soils and rocks to engineer safe shallow/deep foundations, slopes, excavations, and tunnels.',
+                focus: 'Connects engineering geology with foundation stability, liquefaction mitigation, ground improvement, retaining walls, and underground structures.',
+                suitable: 'Students who enjoy lab testing, field borehole logs, geology, and soil-structure interaction.',
+                roles: ['Geotechnical Engineer', 'Foundation Specialist', 'Site Investigation Lead', 'Tunnel / Slope Engineer'],
+                software: ['PLAXIS', 'GeoStudio', 'gINT', 'FLAC3D']
+            },
+            {
+                id: 'transportation', title: 'Transportation & Urban Mobility', tag: 'Networks & Transit',
+                blurb: 'Plan and design highways, railways, airports, intersections, pavements, and smart city traffic systems.',
+                focus: 'Geometric design, flexible/rigid pavement engineering (IRC 37/58), traffic simulation, road safety audits, and multimodal transit planning.',
+                suitable: 'Logical thinkers interested in data analysis, urban growth, GIS, and highway/rail networks.',
+                roles: ['Highway Geometric Designer', 'Pavement Engineer', 'Traffic & Safety Engineer', 'Transport Planner'],
+                software: ['Civil 3D', 'OpenRoads', 'PTV Vissim', 'QGIS', 'Synchro']
+            },
+            {
+                id: 'environmental', title: 'Environmental & Water Resources', tag: 'Climate & Water',
+                blurb: 'Safeguard drinking water, wastewater treatment, flood resilience, air quality, and sustainable urban drainage.',
+                focus: 'Water/wastewater treatment plant design, hydrology, groundwater management, solid waste engineering, EIA, and net-zero climate adaptation.',
+                suitable: 'Students passionate about water security, chemistry, sustainability, and environmental policy.',
+                roles: ['Environmental Engineer', 'Water Resources Modeller', 'EHS Specialist', 'Sustainability / EIA Consultant'],
+                software: ['EPANET', 'SWMM', 'HEC-RAS', 'QGIS', 'AutoCAD']
+            }
+        ];
+
+        const discGrid = document.getElementById('discipline-grid');
+        const discModal = document.getElementById('discModal');
+        const discModalContent = document.getElementById('discModalContent');
+        const discModalClose = document.getElementById('discModalClose');
+        let lastDiscFocus = null;
+
+        discGrid.innerHTML = disciplines.map(d => `
+            <button type="button" class="sp-disc-card" data-disc="${d.id}">
+                <div>
+                    <span class="sp-pill">${esc(d.tag)}</span>
+                    <h3 class="text-lg font-black text-[#002147] mt-2">${esc(d.title)}</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${esc(d.blurb)}</p>
+                </div>
+                <span class="text-xs font-bold text-blue-700 mt-4 inline-flex items-center">View Roles &amp; Stack &rarr;</span>
+            </button>`).join('');
+
+        function openDisc(id, btn) {
+            const d = disciplines.find(x => x.id === id);
+            if (!d) return;
+            lastDiscFocus = btn || document.activeElement;
+            discModalContent.innerHTML = `
+                <div>
+                    <span class="sp-pill">${esc(d.tag)}</span>
+                    <h2 id="discModalTitle" class="text-2xl font-black text-[#002147] mt-2">${esc(d.title)}</h2>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-slate-800 leading-relaxed">${esc(d.focus)}</div>
+                <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 mb-1.5">Best Suited For</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">${esc(d.suitable)}</p>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 mt-4 mb-2">Key Software</h3>
+                        <div class="flex flex-wrap gap-1.5">${d.software.map(s => `<span class="sp-code">${esc(s)}</span>`).join('')}</div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">Typical Career Roles</h3>
+                        <ul class="space-y-1.5 text-xs text-slate-800">${d.roles.map(r => `<li class="p-2 rounded-lg bg-slate-50 border border-slate-200 font-semibold">${esc(r)}</li>`).join('')}</ul>
+                    </div>
+                </div>`;
+            discModal.hidden = false;
             document.body.style.overflow = 'hidden';
+            discModalClose.focus();
         }
+        function closeDisc() {
+            discModal.hidden = true;
+            document.body.style.overflow = '';
+            if (lastDiscFocus) lastDiscFocus.focus();
+        }
+        discGrid.querySelectorAll('[data-disc]').forEach(btn => btn.addEventListener('click', () => openDisc(btn.dataset.disc, btn)));
+        discModalClose.addEventListener('click', closeDisc);
+        discModal.addEventListener('click', e => { if (e.target === discModal) closeDisc(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !discModal.hidden) closeDisc(); });
 
-        function closeModal(e) {
-            document.getElementById('generalModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
+        // 6. Toolkit tabs
+        document.querySelectorAll('[data-tk]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const k = btn.dataset.tk;
+                document.querySelectorAll('[data-tk]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+                ['resume', 'linkedin', 'cover', 'exams'].forEach(id => {
+                    document.getElementById(`tk-${id}`).classList.toggle('is-active', id === k);
+                });
+            });
+        });
+
+        // 7. Classroom Request Form (real validation + mailto/copy)
+        const clsForm = document.getElementById('classroom-form');
+        const clsStatus = document.getElementById('cls-status');
+        function buildClsPayload() {
+            const name = document.getElementById('cls-name').value.trim();
+            const reg = document.getElementById('cls-reg').value.trim();
+            const sem = document.getElementById('cls-sem').value;
+            const user = document.getElementById('cls-email').value.trim().replace(/@petengg\.ac\.in$/i, '');
+            if (!name || !reg || !user) {
+                return { error: 'Please fill in Full Name, Register Number, and Institutional Email username.' };
+            }
+            const email = `${user}@petengg.ac.in`;
+            const subject = `[Google Classroom Access] ${name} (${reg})`;
+            const body = `Hello Department Team,\n\nI would like to request access to the Civil Engineering Digital Classroom.\n\nName: ${name}\nRegister Number: ${reg}\nYear/Semester: ${sem}\nInstitutional Email: ${email}\n\nThank you!`;
+            return { to: 'peteccivil@petengg.ac.in', subject, body };
         }
+        clsForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const res = buildClsPayload();
+            if (res.error) {
+                clsStatus.className = 'text-xs font-semibold text-amber-300';
+                clsStatus.textContent = res.error;
+                return;
+            }
+            clsStatus.className = 'text-xs font-semibold text-emerald-300';
+            clsStatus.textContent = `Opening your email app addressed to ${res.to}…`;
+            window.location.href = `mailto:${encodeURIComponent(res.to)}?subject=${encodeURIComponent(res.subject)}&body=${encodeURIComponent(res.body)}`;
+        });
+        document.getElementById('cls-copy').addEventListener('click', async () => {
+            const res = buildClsPayload();
+            if (res.error) {
+                clsStatus.className = 'text-xs font-semibold text-amber-300';
+                clsStatus.textContent = res.error;
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(`To: ${res.to}\nSubject: ${res.subject}\n\n${res.body}`);
+                clsStatus.className = 'text-xs font-semibold text-emerald-300';
+                clsStatus.textContent = `Request copied to clipboard for ${res.to}.`;
+            } catch {
+                clsStatus.className = 'text-xs font-semibold text-amber-300';
+                clsStatus.textContent = `Clipboard unavailable. Please email ${res.to} directly.`;
+            }
+        });
+    })();
     </script>
-
 </body>
 </html>

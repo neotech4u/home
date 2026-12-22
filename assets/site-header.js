@@ -34,7 +34,7 @@
             href: "calculators.html",
             label: "Civil Calculators",
             category: "Tools",
-            keywords: "calculator tool concrete mix m15 m20 m25 cement sand aggregate steel rebar weight beam moment shear slab unit converter"
+            keywords: "calculator tool concrete mix m15 m20 m25 cement sand aggregate steel rebar weight beam moment shear slab unit converter environmental bod water demand tank sizing filter sedimentation rainwater harvesting cpheeo"
         },
         {
             href: "placement.html",
@@ -46,7 +46,7 @@
             href: "student_portal.html",
             label: "Student Portal",
             category: "Students",
-            keywords: "student portal nptel coursera edx autodesk revit bentley sketchup qgis software resources"
+            keywords: "student portal handbook roadmap is codes formulas lab safety ppe survey report writing citation ethics sustainability gate ese tnpsc ssc je resume cover letter revit etabs qgis nptel mit"
         },
         {
             href: "alumni.html",

@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free civil engineering calculators for students and engineers: concrete mix volume, steel rebar weight, simply supported beam moment and shear, and engineering unit converter.">
+    <meta name="description" content="Free civil and environmental engineering calculators: concrete mix, steel rebar weight, beam/slab check, BOD5 &amp; ultimate BOD, water demand &amp; tank sizing, sedimentation/filter sizing, rainwater harvesting, and unit converter.">
     <title>Civil Engineering Calculators | PETEC Civil</title>
     <link rel="icon" type="image/png" href="assets/favilogo.png">
     <link rel="canonical" href="https://peteccivil.github.io/home/calculators.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PETEC Civil Engineering">
     <meta property="og:title" content="Civil Engineering Calculators | PETEC Civil">
-    <meta property="og:description" content="Interactive concrete mix, steel rebar weight, beam/slab check, and engineering unit converter built by the Department of Civil Engineering, PET Engineering College.">
+    <meta property="og:description" content="Interactive concrete mix, steel rebar weight, beam/slab check, environmental engineering (BOD5, water demand, filter sizing, rainwater harvesting), and unit converter.">
     <meta property="og:url" content="https://peteccivil.github.io/home/calculators.html">
     <meta property="og:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Civil Engineering Calculators | PETEC Civil">
-    <meta name="twitter:description" content="Interactive concrete mix, steel rebar weight, beam/slab check, and engineering unit converter.">
+    <meta name="twitter:description" content="Interactive concrete mix, steel rebar weight, beam/slab check, environmental engineering tools, and unit converter.">
     <meta name="twitter:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
     <link rel="stylesheet" href="assets/tailwind.css">
     <link rel="stylesheet" href="assets/site.css">
@@ -138,7 +138,7 @@
                 <p class="text-blue-300 text-xs font-bold uppercase tracking-widest mb-3">Department Utility Suite</p>
                 <h1 class="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">Civil Engineering Calculators</h1>
                 <p class="text-slate-200 max-w-2xl text-base leading-relaxed">
-                    Quick estimation tools for B.E. Civil Engineering students, lab sessions, and preliminary site checks—covering concrete mix quantities, steel rebar weight, simply supported beam analysis, slab span-depth ratio checks, and unit conversions.
+                    Quick estimation tools for B.E. Civil Engineering students, lab sessions, and preliminary site checks—covering concrete mix quantities, steel rebar weight, simply supported beam analysis, slab span-depth ratio checks, environmental engineering (BOD₅, water demand, filter sizing, rainwater harvesting), and unit conversions.
                 </p>
             </div>
         </section>
@@ -149,6 +149,7 @@
                     <button id="tab-concrete" type="button" role="tab" aria-selected="true" aria-controls="panel-concrete" class="calc-tab-btn" data-tab="concrete">Concrete Mix</button>
                     <button id="tab-steel" type="button" role="tab" aria-selected="false" aria-controls="panel-steel" class="calc-tab-btn" data-tab="steel">Steel Rebar Weight</button>
                     <button id="tab-beam" type="button" role="tab" aria-selected="false" aria-controls="panel-beam" class="calc-tab-btn" data-tab="beam">Beam &amp; Slab Check</button>
+                    <button id="tab-env" type="button" role="tab" aria-selected="false" aria-controls="panel-env" class="calc-tab-btn" data-tab="env">Environmental Engg.</button>
                     <button id="tab-units" type="button" role="tab" aria-selected="false" aria-controls="panel-units" class="calc-tab-btn" data-tab="units">Unit Converter</button>
                 </div>
 
@@ -319,6 +320,150 @@
                             </div>
                             <div class="calc-result-grid" id="slab-results" aria-live="polite"></div>
                         </div>
+                    </div>
+                </section>
+
+                <!-- Environmental Engineering Suite -->
+                <section id="panel-env" role="tabpanel" aria-labelledby="tab-env" class="calc-panel bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-8 space-y-10">
+                    <div>
+                        <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight">Environmental Engineering Calculators</h2>
+                        <p class="text-slate-600 text-sm mt-1">Lab and preliminary design tools aligned with CPHEEO Manual &amp; IS guidelines: BOD₅ &amp; ultimate BOD, water demand &amp; tank sizing, sedimentation / rapid sand filter sizing, and rainwater harvesting runoff.</p>
+                    </div>
+
+                    <!-- 1. BOD5 & Ultimate BOD -->
+                    <div class="space-y-4 border-t border-slate-200 pt-6">
+                        <div>
+                            <h3 class="text-base font-black text-[#002147] uppercase tracking-wider">1. BOD₅ &amp; Ultimate BOD Calculator</h3>
+                            <p class="text-xs text-slate-600 mt-1">Uses <strong>BODₜ = (DOᵢ − DO_f) / p</strong>, temperature correction <strong>k_T = k₂₀ × 1.047^(T−20)</strong>, and <strong>L₀ = BODₜ / (1 − e^(−k_T · t))</strong>.</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label for="bod-doi" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Initial DO, DOᵢ (mg/L)</label>
+                                <input id="bod-doi" type="number" step="0.1" min="0" max="15" value="8.2" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="bod-dof" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Final DO, DO_f (mg/L)</label>
+                                <input id="bod-dof" type="number" step="0.1" min="0" max="15" value="3.4" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="bod-p" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Dilution Factor, p (Vₛ / V_b)</label>
+                                <input id="bod-p" type="number" step="0.005" min="0.001" max="1" value="0.02" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="bod-t" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Incubation Time, t (days)</label>
+                                <input id="bod-t" type="number" step="0.5" min="0.5" max="30" value="5" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="bod-temp" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Temperature, T (°C)</label>
+                                <input id="bod-temp" type="number" step="1" min="5" max="40" value="20" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="bod-k20" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Rate Constant k₂₀ (base-e, day⁻¹)</label>
+                                <input id="bod-k20" type="number" step="0.01" min="0.05" max="0.6" value="0.23" class="calc-input">
+                            </div>
+                        </div>
+                        <div class="calc-result-grid" id="bod-results" aria-live="polite"></div>
+                    </div>
+
+                    <!-- 2. Water Demand & Storage Tank Sizing -->
+                    <div class="space-y-4 border-t border-slate-200 pt-6">
+                        <div>
+                            <h3 class="text-base font-black text-[#002147] uppercase tracking-wider">2. Water Demand &amp; Tank Sizing (CPHEEO)</h3>
+                            <p class="text-xs text-slate-600 mt-1">Estimates daily/peak demand, Kuichling fire demand (<strong>Q = 3182 √P</strong> L/min, P in thousands), and suggested storage tank capacity.</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label for="wd-pop" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Design Population</label>
+                                <input id="wd-pop" type="number" step="100" min="100" value="25000" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="wd-lpcd" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Per Capita Demand (LPCD)</label>
+                                <select id="wd-lpcd" class="calc-select">
+                                    <option value="55">Rural (JJM) — 55 LPCD</option>
+                                    <option value="70">Small Town (No Sewer) — 70 LPCD</option>
+                                    <option value="135" selected>Urban (Full Flushing) — 135 LPCD</option>
+                                    <option value="150">Metro / Large City — 150 LPCD</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="wd-peak" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Peak Hourly Factor</label>
+                                <select id="wd-peak" class="calc-select">
+                                    <option value="3.0" selected>Pop &lt; 50,000 → 3.0</option>
+                                    <option value="2.5">Pop 50,000–2,00,000 → 2.5</option>
+                                    <option value="2.0">Pop &gt; 2,00,000 → 2.0</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="wd-hrs" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Storage Duration (hours)</label>
+                                <input id="wd-hrs" type="number" step="1" min="2" max="48" value="12" class="calc-input">
+                            </div>
+                        </div>
+                        <div class="calc-result-grid" id="wd-results" aria-live="polite"></div>
+                    </div>
+
+                    <!-- 3. Sedimentation Tank / Rapid Sand Filter Sizing -->
+                    <div class="space-y-4 border-t border-slate-200 pt-6">
+                        <div>
+                            <h3 class="text-base font-black text-[#002147] uppercase tracking-wider">3. Sedimentation Tank / Rapid Sand Filter Sizing</h3>
+                            <p class="text-xs text-slate-600 mt-1">Calculates required surface area and tank dimensions from design flow and Surface Loading Rate (SLR).</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label for="flt-q" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Design Flow, Q (MLD)</label>
+                                <input id="flt-q" type="number" step="0.5" min="0.1" value="10" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="flt-preset" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Unit Type Preset</label>
+                                <select id="flt-preset" class="calc-select">
+                                    <option value="15">Plain Sedimentation (15 m³/m²/day)</option>
+                                    <option value="35">Coagulation Sed. (35 m³/m²/day)</option>
+                                    <option value="100" selected>Rapid Sand Filter (100 m³/m²/day)</option>
+                                    <option value="5">Slow Sand Filter (5 m³/m²/day)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="flt-n" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Number of Working Units</label>
+                                <input id="flt-n" type="number" step="1" min="1" max="20" value="4" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="flt-ratio" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">L : B Ratio</label>
+                                <input id="flt-ratio" type="number" step="0.25" min="1" max="5" value="1.5" class="calc-input">
+                            </div>
+                        </div>
+                        <div class="calc-result-grid" id="flt-results" aria-live="polite"></div>
+                    </div>
+
+                    <!-- 4. Rainwater Harvesting Runoff Estimator -->
+                    <div class="space-y-4 border-t border-slate-200 pt-6">
+                        <div>
+                            <h3 class="text-base font-black text-[#002147] uppercase tracking-wider">4. Rainwater Harvesting (RWH) Runoff Estimator</h3>
+                            <p class="text-xs text-slate-600 mt-1">Uses the Rational Volume formula <strong>V (litres) = Area (m²) × Rainfall (mm) × C × Collection Efficiency</strong>.</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label for="rwh-area" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Catchment Area (m²)</label>
+                                <input id="rwh-area" type="number" step="10" min="1" value="250" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="rwh-c" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Roof / Surface Type (C)</label>
+                                <select id="rwh-c" class="calc-select">
+                                    <option value="0.90">GI / Metal Sheet Roof (C = 0.90)</option>
+                                    <option value="0.85" selected>RCC Flat Roof (C = 0.85)</option>
+                                    <option value="0.75">Paved Courtyard (C = 0.75)</option>
+                                    <option value="0.60">Brick / Tiled Surface (C = 0.60)</option>
+                                    <option value="0.20">Unpaved / Lawn (C = 0.20)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="rwh-rain" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Rainfall Depth (mm)</label>
+                                <input id="rwh-rain" type="number" step="10" min="1" value="900" class="calc-input">
+                            </div>
+                            <div>
+                                <label for="rwh-eff" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Collection Efficiency</label>
+                                <input id="rwh-eff" type="number" step="0.05" min="0.5" max="1" value="0.85" class="calc-input">
+                            </div>
+                        </div>
+                        <div class="calc-result-grid" id="rwh-results" aria-live="polite"></div>
                     </div>
                 </section>
 
@@ -588,6 +733,130 @@
             el.addEventListener('change', updateUnits);
         });
         populateUnits();
+
+        // 5. Environmental Engineering Suite
+        // 5a. BOD5 & Ultimate BOD
+        const bodIds = ['bod-doi', 'bod-dof', 'bod-p', 'bod-t', 'bod-temp', 'bod-k20'];
+        const bodResults = document.getElementById('bod-results');
+        function updateBod() {
+            const doi = +document.getElementById('bod-doi').value || 0;
+            const dof = +document.getElementById('bod-dof').value || 0;
+            const p = Math.max(0.001, Math.min(1, +document.getElementById('bod-p').value || 0.02));
+            const t = Math.max(0.5, +document.getElementById('bod-t').value || 5);
+            const temp = +document.getElementById('bod-temp').value || 20;
+            const k20 = Math.max(0.01, +document.getElementById('bod-k20').value || 0.23);
+
+            const doDrop = doi - dof;
+            const kT = k20 * Math.pow(1.047, temp - 20);
+            const bodT = doDrop / p;
+            const denom = 1 - Math.exp(-kT * t);
+            const L0 = denom > 0 ? bodT / denom : 0;
+            const bod5Std = L0 * (1 - Math.exp(-k20 * 5));
+
+            if (doDrop < 0) {
+                bodResults.innerHTML = metricCard('Check Inputs', 'DO_f > DO_i', 'Initial DO should exceed Final DO');
+                return;
+            }
+            bodResults.innerHTML = [
+                metricCard(`BOD (${fmt(t, 1)} d @ ${fmt(temp, 0)}°C)`, `${fmt(bodT, 1)} mg/L`, `DO depletion: ${fmt(doDrop, 2)} mg/L`),
+                metricCard('Corrected Rate k_T', `${fmt(kT, 4)} d⁻¹`, `k₂₀ = ${fmt(k20, 2)} d⁻¹ (base-e)`),
+                metricCard('Ultimate BOD (L₀)', `${fmt(L0, 1)} mg/L`, 'Total carbonaceous demand'),
+                metricCard('Standard BOD₅ (20°C)', `${fmt(bod5Std, 1)} mg/L`, 'Standard 5-day 20°C value'),
+            ].join('');
+        }
+        bodIds.forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', updateBod);
+            el.addEventListener('change', updateBod);
+        });
+        updateBod();
+
+        // 5b. Water Demand & Storage Tank Sizing (CPHEEO)
+        const wdIds = ['wd-pop', 'wd-lpcd', 'wd-peak', 'wd-hrs'];
+        const wdResults = document.getElementById('wd-results');
+        function updateWaterDemand() {
+            const pop = Math.max(0, +document.getElementById('wd-pop').value || 0);
+            const lpcd = Math.max(0, +document.getElementById('wd-lpcd').value || 135);
+            const peakFactor = Math.max(1, +document.getElementById('wd-peak').value || 3.0);
+            const hrs = Math.max(1, +document.getElementById('wd-hrs').value || 12);
+
+            const avgLpd = pop * lpcd;
+            const avgMld = avgLpd / 1e6;
+            const maxDailyMld = avgMld * 1.8;
+            const peakHourlyMld = avgMld * peakFactor;
+            const fireLpm = 3182 * Math.sqrt(pop / 1000);
+            const fire2hM3 = (fireLpm * 120) / 1000;
+            const domStorageM3 = (avgLpd / 1000) * (hrs / 24);
+            const totalStorageM3 = domStorageM3 + fire2hM3;
+
+            wdResults.innerHTML = [
+                metricCard('Avg. Daily Demand', `${fmt(avgMld, 3)} MLD`, `${fmt(avgLpd, 0)} L/day`),
+                metricCard('Max Daily (1.8×)', `${fmt(maxDailyMld, 3)} MLD`, `Peak hourly: ${fmt(peakHourlyMld, 3)} MLD`),
+                metricCard('Kuichling Fire Demand', `${fmt(fireLpm, 0)} L/min`, `${fmt(fire2hM3, 1)} m³ (2-hr reserve)`),
+                metricCard(`Tank Capacity (${fmt(hrs, 0)}h)`, `${fmt(totalStorageM3, 0)} m³`, `${fmt(totalStorageM3 * 1000, 0)} L (incl. fire)`),
+            ].join('');
+        }
+        wdIds.forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', updateWaterDemand);
+            el.addEventListener('change', updateWaterDemand);
+        });
+        updateWaterDemand();
+
+        // 5c. Sedimentation / Rapid Sand Filter Sizing
+        const fltIds = ['flt-q', 'flt-preset', 'flt-n', 'flt-ratio'];
+        const fltResults = document.getElementById('flt-results');
+        function updateFilter() {
+            const qMld = Math.max(0.01, +document.getElementById('flt-q').value || 10);
+            const slr = Math.max(0.5, +document.getElementById('flt-preset').value || 100);
+            const n = Math.max(1, Math.round(+document.getElementById('flt-n').value || 4));
+            const ratio = Math.max(1, +document.getElementById('flt-ratio').value || 1.5);
+
+            const qM3d = qMld * 1000;
+            const totalArea = qM3d / slr;
+            const areaEach = totalArea / n;
+            const b = Math.sqrt(areaEach / ratio);
+            const l = b * ratio;
+
+            fltResults.innerHTML = [
+                metricCard('Design Flow', `${fmt(qM3d, 0)} m³/day`, `SLR = ${fmt(slr, 1)} m³/m²/d`),
+                metricCard('Total Surface Area', `${fmt(totalArea, 2)} m²`, `Across ${n} working unit(s)`),
+                metricCard('Area per Unit', `${fmt(areaEach, 2)} m²`, `Add 1 standby for maintenance`),
+                metricCard('Suggested L × B', `${fmt(l, 2)} × ${fmt(b, 2)} m`, `Ratio ${fmt(ratio, 2)}:1`),
+            ].join('');
+        }
+        fltIds.forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', updateFilter);
+            el.addEventListener('change', updateFilter);
+        });
+        updateFilter();
+
+        // 5d. Rainwater Harvesting Runoff Estimator
+        const rwhIds = ['rwh-area', 'rwh-c', 'rwh-rain', 'rwh-eff'];
+        const rwhResults = document.getElementById('rwh-results');
+        function updateRwh() {
+            const area = Math.max(0, +document.getElementById('rwh-area').value || 0);
+            const c = Math.max(0.05, Math.min(1, +document.getElementById('rwh-c').value || 0.85));
+            const rainMm = Math.max(0, +document.getElementById('rwh-rain').value || 0);
+            const eff = Math.max(0.1, Math.min(1, +document.getElementById('rwh-eff').value || 0.85));
+
+            const litres = area * rainMm * c * eff;
+            const m3 = litres / 1000;
+            const tanks = litres / 1000;
+
+            rwhResults.innerHTML = [
+                metricCard('Harvestable Volume', `${fmt(litres, 0)} L`, `${fmt(m3, 2)} m³ total`),
+                metricCard('1,000 L Tank Equiv.', `${fmt(tanks, 1)} tanks`, `C = ${c.toFixed(2)}, η = ${(eff * 100).toFixed(0)}%`),
+                metricCard('Per 10 mm Rain', `${fmt(area * 10 * c * eff, 0)} L`, `First-flush divert ≈ ${fmt(area * 1.5, 0)} L`),
+            ].join('');
+        }
+        rwhIds.forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', updateRwh);
+            el.addEventListener('change', updateRwh);
+        });
+        updateRwh();
     })();
     </script>
 </body>
