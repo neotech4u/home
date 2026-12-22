@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore the B.E. Civil Engineering R2025 and R2021 curriculum across 8 semesters, professional electives, admissions eligibility, Vision, Mission, PEOs, PO1–PO12, and PSO1–PSO3 at PET Engineering College, Vallioor.">
+    <meta name="description" content="Explore the B.E. Civil Engineering R2025 and R2021 curriculum across 8 semesters, Honours/Minor tracks, elective streams/verticals, POs, PSOs, and PEOs at PET Engineering College, Vallioor.">
     <title>Admissions &amp; Curriculum | Civil Engineering | PETEC</title>
     <link rel="icon" type="image/png" href="assets/favilogo.png">
     <link rel="canonical" href="https://peteccivil.github.io/home/curriculum.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PETEC Civil Engineering">
     <meta property="og:title" content="Admissions &amp; Curriculum | Civil Engineering | PETEC">
-    <meta property="og:description" content="Interactive R2025 and R2021 B.E. Civil Engineering syllabus explorer, professional elective verticals, PEOs, POs, and PSOs at PET Engineering College, Vallioor.">
+    <meta property="og:description" content="Interactive R2025 and R2021 B.E. Civil Engineering syllabus explorer, elective streams/verticals, Honours &amp; Minor tracks, POs, PSOs, and PEOs at PET Engineering College, Vallioor.">
     <meta property="og:url" content="https://peteccivil.github.io/home/curriculum.html">
     <meta property="og:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -123,8 +123,8 @@
             line-height: 1.45;
         }
         .course-num {
-            flex: 0 0 1.6rem;
-            height: 1.6rem;
+            flex: 0 0 1.65rem;
+            height: 1.65rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -137,13 +137,89 @@
         .course-tag {
             margin-left: auto;
             flex: 0 0 auto;
-            padding: 0.12rem 0.45rem;
+            padding: 0.14rem 0.48rem;
             border-radius: 999px;
             background: #f1f5f9;
-            color: #475569;
+            color: #334155;
             font-size: 0.68rem;
             font-weight: 700;
             white-space: nowrap;
+        }
+        .course-table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.85rem;
+            background: #fff;
+        }
+        .course-table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        .course-table th {
+            padding: 0.75rem 0.85rem;
+            background: #f1f5f9;
+            color: #092947;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-align: left;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .course-table td {
+            padding: 0.7rem 0.85rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+            vertical-align: middle;
+        }
+        .course-table tr:last-child td { border-bottom: 0; }
+        .course-table tr:hover td { background: #f8fafc; }
+        .code-badge {
+            display: inline-block;
+            padding: 0.18rem 0.5rem;
+            border-radius: 0.4rem;
+            background: #eaf2f9;
+            color: #092947;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .cat-pill {
+            display: inline-block;
+            padding: 0.16rem 0.48rem;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            background: #f1f5f9;
+            color: #334155;
+        }
+        .cat-bs { background: #e0f2fe; color: #075985; }
+        .cat-es { background: #dbeafe; color: #1e3a8a; }
+        .cat-hum { background: #fef3c7; color: #92400e; }
+        .cat-sd { background: #dcfce7; color: #166534; }
+        .cat-pe { background: #ede9fe; color: #5b21b6; }
+        .sem-stat {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: #eaf2f9;
+            color: #092947;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+        .track-card {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #c8983d;
+            border-radius: 0.75rem;
+            background: #fffbeb;
+            padding: 1rem 1.15rem;
         }
         .elective-filter {
             width: 100%;
@@ -194,13 +270,6 @@
         .vertical-body {
             padding: 0.85rem 1.15rem 1rem;
             border-top: 1px solid #e2e8f0;
-        }
-        .pending-box {
-            padding: 2rem;
-            border: 1px dashed #94a3b8;
-            border-radius: 1rem;
-            background: #f8fafc;
-            text-align: center;
         }
     </style>
 </head>
@@ -254,8 +323,8 @@
                     <div class="flex-shrink-0">
                         <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Regulation</div>
                         <div class="reg-switch" role="group" aria-label="Select Anna University Regulation">
-                            <button type="button" class="reg-btn" data-reg="R2025" aria-pressed="false">R2025 <span class="reg-pill">Soon</span></button>
-                            <button type="button" class="reg-btn" data-reg="R2021" aria-pressed="true">R2021 <span class="reg-pill">CBCS</span></button>
+                            <button type="button" class="reg-btn" data-reg="R2025" aria-pressed="true">R2025 <span class="reg-pill">Latest</span></button>
+                            <button type="button" class="reg-btn" data-reg="R2021" aria-pressed="false">R2021 <span class="reg-pill">CBCS</span></button>
                         </div>
                     </div>
                 </div>
@@ -264,23 +333,22 @@
 
                 <div id="sem-content" role="tabpanel" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-8" aria-live="polite"></div>
 
-                <!-- Footnotes -->
                 <div id="syllabus-notes" class="mt-4 text-xs text-slate-600 leading-relaxed bg-white border border-slate-200 rounded-xl p-4"></div>
             </div>
         </section>
 
-        <!-- Professional Elective Verticals (R2021) -->
+        <!-- Professional / Programme Electives -->
         <section id="electives" class="py-12 px-4 bg-slate-100 border-t border-slate-200">
             <div class="max-w-6xl mx-auto">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                     <div>
-                        <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-2" id="elec-eyebrow">R2021 Choice Based Credit System</p>
-                        <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight">Professional Elective Courses — Verticals</h2>
-                        <p class="text-slate-600 text-sm mt-1">63 specialized professional elective courses organized across verticals.</p>
+                        <p class="text-blue-700 text-xs font-bold uppercase tracking-widest mb-2" id="elec-eyebrow"></p>
+                        <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight" id="elec-heading"></h2>
+                        <p class="text-slate-600 text-sm mt-1" id="elec-subtitle"></p>
                     </div>
                     <div class="w-full md:w-auto">
-                        <label for="elective-search" class="sr-only">Filter professional electives</label>
-                        <input id="elective-search" type="search" placeholder="Filter electives (e.g. GIS, steel, coastal)…" class="elective-filter">
+                        <label for="elective-search" class="sr-only">Filter elective courses</label>
+                        <input id="elective-search" type="search" placeholder="Filter electives (e.g. GIS, steel, bridges)…" class="elective-filter">
                     </div>
                 </div>
                 <div id="electives-container" class="grid md:grid-cols-2 gap-4"></div>
@@ -307,15 +375,18 @@
                     </div>
                 </div>
 
-                <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight mb-1">Programme Educational Objectives (PEOs)</h2>
-                <p class="text-slate-600 text-sm mb-4" id="peo-subtitle">Graduates of the programme B.E. Civil Engineering will:</p>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12" id="peo-grid"></div>
+                <div id="peo-section">
+                    <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight mb-1">Programme Educational Objectives (PEOs)</h2>
+                    <p class="text-slate-600 text-sm mb-4" id="peo-subtitle"></p>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12" id="peo-grid"></div>
+                </div>
 
-                <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight mb-4">Programme Outcomes (POs)</h2>
+                <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight mb-1">Programme Outcomes (POs)</h2>
+                <p class="text-slate-600 text-sm mb-4" id="po-subtitle"></p>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12" id="po-grid"></div>
 
                 <h2 class="text-2xl font-black text-[#002147] uppercase tracking-tight mb-1">Programme Specific Outcomes (PSOs)</h2>
-                <p class="text-slate-600 text-sm mb-4">On successful completion of the Civil Engineering Degree programme, the graduates shall exhibit the following:</p>
+                <p class="text-slate-600 text-sm mb-4" id="pso-subtitle"></p>
                 <div class="grid md:grid-cols-3 gap-4" id="pso-grid"></div>
             </div>
         </section>
@@ -373,10 +444,304 @@
     <script>
     (() => {
         const regulations = {
+            R2025: {
+                mode: 'table',
+                label: 'Regulation 2025 (R2025)',
+                subtitle: 'Official B.E. Civil Engineering (R2025) semester-wise courses with codes, L-T-P structure, credits, Honours/Minor tracks, 6 elective streams, PO 1–11, and PSO 1–3.',
+                notes: '<strong>Key Legend (R2025):</strong> <code>T</code> Theory · <code>L</code> Laboratory / Practical · <code>LIT</code> Lab-Integrated Theory · <code>CDP</code> Capstone Design Project · <code>BS</code> Basic Science · <code>ES (PC)</code> Engineering Science (Programme Core) · <code>ES (G)</code> Engineering Science (General) · <code>ES (PE)</code> Programme Elective · <code>HUM</code> Humanities &amp; Social Sciences · <code>SD</code> Skill Development. Confirm final course codes for Sem V–VIII with the department office.',
+                electiveEyebrow: 'R2025 Programme Elective Courses',
+                electiveHeading: 'Programme Elective Courses — Streams',
+                electiveSubtitle: '31 specialized elective courses organized across 6 R2025 streams.',
+                peoSubtitle: 'Department Programme Educational Objectives (shared reference from R2021; confirm any R2025-specific updates with the department).',
+                poSubtitle: 'R2025 Programme Outcomes (PO 1–11) for B.E. Civil Engineering.',
+                psoSubtitle: 'R2025 Programme Specific Outcomes (PSO 1–3) for B.E. Civil Engineering.',
+                semesters: [
+                    {
+                        num: 'Sem I',
+                        year: 'Year I',
+                        title: 'Semester I — Foundations & Makerspace',
+                        focus: 'Applied calculus, civil engineering orientation, basic sciences, engineering drawing, Python programming, and makerspace.',
+                        courses: [
+                            { code: 'MA25C01', name: 'Applied Calculus', type: 'T', ltp: '3-1-0', p: 4, c: 4, cat: 'BS' },
+                            { code: 'CE25C01', name: 'Introduction to Civil Engineering', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC) – DIC' },
+                            { code: 'PH25C01', name: 'Applied Physics – I', type: 'LIT', ltp: '2-0-2', p: 4, c: 3, cat: 'BS' },
+                            { code: 'CY25C01', name: 'Applied Chemistry – I', type: 'LIT', ltp: '2-0-2', p: 4, c: 3, cat: 'BS' },
+                            { code: 'ME25C01', name: 'Engineering Drawing', type: 'LIT', ltp: '2-0-4', p: 6, c: 4, cat: 'ES (G)' },
+                            { code: 'UC25H01', name: 'தமிழர்மரபு / Heritage of Tamils', type: 'T', ltp: '1-0-0', p: 1, c: 1, cat: 'HUM' },
+                            { code: 'EN25C01', name: 'English Essentials – I', type: 'T', ltp: '2-0-0', p: 2, c: 2, cat: 'HUM' },
+                            { code: 'CS25C02', name: 'Computer Programming: Python', type: 'LIT', ltp: '2-0-2', p: 4, c: 3, cat: 'ES (PC)' },
+                            { code: 'ME25C04', name: 'Makerspace', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'SD' },
+                            { code: 'UC25A01', name: 'Life Skills for Engineers – I', type: '—', ltp: '1-0-2', p: 3, c: 1, cat: 'HUM' },
+                            { code: 'UC25A02', name: 'Physical Education – I', type: '—', ltp: '0-0-4', p: 4, c: 1, cat: 'HUM' },
+                            { code: '—', name: 'NCC / NSS / NSO / YRC', type: 'Audit', ltp: '—', p: '—', c: '—', cat: 'Co-curricular' }
+                        ]
+                    },
+                    {
+                        num: 'Sem II',
+                        year: 'Year I',
+                        title: 'Semester II — Mechanics, Materials & Innovation',
+                        focus: 'Linear algebra, engineering mechanics, civil sciences, construction materials, innovation lab, and foreign language.',
+                        courses: [
+                            { code: 'MA25C02', name: 'Linear Algebra', type: 'T', ltp: '3-1-0', p: 4, c: 4, cat: 'BS' },
+                            { code: 'ME25C02', name: 'Engineering Mechanics', type: 'T', ltp: '3-1-0', p: 4, c: 4, cat: 'ES (G)' },
+                            { code: 'PH25C02', name: 'Applied Physics (CE) – II', type: 'T', ltp: '2-1-0', p: 3, c: 3, cat: 'BS' },
+                            { code: 'EE25C01', name: 'Basic Electrical and Electronics Engineering', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (G)' },
+                            { code: 'CY25C02', name: 'Applied Chemistry (CE) – II', type: 'T', ltp: '2-0-0', p: 2, c: 2, cat: 'BS' },
+                            { code: 'UC25H02', name: 'தமிழர்களும் தொழில்நுட்பமும் / Tamils and Technology', type: 'T', ltp: '1-0-0', p: 1, c: 1, cat: 'HUM' },
+                            { code: 'CE25201', name: 'Construction Materials and Technology', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: 'EN25C02', name: 'English Essentials – II', type: 'LIT', ltp: '1-0-2', p: 3, c: 2, cat: 'HUM' },
+                            { code: 'ME25C05', name: 'Re-Engineering for Innovation', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'SD' },
+                            { code: 'UC25A03', name: 'Life Skills for Engineers – II', type: '—', ltp: '1-0-2', p: 3, c: 1, cat: 'HUM' },
+                            { code: 'UC25A04', name: 'Physical Education – II', type: '—', ltp: '0-0-4', p: 4, c: 1, cat: 'HUM' },
+                            { code: '—', name: 'Foreign Language – Deutsch / Japanese / Korean', type: '—', ltp: '—', p: '—', c: '—', cat: 'Language' }
+                        ]
+                    },
+                    {
+                        num: 'Sem III',
+                        year: 'Year II',
+                        title: 'Semester III — Core Civil Fundamentals',
+                        focus: 'Computational differential equations, fluids, geology, strength of materials, surveying, and CAD building drawing.',
+                        courses: [
+                            { code: 'MA25C09', name: 'Computational Differential Equations', type: 'T', ltp: '3-1-0', p: 4, c: 4, cat: 'BS' },
+                            { code: 'CE25C02', name: 'Fluid Mechanics and Machinery', type: 'T', ltp: '3-1-0', p: 4, c: 4, cat: 'ES (PC)' },
+                            { code: 'AG25C01', name: 'Engineering Geology', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: 'CE25301', name: 'Strength of Materials I', type: 'LIT', ltp: '3-0-2', p: 5, c: 4, cat: 'ES (PC)' },
+                            { code: 'CE25C03', name: 'Surveying and Geomatics', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Skill Development Course I', type: 'LIT', ltp: '1-0-2', p: 3, c: 2, cat: 'SD' },
+                            { code: 'CE25302', name: 'Computer-aided Building Drawing', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'ES (PC)' },
+                            { code: 'CE25C04', name: 'Surveying and Geomatics Laboratory', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'ES (PC)' },
+                            { code: 'EN25C03', name: 'English Communication Skills Laboratory – I', type: 'L', ltp: '—', p: '—', c: '—', cat: 'HUM' }
+                        ]
+                    },
+                    {
+                        num: 'Sem IV',
+                        year: 'Year II',
+                        title: 'Semester IV — Soil, Concrete, RCC & Highways',
+                        focus: 'Strength of materials II, soil mechanics, water supply, civil standards, concrete technology, RCC design, and highway engineering.',
+                        courses: [
+                            { code: 'CE25401', name: 'Strength of Materials II', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: 'CE25402', name: 'Soil Mechanics', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: 'CE25C05', name: 'Water Supply Engineering', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: 'CE25403', name: 'Introduction to Standards in Civil Engineering', type: 'T', ltp: '1-0-0', p: 1, c: 1, cat: 'ES (PC)' },
+                            { code: 'CE25C06', name: 'Concrete Technology', type: 'LIT', ltp: '3-0-2', p: 5, c: 4, cat: 'ES (PC)' },
+                            { code: 'CE25404', name: 'Design of Reinforced Cement Concrete Elements', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: 'CE25405', name: 'Highway Engineering', type: 'LIT', ltp: '3-0-2', p: 5, c: 4, cat: 'ES (PC)' },
+                            { code: 'CE25C07', name: 'Fluid Mechanics and Machinery Laboratory', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'ES (PC)' },
+                            { code: '—', name: 'Skill Development Course II', type: 'LIT', ltp: '1-0-2', p: 3, c: 2, cat: 'SD' },
+                            { code: 'EN25C04', name: 'English Communication Skills Laboratory – II', type: 'L', ltp: '—', p: '—', c: '—', cat: 'HUM' }
+                        ]
+                    },
+                    {
+                        num: 'Sem V',
+                        year: 'Year III',
+                        title: 'Semester V — Structural Analysis, Foundations & Electives',
+                        focus: 'Structural analysis, foundation engineering, wastewater engineering, concrete design, electives, and industry-oriented training.',
+                        courses: [
+                            { code: '—', name: 'Structural Analysis – I', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Foundation Engineering', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Wastewater Engineering', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Design of Concrete Structures', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Programme Elective I', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PE)' },
+                            { code: '—', name: 'Programme Elective II', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PE)' },
+                            { code: '—', name: 'Water and Wastewater Engineering Laboratory', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'ES (PC)' },
+                            { code: '—', name: 'Soil Mechanics Laboratory', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'ES (PC)' },
+                            { code: '—', name: 'Skill Development Course – III', type: 'LIT', ltp: '1-0-2', p: 3, c: 2, cat: 'SD' },
+                            { code: '—', name: 'Industry Oriented Course – I', type: '—', ltp: '—', p: '—', c: '—', cat: 'SD' }
+                        ],
+                        tracks: [
+                            {
+                                label: 'For Honours Degree',
+                                items: [
+                                    'Capstone Design Project – Level I (CDP, 0-0-12, 12 P, 6 C, SD)',
+                                    'OR: Honours Elective – I (T, 3-0-0, 3 P, 3 C) + Honours Elective – II (T, 3-0-0, 3 P, 3 C)'
+                                ]
+                            },
+                            {
+                                label: 'For Minor Degree',
+                                items: [
+                                    'Minor Elective – I (T, 3-0-0, 3 P, 3 C)',
+                                    'Minor Elective – II'
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        num: 'Sem VI',
+                        year: 'Year III',
+                        title: 'Semester VI — Steel Design, Transportation & Management',
+                        focus: 'Structural analysis II, steel structures, railways/airports/harbours, project management, internship, and structural drawing.',
+                        courses: [
+                            { code: '—', name: 'Structural Analysis – II', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Design of Steel Structures', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Railways, Airports and Harbour Engineering', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Programme Elective – III', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PE)' },
+                            { code: '—', name: 'Open Elective', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'OE' },
+                            { code: '—', name: 'Project Management', type: 'T', ltp: '2-0-0', p: 2, c: 2, cat: 'HUM' },
+                            { code: '—', name: 'Industry Oriented Course – II', type: 'LIT', ltp: '1-0-2', p: 3, c: 1, cat: 'SD' },
+                            { code: '—', name: 'Summer Internship', type: '—', ltp: '—', p: '—', c: 1, cat: 'SD' },
+                            { code: '—', name: 'Building and Structural Drawing Laboratory', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'ES (PC)' },
+                            { code: '—', name: 'Self-Learning Course', type: '—', ltp: '—', p: '—', c: '—', cat: 'Self-Learning' }
+                        ],
+                        tracks: [
+                            {
+                                label: 'For Honours Degree',
+                                items: [
+                                    'Capstone Design Project – Level II',
+                                    'OR: Honours Elective – III (T, 3-0-0, 3 P, 3 C) + Honours Elective – IV (T, 3-0-0, 3 P, 3 C)'
+                                ]
+                            },
+                            {
+                                label: 'For Minor Degree',
+                                items: [
+                                    'Minor Elective – III (T, 3-0-0, 3 P, 3 C)',
+                                    'Minor Elective – IV'
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        num: 'Sem VII',
+                        year: 'Year IV',
+                        title: 'Semester VII — Entrepreneurship, Prestressed Concrete & Mini Project',
+                        focus: 'Entrepreneurship, climate change & sustainability, estimation & valuation, prestressed concrete, irrigation drawings, and mini project.',
+                        totals: '25 Periods · 22 Credits',
+                        courses: [
+                            { code: '—', name: 'Engineering Entrepreneurship Development', type: 'LIT', ltp: '2-0-2', p: 4, c: 3, cat: 'HUM' },
+                            { code: '—', name: 'Climate Change and Sustainability', type: 'T', ltp: '2-0-0', p: 2, c: 2, cat: 'HUM' },
+                            { code: '—', name: 'Estimation, Costing and Valuation Engineering', type: 'T', ltp: '2-1-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Prestressed Concrete Structures', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Programme Elective – IV', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PE)' },
+                            { code: '—', name: 'Programme Elective – V', type: 'T', ltp: '3-0-0', p: 3, c: 3, cat: 'ES (PE)' },
+                            { code: '—', name: 'Irrigation Engineering and Drawings', type: 'T', ltp: '2-1-0', p: 3, c: 3, cat: 'ES (PC)' },
+                            { code: '—', name: 'Mini Project', type: 'L', ltp: '0-0-4', p: 4, c: 2, cat: 'SD' }
+                        ],
+                        tracks: [
+                            {
+                                label: 'For Honours Degree',
+                                items: [
+                                    'Capstone Design Project – Level III (CDP, 0-0-12, 12 P, 6 C, SD)',
+                                    'OR: Honours Elective – V (T, 3-0-0, 3 P, 3 C) + Honours Elective – VI (T, 3-0-0, 3 P, 3 C)'
+                                ]
+                            },
+                            {
+                                label: 'For Minor Degree',
+                                items: [
+                                    'Minor Elective – V (T, 3-0-0, 3 P, 3 C)',
+                                    'Minor Elective – VI'
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        num: 'Sem VIII',
+                        year: 'Year IV',
+                        title: 'Semester VIII — Project Work / Internship',
+                        focus: 'Full-semester final-year capstone engineering project or industry internship cum project work.',
+                        courses: [
+                            { code: '—', name: 'Project Work / Internship cum Project Work', type: 'Project', ltp: '—', p: '—', c: '—', cat: 'Capstone' }
+                        ]
+                    }
+                ],
+                electiveGroups: [
+                    {
+                        title: 'Structures and Construction Management',
+                        items: [
+                            [1, 'Prefabricated Structures'],
+                            [2, 'Dynamics and Earthquake Resistant Structures'],
+                            [3, 'Maintenance, Repair and Rehabilitation'],
+                            [4, 'Energy Efficient Buildings'],
+                            [5, 'Construction Management and Safety']
+                        ]
+                    },
+                    {
+                        title: 'Geotechnical Engineering',
+                        items: [
+                            [1, 'Ground Improvement Techniques'],
+                            [2, 'Soil Dynamics'],
+                            [3, 'Earth Retaining Structures'],
+                            [4, 'Rock Mechanics'],
+                            [5, 'Geo-Environmental Engineering']
+                        ]
+                    },
+                    {
+                        title: 'Transportation',
+                        items: [
+                            [1, 'Traffic Engineering and Management'],
+                            [2, 'Urban Planning and Development'],
+                            [3, 'Intelligent Transportation Systems'],
+                            [4, 'Pavement Engineering'],
+                            [5, 'Geomatics for Transportation']
+                        ]
+                    },
+                    {
+                        title: 'Environment',
+                        items: [
+                            [1, 'Solid and Hazardous Waste Management'],
+                            [2, 'Industrial Wastewater Management'],
+                            [3, 'Air and Noise Pollution'],
+                            [4, 'Environmental Impact Assessment'],
+                            [5, 'Environmental Health and Safety']
+                        ]
+                    },
+                    {
+                        title: 'Water Resources & GIS',
+                        items: [
+                            [1, 'Hydrology and Water Resources Engineering'],
+                            [2, 'Groundwater Engineering'],
+                            [3, 'Integrated Water Resources Management'],
+                            [4, 'Remote Sensing and GIS'],
+                            [5, 'Geomatics for Hydrology and Water Resources']
+                        ]
+                    },
+                    {
+                        title: 'Infrastructure',
+                        items: [
+                            [1, 'Artificial Intelligence in Civil Engineering'],
+                            [2, 'Design of Bridges'],
+                            [3, 'Dam Engineering'],
+                            [4, 'Underground Structures'],
+                            [5, 'Formwork Engineering'],
+                            [6, 'Offshore Structures']
+                        ]
+                    }
+                ],
+                peos: [
+                    ['PEO I', 'Gain knowledge and skills in Civil engineering which will enable them to have a career and professional accomplishment in the public or private sector organizations.'],
+                    ['PEO II', 'Become consultants on complex real life Civil Engineering problems related to infrastructure development especially housing, construction, water supply, sewerage, transport, and spatial planning.'],
+                    ['PEO III', 'Become entrepreneurs and develop processes and technologies to meet desired infrastructure needs of society and formulate solutions that are technically sound, economically feasible, and socially acceptable.'],
+                    ['PEO IV', 'Perform investigation for solving Civil Engineering problems by conducting research using modern equipment and software tools.'],
+                    ['PEO V', 'Function in multi-disciplinary teams and advocate policies, systems, processes and equipment to support civil engineering.']
+                ],
+                pos: [
+                    ['PO 1', 'Engineering Knowledge', 'Apply math, science, and engineering fundamentals to complex problems.'],
+                    ['PO 2', 'Problem Analysis', 'Identify and analyze complex problems using research and sustainability principles.'],
+                    ['PO 3', 'Design Solutions', 'Design systems and processes considering health, safety, cost, culture, and environment.'],
+                    ['PO 4', 'Investigations', 'Use experiments, modelling, and data analysis to reach valid conclusions.'],
+                    ['PO 5', 'Engineering Tools', 'Apply modern tools for modelling and problem-solving, recognizing their limits.'],
+                    ['PO 6', 'Society & Environment', 'Assess societal, legal, and environmental impacts of engineering solutions.'],
+                    ['PO 7', 'Ethics', 'Commit to ethics, human values, diversity, and legal compliance.'],
+                    ['PO 8', 'Teamwork', 'Work effectively as an individual and in multidisciplinary teams.'],
+                    ['PO 9', 'Communication', 'Communicate clearly in reports, presentations, and documentation across diverse groups.'],
+                    ['PO 10', 'Management & Finance', 'Apply management and economic principles in projects and teamwork.'],
+                    ['PO 11', 'Lifelong Learning', 'Engage in continuous learning, adapt to new technologies, and think critically.']
+                ],
+                psos: [
+                    ['PSO 1', 'Real-Time Project Execution', 'To analyze, design, and execute civil engineering projects for real-time applications.'],
+                    ['PSO 2', 'Modern Tools & Sustainability', 'Utilize modern tools, software, and equipment for the development of safe, sustainable, and cost-effective civil engineering structures and systems.'],
+                    ['PSO 3', 'Research, Teamwork & Ethics', 'To keep pace with rapid advancements in the field of Civil Engineering and demonstrate research aptitude, collaborate effectively in teams and uphold ethical practices.']
+                ]
+            },
             R2021: {
+                mode: 'split',
                 label: 'Regulation 2021 — Choice Based Credit System (CBCS)',
-                subtitle: 'Official B.E. Civil Engineering (R2021 CBCS) semester-wise courses, laboratories, electives, PEOs (I–V), POs (1–12), and PSOs (1–3).',
-                notes: '<strong>Key Legend:</strong> <code>$</code> Skill-Based / Communication Laboratory · <code>#</code> NCC Credit Course (optional/audit level) · <code>&amp;</code> Mandatory Course · <code>*</code> / <code>**</code> / <code>***</code> Open Elective slots (and Environmental Sciences and Sustainability in Sem IV). Confirm exact course codes and credits with the department office.',
+                subtitle: 'Official B.E. Civil Engineering (R2021 CBCS) semester-wise courses, laboratories, 63 professional electives across verticals, PEOs (I–V), POs (1–12), and PSOs (1–3).',
+                notes: '<strong>Key Legend (R2021):</strong> <code>$</code> Skill-Based / Communication Laboratory · <code>#</code> NCC Credit Course (optional/audit level) · <code>&amp;</code> Mandatory Course · <code>*</code> / <code>**</code> / <code>***</code> Open Elective slots (and Environmental Sciences and Sustainability in Sem IV). Confirm exact course codes and credits with the department office.',
+                electiveEyebrow: 'R2021 Choice Based Credit System',
+                electiveHeading: 'Professional Elective Courses — Verticals',
+                electiveSubtitle: '63 specialized professional elective courses organized across 9 verticals.',
+                peoSubtitle: 'Graduates of the programme B.E. Civil Engineering (R2021) will:',
+                poSubtitle: 'R2021 Programme Outcomes (PO 1–12) for B.E. Civil Engineering.',
+                psoSubtitle: 'On successful completion of the Civil Engineering Degree programme (R2021), graduates shall exhibit:',
                 semesters: [
                     {
                         num: 'Sem I',
@@ -522,7 +887,7 @@
                         ]
                     }
                 ],
-                electiveVerticals: [
+                electiveGroups: [
                     {
                         title: 'Structural Engineering',
                         items: [
@@ -658,17 +1023,12 @@
                     ['PSO 2', 'Critical Analysis & Innovation', 'Critically analyze complex Civil Engineering problems, apply independent judgment for synthesizing information and make innovative advances in a theoretical, practical and policy context.'],
                     ['PSO 3', 'Conceptualization & Evaluation of Engineering Solutions', 'Conceptualize and solve Civil Engineering problems, evaluate potential solutions and arrive at technically feasible, economically viable and environmentally sound solutions with due consideration of health, safety, and socio-cultural factors.']
                 ]
-            },
-            R2025: {
-                label: 'Regulation 2025 (R2025)',
-                subtitle: 'R2025 semester-wise subject list is ready to be populated. Switch to R2021 to browse the full CBCS syllabus and 63 professional electives.',
-                notes: '<strong>Regulation 2025:</strong> Subject list, electives, and credit structure will be published here once finalized. Use the <strong>R2021</strong> toggle above to view the complete R2021 syllabus.',
-                semesters: null,
-                electiveVerticals: null
             }
         };
 
-        let activeReg = 'R2021';
+        const params = new URLSearchParams(window.location.search);
+        const paramReg = params.get('reg');
+        let activeReg = (paramReg === 'R2021' || paramReg === 'R2025') ? paramReg : 'R2025';
         let activeSem = 0;
 
         const regButtons = document.querySelectorAll('.reg-btn');
@@ -676,15 +1036,30 @@
         const semTabs = document.getElementById('sem-tabs');
         const semContent = document.getElementById('sem-content');
         const syllabusNotes = document.getElementById('syllabus-notes');
-        const electivesSection = document.getElementById('electives');
+        const elecEyebrow = document.getElementById('elec-eyebrow');
+        const elecHeading = document.getElementById('elec-heading');
+        const elecSubtitle = document.getElementById('elec-subtitle');
         const electivesContainer = document.getElementById('electives-container');
         const electiveSearch = document.getElementById('elective-search');
+        const peoSubtitle = document.getElementById('peo-subtitle');
+        const poSubtitle = document.getElementById('po-subtitle');
+        const psoSubtitle = document.getElementById('pso-subtitle');
         const peoGrid = document.getElementById('peo-grid');
         const poGrid = document.getElementById('po-grid');
         const psoGrid = document.getElementById('pso-grid');
 
         function escapeHtml(s) {
             return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function catClass(cat) {
+            const c = String(cat || '').toUpperCase();
+            if (c.startsWith('BS')) return 'cat-bs';
+            if (c.includes('(PE)')) return 'cat-pe';
+            if (c.startsWith('ES')) return 'cat-es';
+            if (c.startsWith('HUM')) return 'cat-hum';
+            if (c.startsWith('SD')) return 'cat-sd';
+            return '';
         }
 
         function renderCourseList(items) {
@@ -699,28 +1074,74 @@
                 </li>`).join('')}</ul>`;
         }
 
+        function renderR2025Sem(s) {
+            const sumCredits = s.courses.reduce((acc, c) => acc + (typeof c.c === 'number' ? c.c : 0), 0);
+            const sumPeriods = s.courses.reduce((acc, c) => acc + (typeof c.p === 'number' ? c.p : 0), 0);
+            const statsLabel = s.totals || (sumCredits > 0 ? `${sumPeriods} Periods · ${sumCredits} Credits (listed)` : '');
+
+            const tracksHtml = s.tracks && s.tracks.length ? `
+                <div class="grid md:grid-cols-2 gap-4 mt-6">
+                    ${s.tracks.map(t => `
+                        <div class="track-card">
+                            <h4 class="text-xs font-black uppercase tracking-wider text-[#002147] mb-2">${escapeHtml(t.label)}</h4>
+                            <ul class="space-y-1.5 text-sm text-slate-800 list-disc list-inside">
+                                ${t.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}
+                            </ul>
+                        </div>`).join('')}
+                </div>` : '';
+
+            return `
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-widest text-blue-700">${escapeHtml(s.year)} · R2025</span>
+                        <h3 class="text-xl md:text-2xl font-black text-[#002147] mt-0.5">${escapeHtml(s.title)}</h3>
+                        <p class="text-slate-600 text-sm mt-1">${escapeHtml(s.focus)}</p>
+                    </div>
+                    ${statsLabel ? `<span class="sem-stat">${escapeHtml(statsLabel)}</span>` : ''}
+                </div>
+                <div class="course-table-wrap">
+                    <table class="course-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Code</th>
+                                <th>Course Title</th>
+                                <th>Type</th>
+                                <th>L-T-P</th>
+                                <th>Credits</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${s.courses.map((c, i) => `
+                                <tr>
+                                    <td class="font-bold text-slate-500">${i + 1}</td>
+                                    <td>${c.code !== '—' ? `<span class="code-badge">${escapeHtml(c.code)}</span>` : '<span class="text-slate-400">—</span>'}</td>
+                                    <td class="font-semibold text-[#002147]">${escapeHtml(c.name)}</td>
+                                    <td>${escapeHtml(c.type)}</td>
+                                    <td class="whitespace-nowrap">${escapeHtml(c.ltp)}</td>
+                                    <td class="font-bold">${escapeHtml(c.c)}</td>
+                                    <td><span class="cat-pill ${catClass(c.cat)}">${escapeHtml(c.cat)}</span></td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                ${tracksHtml}`;
+        }
+
         function renderSem(idx) {
             const reg = regulations[activeReg];
-            if (!reg.semesters) {
-                semTabs.innerHTML = '';
-                semContent.innerHTML = `
-                    <div class="pending-box">
-                        <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">Regulation 2025</p>
-                        <h3 class="text-xl font-black text-[#002147] mb-2">R2025 Syllabus Coming Soon</h3>
-                        <p class="text-sm text-slate-600 max-w-xl mx-auto mb-5">
-                            The semester-wise course list and electives for Regulation 2025 are being updated. In the meantime, you can browse the complete <strong>R2021 CBCS</strong> curriculum.
-                        </p>
-                        <button type="button" id="jump-r2021" class="px-5 py-2.5 rounded-lg bg-[#002147] text-white text-xs font-bold uppercase tracking-wider hover:bg-blue-800 transition">View R2021 Syllabus</button>
-                    </div>`;
-                const jump = document.getElementById('jump-r2021');
-                if (jump) jump.addEventListener('click', () => setRegulation('R2021'));
-                return;
-            }
             activeSem = Math.min(idx, reg.semesters.length - 1);
             const s = reg.semesters[activeSem];
             semTabs.querySelectorAll('.sem-tab').forEach((btn, i) => {
                 btn.setAttribute('aria-selected', String(i === activeSem));
             });
+
+            if (reg.mode === 'table') {
+                semContent.innerHTML = renderR2025Sem(s);
+                return;
+            }
+
             semContent.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-200">
                     <div>
@@ -742,16 +1163,20 @@
         }
 
         function renderElectives(query = '') {
-            const verticals = regulations.R2021.electiveVerticals;
+            const reg = regulations[activeReg];
+            elecEyebrow.textContent = reg.electiveEyebrow;
+            elecHeading.textContent = reg.electiveHeading;
+            elecSubtitle.textContent = reg.electiveSubtitle;
+
             const q = query.trim().toLowerCase();
             let rendered = 0;
-            electivesContainer.innerHTML = verticals.map((v, idx) => {
+            electivesContainer.innerHTML = reg.electiveGroups.map((v, idx) => {
                 const matches = q
                     ? v.items.filter(([, name]) => name.toLowerCase().includes(q) || v.title.toLowerCase().includes(q))
                     : v.items;
                 if (!matches.length) return '';
                 rendered++;
-                const openAttr = (q || idx < 2) ? 'open' : '';
+                const openAttr = (q || idx < 2 || reg.electiveGroups.length <= 6) ? 'open' : '';
                 return `
                     <details class="vertical-card" ${openAttr}>
                         <summary>
@@ -775,7 +1200,10 @@
         }
 
         function renderOutcomes() {
-            const r = regulations.R2021;
+            const r = regulations[activeReg];
+            peoSubtitle.textContent = r.peoSubtitle;
+            poSubtitle.textContent = r.poSubtitle;
+            psoSubtitle.textContent = r.psoSubtitle;
             peoGrid.innerHTML = r.peos.map(([code, text]) =>
                 `<div class="po-item"><div class="text-xs font-black text-blue-700 uppercase tracking-wider mb-1">${escapeHtml(code)}</div><p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(text)}</p></div>`
             ).join('');
@@ -794,27 +1222,22 @@
             regSubtitle.textContent = reg.subtitle;
             syllabusNotes.innerHTML = reg.notes;
 
-            if (reg.semesters) {
-                semTabs.innerHTML = reg.semesters.map((s, i) =>
-                    `<button type="button" role="tab" class="sem-tab" aria-selected="${i === activeSem}" data-idx="${i}">${escapeHtml(s.num)}</button>`
-                ).join('');
-                semTabs.querySelectorAll('.sem-tab').forEach(btn => {
-                    btn.addEventListener('click', () => renderSem(Number(btn.dataset.idx)));
-                });
-                electivesSection.style.display = '';
-                renderSem(activeSem);
-            } else {
-                electivesSection.style.display = 'none';
-                renderSem(0);
-            }
+            semTabs.innerHTML = reg.semesters.map((s, i) =>
+                `<button type="button" role="tab" class="sem-tab" aria-selected="${i === activeSem}" data-idx="${i}">${escapeHtml(s.num)}</button>`
+            ).join('');
+            semTabs.querySelectorAll('.sem-tab').forEach(btn => {
+                btn.addEventListener('click', () => renderSem(Number(btn.dataset.idx)));
+            });
+
+            renderSem(activeSem);
+            renderElectives(electiveSearch.value);
+            renderOutcomes();
         }
 
         regButtons.forEach(btn => btn.addEventListener('click', () => setRegulation(btn.dataset.reg)));
         electiveSearch.addEventListener('input', () => renderElectives(electiveSearch.value));
 
-        renderOutcomes();
-        renderElectives('');
-        setRegulation('R2021');
+        setRegulation(activeReg);
     })();
     </script>
 </body>
