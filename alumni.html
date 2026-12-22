@@ -4,283 +4,506 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alumni Portal | Civil Engineering | PETEC</title>
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/favilogo.png">
     <link rel="stylesheet" href="assets/tailwind.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        
+
         .alumni-hero {
-            background-image: linear-gradient(rgba(0, 33, 71, 0.85), rgba(0, 33, 71, 0.85)), 
+            background-image: linear-gradient(135deg, rgba(0, 33, 71, 0.9) 0%, rgba(15, 52, 96, 0.85) 100%),
                               url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=2070');
             background-size: cover;
             background-position: center;
         }
-
-        .alumni-card:hover { transform: translateY(-10px); transition: all 0.4s ease; }
-        
+        .alumni-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .alumni-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0, 33, 71, 0.1); }
         .registration-gradient {
-            background: linear-gradient(135deg, #002147 0%, #004080 100%);
+            background: linear-gradient(135deg, #002147 0%, #0d3b6e 100%);
         }
-
         .input-field {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 0.75rem 1rem;
-            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 0.7rem 0.95rem;
+            border-radius: 0.7rem;
             width: 100%;
             color: white;
-            font-size: 0.875rem;
+            font-size: 0.88rem;
             outline: none;
-            transition: all 0.3s;
+            transition: border-color 0.2s, background 0.2s;
         }
-        .input-field:focus { background: rgba(255, 255, 255, 0.1); border-color: #3b82f6; }
-        
+        .input-field::placeholder { color: rgba(226, 232, 240, 0.55); }
+        .input-field:focus { background: rgba(255, 255, 255, 0.14); border-color: #60a5fa; }
+        .input-field option { color: #0f172a; background: #fff; }
         .whatsapp-accent {
             background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
         }
+        .filter-chip {
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #092947;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .filter-chip:hover { background: #eaf2f9; border-color: #1d5b96; color: #1d5b96; }
+        .filter-chip[aria-pressed="true"] { background: #002147; border-color: #002147; color: #fff; }
+        .dir-search {
+            width: 100%;
+            max-width: 22rem;
+            min-height: 40px;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.6rem;
+            background: #fff;
+            color: #092947;
+            font-size: 0.88rem;
+        }
+        .dir-search:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
     </style>
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site-header.js" defer></script>
-    <meta name="description" content="Connect with alumni of the Department of Civil Engineering, PET Engineering College, Vallioor. Join the alumni network, mentorship initiatives, and support hub.">
+    <meta name="description" content="Connect with alumni of the Department of Civil Engineering, PET Engineering College, Vallioor. Explore alumni spotlight, searchable directory, mentorship programs, and registration.">
     <link rel="canonical" href="https://peteccivil.github.io/home/alumni.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PETEC Civil Engineering">
     <meta property="og:title" content="Alumni Network | Civil Engineering | PETEC">
-    <meta property="og:description" content="Connect with alumni of the Department of Civil Engineering, PET Engineering College, Vallioor. Join the alumni network, mentorship initiatives, and support hub.">
+    <meta property="og:description" content="Connect with alumni of the Department of Civil Engineering, PET Engineering College, Vallioor. Searchable directory, mentorship opportunities, and alumni registry.">
     <meta property="og:url" content="https://peteccivil.github.io/home/alumni.html">
     <meta property="og:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Alumni Network | Civil Engineering | PETEC">
-    <meta name="twitter:description" content="Connect with alumni of the Department of Civil Engineering, PET Engineering College, Vallioor. Join the alumni network, mentorship initiatives, and support hub.">
+    <meta name="twitter:description" content="Connect with alumni of the Department of Civil Engineering, PET Engineering College, Vallioor. Searchable directory, mentorship, and alumni registry.">
     <meta name="twitter:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
 </head>
 <body class="bg-slate-50 text-slate-900 selection:bg-blue-100">
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
-            <div class="flex flex-col text-pretty">
-                <a href="index.html" class="flex flex-col group text-pretty">
-                    <span class="text-xl md:text-2xl font-bold text-[#002147] uppercase leading-none tracking-tighter group-hover:text-blue-600 transition">PET Engineering College</span>
-                    <span class="text-[10px] md:text-xs font-semibold text-blue-600 uppercase tracking-[0.2em] mt-1">Department of Civil Engineering</span>
-                </a>
-            </div>
-            <div class="hidden lg:flex items-center space-x-4 font-bold text-[10px] uppercase tracking-wider text-pretty">
-                <a href="index.html" class="text-[#002147] hover:text-blue-600 transition">Home</a>
-                <a href="faculty.html" class="text-[#002147] hover:text-blue-600 transition">Faculty</a>
-                <a href="placement.html" class="text-[#002147] hover:text-blue-600 transition">Placement</a>
-                <a href="department_calendar.html" class="text-[#002147] hover:text-blue-600 transition">Calendar</a>
-                <a href="magazine.html" class="text-[#002147] hover:text-blue-600 transition">Magazine</a>
-                <a href="alumni.html" class="text-blue-600 border-b-2 border-blue-600 pb-1">Alumni</a>
-                <a href="bvisor.html" class="text-[#002147] hover:text-blue-600 transition">Startup</a>
-                <a href="student_portal.html" class="bg-[#002147] text-white px-5 py-2.5 rounded-full hover:bg-blue-700 transition shadow-md">Student Portal</a>
-            </div>
-        </div>
-    </nav>
-
     <!-- Alumni Hero Section -->
-    <header class="alumni-hero py-32 px-4 text-white text-center relative overflow-hidden">
-        <div class="max-w-4xl mx-auto space-y-6 relative z-10 text-pretty">
-            <div class="inline-block px-5 py-1.5 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-300 text-[10px] font-black uppercase tracking-[0.4em] mb-4">
+    <header class="alumni-hero py-16 md:py-20 px-4 text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto space-y-5 relative z-10 text-pretty">
+            <div class="inline-block px-4 py-1 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-200 text-[10px] font-black uppercase tracking-[0.35em]">
                 Our Global Legacy
             </div>
-            <h1 class="text-6xl md:text-8xl font-black uppercase tracking-tighter italic leading-none mb-6">
-                Alumni <br> <span class="text-blue-400">Network</span>
+            <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight leading-none">
+                Alumni <span class="text-blue-300">Network</span>
             </h1>
-            <p class="text-slate-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto text-pretty">
-                Reconnecting the builders of tomorrow with the visionaries of yesterday. A lifelong bond rooted in engineering excellence.
+            <p class="text-slate-200 text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
+                Reconnecting the builders of tomorrow with the engineers shaping public infrastructure, structural design, and sustainable cities worldwide.
             </p>
-            <div class="pt-10 flex flex-wrap justify-center gap-4">
-                <a href="#register" class="bg-white text-[#002147] px-10 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-blue-50 transition shadow-2xl">Join the Registry</a>
-                <a href="https://chat.whatsapp.com/LbATmOurGX9Drc6hT3tFZu" target="_blank" class="whatsapp-accent text-white px-10 py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:brightness-110 transition shadow-2xl flex items-center gap-3" rel="noopener noreferrer">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i> Join Alumni Group
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+                <a href="#register" class="bg-white text-[#002147] px-7 py-3.5 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-blue-50 transition shadow-lg">Join / Update Profile</a>
+                <a href="#directory" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white px-7 py-3.5 rounded-xl font-black uppercase text-xs tracking-widest transition">Browse Directory</a>
+                <a href="https://chat.whatsapp.com/LbATmOurGX9Drc6hT3tFZu" target="_blank" class="whatsapp-accent text-white px-7 py-3.5 rounded-xl font-black uppercase text-xs tracking-widest hover:brightness-110 transition shadow-lg inline-flex items-center gap-2" rel="noopener noreferrer">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Group
                 </a>
             </div>
         </div>
     </header>
 
+    <!-- Highlights Strip -->
+    <section class="max-w-6xl mx-auto px-4 mt-6 md:-mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-2xl font-black text-[#002147]">2012</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Dept. Established</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-2xl font-black text-[#002147]">2012–16</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">First Graduate Batch</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-2xl font-black text-[#002147]">Govt &amp; PSU</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">GAIL · PWD · NHAI</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-2xl font-black text-[#002147]">4 Pillars</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Mentor · Hire · Talk · Meet</div>
+            </div>
+        </div>
+    </section>
+
     <!-- Distinguished Alumni Spotlight -->
-    <section class="py-24 px-4 bg-white">
+    <section class="py-14 px-4 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16 text-pretty">
-                <span class="text-blue-600 font-black uppercase tracking-[0.3em] text-[10px]">Excellence Beyond Campus</span>
-                <h2 class="text-4xl font-black text-[#002147] uppercase tracking-tighter italic mt-2">Alumni Spotlight</h2>
-                <div class="w-16 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+            <div class="text-center mb-10 text-pretty">
+                <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Excellence Beyond Campus</span>
+                <h2 class="text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Alumni Spotlight</h2>
+                <div class="w-14 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Spotlight 1 -->
-                <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-200 alumni-card text-center text-pretty shadow-sm max-w-sm mx-auto">
-    <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-6 overflow-hidden border-4 border-white shadow-lg flex items-center justify-center">
-        <img 
-            src="assets/bala.jpg" 
-            alt="Er. Balasubramanian I" 
-            class="w-full h-full object-cover" loading="lazy" decoding="async" width="399" height="400" />
-    </div>
-
-    <h4 class="text-xl font-black text-[#002147] uppercase tracking-tight">
-        Er. Balasubramanian I
-    </h4>
-    <p class="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4">
-        Batch 2012-2016
-    </p>
-
-    <p class="text-sm text-slate-500 leading-relaxed italic mb-6">
-        "Senior Engineer (Civil) - GAIL India limited, Govt. of India undertaking, 
-        Maharatna Company <br> 
-        <span class="not-italic font-medium text-slate-400 block mt-2">
-            Ex NPCIL | Ex BEL | Ex CSIR-SERC
-        </span>"
-    </p>
-
-    <div class="pt-6 border-t border-slate-200">
-        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-            Notable Achievement
-        </span>
-    </div>
-</div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 alumni-card text-center shadow-sm flex flex-col">
+                    <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-5 overflow-hidden border-4 border-white shadow-md flex items-center justify-center flex-shrink-0">
+                        <img src="assets/bala.jpg" alt="Er. Balasubramanian I" class="w-full h-full object-cover" loading="lazy" decoding="async" width="399" height="400">
+                    </div>
+                    <h3 class="text-lg font-black text-[#002147] tracking-tight">Er. Balasubramanian I</h3>
+                    <p class="text-[10px] font-black text-blue-600 uppercase tracking-widest mt-1 mb-4">Batch 2012–2016</p>
+                    <p class="text-sm text-slate-600 leading-relaxed italic flex-grow">
+                        &ldquo;Senior Engineer (Civil) — GAIL (India) Limited, Govt. of India Undertaking (Maharatna Company).&rdquo;
+                        <span class="not-italic font-semibold text-slate-500 block mt-2 text-xs">Ex NPCIL | Ex BEL | Ex CSIR-SERC</span>
+                    </p>
+                    <div class="pt-4 mt-5 border-t border-slate-200">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Notable Achievement · PSU</span>
+                    </div>
+                </div>
 
                 <!-- Spotlight 2 -->
-                <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-200 alumni-card text-center text-pretty shadow-sm">
-                    <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-6 overflow-hidden border-4 border-white shadow-lg flex items-center justify-center">
-                        <i data-lucide="user" class="w-12 h-12 text-slate-400"></i>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 alumni-card text-center shadow-sm flex flex-col">
+                    <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-5 overflow-hidden border-4 border-white shadow-md flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="user" class="w-11 h-11 text-slate-400"></i>
                     </div>
-                    <h4 class="text-xl font-black text-[#002147] uppercase tracking-tight">Er. Maria Joseph</h4>
-                    <p class="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4">Batch 2013-2017</p>
-                    <p class="text-sm text-slate-500 leading-relaxed italic mb-6">"Environmental Specialist in public sector urban planning. Leading green infrastructure initiatives."</p>
-                    <div class="pt-6 border-t border-slate-200">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">State Recognition</span>
+                    <h3 class="text-lg font-black text-[#002147] tracking-tight">Er. Maria Joseph</h3>
+                    <p class="text-[10px] font-black text-blue-600 uppercase tracking-widest mt-1 mb-4">Batch 2013–2017</p>
+                    <p class="text-sm text-slate-600 leading-relaxed italic flex-grow">
+                        &ldquo;Environmental Specialist in public sector urban planning. Leading green infrastructure initiatives.&rdquo;
+                    </p>
+                    <div class="pt-4 mt-5 border-t border-slate-200">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">State Recognition · Urban Planning</span>
                     </div>
                 </div>
 
                 <!-- Spotlight 3 -->
-                <div class="bg-[#002147] p-10 rounded-[3rem] text-white text-center flex flex-col justify-center shadow-2xl relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 opacity-10"><i data-lucide="award" class="w-32 h-32"></i></div>
-                    <h3 class="text-2xl font-black uppercase tracking-tight mb-4">Legacy of Success</h3>
-                    <p class="text-sm text-blue-200 leading-relaxed mb-8">Our graduates are serving in top positions across <span class="text-white font-bold">PWD, NHAI, GAIL</span>, and global construction giants.</p>
-                    <a href="#" class="text-[10px] font-black uppercase tracking-widest text-amber-400 hover:text-white transition flex items-center justify-center gap-2">View Full Directory <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                <div class="bg-[#002147] p-8 rounded-3xl text-white text-center flex flex-col justify-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 opacity-10 pointer-events-none"><i data-lucide="award" class="w-28 h-28"></i></div>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mb-3 relative z-10">Legacy of Success</h3>
+                    <p class="text-sm text-blue-100 leading-relaxed mb-6 relative z-10">
+                        Our graduates serve across <strong class="text-white">GAIL, PWD, NHAI</strong>, structural design consultancies, and major construction firms in India and abroad.
+                    </p>
+                    <div class="flex flex-col gap-2.5 relative z-10">
+                        <a href="#directory" class="text-[11px] font-black uppercase tracking-widest text-amber-300 hover:text-white transition inline-flex items-center justify-center gap-2">Browse Featured Directory <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        <a href="#register" class="text-[11px] font-bold text-blue-200 hover:text-white underline underline-offset-4">Submit Your Profile to Be Featured</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Searchable Alumni Directory (Verified profiles only) -->
+    <section id="directory" class="py-14 px-4 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Featured Profiles</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Alumni Directory</h2>
+                    <p class="text-slate-600 text-sm mt-1">Search featured graduates by name, batch, role, or sector. Missing your profile? <a href="#register" class="text-blue-700 font-semibold hover:underline">Register below</a> to be added.</p>
+                </div>
+                <input id="alumni-search" type="search" placeholder="Search name, batch, company, role…" class="dir-search" aria-label="Search alumni directory">
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter alumni by sector">
+                <button type="button" class="filter-chip" data-sector="All" aria-pressed="true">All Sectors</button>
+                <button type="button" class="filter-chip" data-sector="Govt / PSU" aria-pressed="false">Govt / PSU</button>
+                <button type="button" class="filter-chip" data-sector="Structural" aria-pressed="false">Structural &amp; Design</button>
+                <button type="button" class="filter-chip" data-sector="Urban / Env" aria-pressed="false">Urban &amp; Env</button>
+                <button type="button" class="filter-chip" data-sector="Site / Const" aria-pressed="false">Site &amp; Construction</button>
+            </div>
+
+            <div id="directory-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- How Alumni Can Give Back & Engage -->
+    <section id="engage" class="py-14 px-4 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Alumni Engagement</span>
+                <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Ways to Contribute &amp; Connect</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="presentation" class="w-5 h-5"></i></div>
+                    <h3 class="text-sm font-black text-[#002147] uppercase tracking-tight">Guest Lectures &amp; Webinars</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Host a 45-minute session on real site workflows, BIM coordination, IS code tips, or GATE/TNPSC strategy.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                    <h3 class="text-sm font-black text-[#002147] uppercase tracking-tight">Internships &amp; Referrals</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Share summer internship openings or Graduate Engineer Trainee roles directly with the Placement Cell.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="compass" class="w-5 h-5"></i></div>
+                    <h3 class="text-sm font-black text-[#002147] uppercase tracking-tight">1-on-1 Mentorship</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Guide final-year students on capstone projects, ATS resumes, structural software portfolios, and higher studies.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+                    <h3 class="text-sm font-black text-[#002147] uppercase tracking-tight">Civiverse Stories</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Contribute a project case study or career reflection to our department magazine <a href="magazine.html" class="text-blue-700 font-semibold hover:underline">Civiverse</a>.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Alumni Registration Portal -->
-    <section id="register" class="py-24 px-4 bg-slate-50 text-pretty">
+    <section id="register" class="py-14 px-4 bg-slate-50 text-pretty">
         <div class="max-w-5xl mx-auto">
-            <div class="registration-gradient p-10 md:p-20 rounded-[4rem] shadow-2xl text-white flex flex-col lg:flex-row gap-16 relative overflow-hidden">
-                <div class="absolute inset-0 opacity-5 pointer-events-none">
-                    <div class="grid grid-cols-6 h-full">
-                        <div class="border-r border-white/20"></div><div class="border-r border-white/20"></div><div class="border-r border-white/20"></div>
+            <div class="registration-gradient p-8 md:p-12 rounded-3xl shadow-2xl text-white flex flex-col lg:flex-row gap-10 relative overflow-hidden">
+                <div class="lg:w-2/5 space-y-6 relative z-10">
+                    <div class="space-y-2">
+                        <span class="text-blue-300 font-black uppercase tracking-[0.25em] text-[10px]">Membership Registry</span>
+                        <h2 class="text-3xl font-black uppercase tracking-tight leading-tight">Join or Update Your Profile</h2>
                     </div>
-                </div>
-
-                <div class="lg:w-2/5 space-y-8 relative z-10 text-pretty">
-                    <div class="space-y-4">
-                        <span class="text-blue-300 font-black uppercase tracking-[0.3em] text-[10px]">Membership Registry</span>
-                        <h2 class="text-4xl font-black uppercase tracking-tighter italic leading-none">Join the <br> Circle</h2>
-                    </div>
-                    <p class="text-blue-100 text-base font-light leading-relaxed">
-                        Stay connected with your alma mater. Register to access technical discussions, shared resources, and placement drive invitations for your juniors.
+                    <p class="text-blue-100 text-sm font-light leading-relaxed">
+                        Register to stay connected for alumni meets, mentorship drives, Civiverse features, and placement referrals for juniors. Submitting composes a pre-addressed email to our department desk.
                     </p>
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4 text-pretty">
-                            <div class="mt-1"><i data-lucide="share-2" class="w-5 h-5 text-blue-400"></i></div>
-                            <div>
-                                <h5 class="text-xs font-black uppercase tracking-widest text-white">Alumni Connect Platform</h5>
-                                <p class="text-[10px] text-blue-200 mt-1 leading-relaxed">A platform to connect Civil Engineering Alumni of PET Engineering College to share useful info among us.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 text-pretty">
-                            <i data-lucide="users" class="w-5 h-5 text-blue-400"></i>
-                            <span class="text-xs font-bold uppercase tracking-widest">Mentorship Program</span>
-                        </div>
-                        <div class="pt-4">
-                            <a href="https://chat.whatsapp.com/LbATmOurGX9Drc6hT3tFZu" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition shadow-lg" rel="noopener noreferrer">
-                                <i data-lucide="message-circle" class="w-4 h-4"></i> Join WhatsApp Group
-                            </a>
-                        </div>
+                    <div class="space-y-3 text-xs text-blue-100">
+                        <div class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-blue-300"></i> <span>peteccivil@petengg.ac.in</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-blue-300"></i> <span>+91 4637 220999</span></div>
+                    </div>
+                    <div class="pt-2">
+                        <a href="https://chat.whatsapp.com/LbATmOurGX9Drc6hT3tFZu" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-full text-[11px] font-black uppercase tracking-wider transition shadow-lg" rel="noopener noreferrer">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Join WhatsApp Group
+                        </a>
                     </div>
                 </div>
 
                 <div class="lg:w-3/5 relative z-10">
-                    <form class="grid grid-cols-1 md:grid-cols-2 gap-6" onsubmit="event.preventDefault();">
-                        <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-blue-300 ml-2">Full Name</label>
-                            <input type="text" placeholder="John Doe" class="input-field">
+                    <form id="alumni-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate>
+                        <div>
+                            <label for="al-name" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">Full Name *</label>
+                            <input id="al-name" type="text" required placeholder="Er. Your Name" class="input-field">
                         </div>
-                        <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-blue-300 ml-2">Batch Year</label>
-                            <input type="text" placeholder="e.g., 2012-2016" class="input-field">
+                        <div>
+                            <label for="al-batch" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">Batch Year *</label>
+                            <input id="al-batch" type="text" required placeholder="e.g., 2012–2016" class="input-field">
                         </div>
-                        <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-blue-300 ml-2 text-pretty">Current Organization</label>
-                            <input type="text" placeholder="Company Name" class="input-field">
+                        <div>
+                            <label for="al-org" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">Current Organization *</label>
+                            <input id="al-org" type="text" required placeholder="Company / Dept." class="input-field">
                         </div>
-                        <div class="space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-blue-300 ml-2">Designation</label>
-                            <input type="text" placeholder="Job Title" class="input-field">
+                        <div>
+                            <label for="al-role" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">Designation *</label>
+                            <input id="al-role" type="text" required placeholder="Job Title" class="input-field">
                         </div>
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="text-[10px] font-black uppercase tracking-widest text-blue-300 ml-2 text-pretty">Contribution Interests</label>
-                            <select class="input-field appearance-none bg-slate-800">
+                        <div>
+                            <label for="al-city" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">City / Country</label>
+                            <input id="al-city" type="text" placeholder="e.g., Chennai, India / Dubai" class="input-field">
+                        </div>
+                        <div>
+                            <label for="al-contact" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">Email or LinkedIn</label>
+                            <input id="al-contact" type="text" placeholder="you@email.com or LinkedIn URL" class="input-field">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="al-interest" class="text-[10px] font-black uppercase tracking-widest text-blue-200 mb-1 block">Contribution Interests</label>
+                            <select id="al-interest" class="input-field">
                                 <option>Guest Lecture / Webinar</option>
-                                <option>Placement Assistance</option>
-                                <option>Mentoring Students</option>
+                                <option>Placement Assistance / Internships</option>
+                                <option>Mentoring Students (1-on-1)</option>
+                                <option>Civiverse Magazine Story</option>
                                 <option>Alumni Meet Organization</option>
                             </select>
                         </div>
-                        <button type="submit" class="md:col-span-2 bg-white text-[#002147] py-4 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-blue-50 transition shadow-xl mt-4">Submit Registration</button>
+                        <div class="md:col-span-2 flex flex-wrap gap-3 pt-2">
+                            <button type="submit" class="flex-1 min-w-[180px] bg-white text-[#002147] py-3.5 px-6 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-blue-50 transition shadow-xl">Send Registration Email</button>
+                            <button type="button" id="al-copy" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white py-3.5 px-6 rounded-xl font-black uppercase text-xs tracking-widest transition">Copy Details</button>
+                        </div>
+                        <p id="al-status" class="md:col-span-2 text-xs font-semibold" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer (Standardized) -->
-    <footer class="bg-slate-900 text-slate-400 py-20 px-4 text-pretty">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-pretty">
-            <div class="space-y-6">
-                <div class="w-32 h-auto mb-6 bg-white/10 p-2 rounded-xl border border-white/10 mx-auto md:mx-0">
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-14 px-4 text-pretty">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="space-y-4">
+                <div class="w-32 h-auto bg-white/10 p-2 rounded-xl border border-white/10">
                     <img src="assets/college-logo.png" alt="PETEC" class="w-full h-full object-contain" onerror="this.parentElement.style.display='none'" loading="lazy" decoding="async" width="200" height="35">
                 </div>
                 <h3 class="text-white font-black text-xl tracking-tighter uppercase leading-none">PET Engineering <br> College</h3>
                 <p class="text-sm font-light leading-relaxed">Quality technical education since 1998. Accredited by NAAC.</p>
             </div>
 
-            <div class="space-y-6">
-                <h4 class="text-white font-black uppercase text-[10px] tracking-[0.2em] border-l-2 border-blue-600 pl-4">Alumni Portal</h4>
-                <ul class="space-y-3 text-sm font-medium">
+            <div class="space-y-4">
+                <h4 class="text-white font-black uppercase text-[10px] tracking-[0.2em] border-l-2 border-blue-600 pl-3">Alumni Portal</h4>
+                <ul class="space-y-2.5 text-sm font-medium">
                     <li><a href="index.html" class="hover:text-blue-400 transition">Department Home</a></li>
                     <li><a href="faculty.html" class="hover:text-blue-400 transition">Faculty Mentors</a></li>
-                    <li><a href="#register" class="hover:text-blue-400 transition">Register Profile</a></li>
-                    <li><a href="magazine.html" class="hover:text-blue-400 transition">Civerse Magazine</a></li>
+                    <li><a href="#directory" class="hover:text-blue-400 transition">Alumni Directory</a></li>
+                    <li><a href="placement.html" class="hover:text-blue-400 transition">Placements</a></li>
+                    <li><a href="magazine.html" class="hover:text-blue-400 transition">Civiverse Magazine</a></li>
                 </ul>
             </div>
 
-            <div class="lg:col-span-2 space-y-6">
-                <h4 class="text-white font-black uppercase text-[10px] tracking-[0.2em] border-l-2 border-blue-600 pl-4">Contact Cell</h4>
-                <div class="grid md:grid-cols-2 gap-8 text-pretty">
-                    <div class="space-y-4">
-                        <p class="text-sm text-slate-300 font-bold uppercase tracking-widest text-[10px]">Email Inquiries</p>
-                        <p class="text-sm text-blue-400 underline decoration-blue-800 underline-offset-4 font-bold truncate">peteccivil@petengg.ac.in</p>
+            <div class="lg:col-span-2 space-y-4">
+                <h4 class="text-white font-black uppercase text-[10px] tracking-[0.2em] border-l-2 border-blue-600 pl-3">Contact Cell</h4>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-1.5">
+                        <p class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Email Inquiries</p>
+                        <a href="mailto:peteccivil@petengg.ac.in" class="text-sm text-blue-400 underline decoration-blue-800 underline-offset-4 font-bold">peteccivil@petengg.ac.in</a>
                     </div>
-                    <div class="space-y-4 text-pretty">
-                        <p class="text-sm text-slate-300 font-bold uppercase tracking-widest text-[10px]">Campus Desk</p>
+                    <div class="space-y-1.5">
+                        <p class="text-slate-300 font-bold uppercase tracking-widest text-[10px]">Campus Desk</p>
                         <p class="text-sm font-bold text-white">+91 4637 220999</p>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto border-t border-slate-800 mt-16 pt-8 text-[10px] uppercase font-black tracking-widest text-center text-pretty">
+        <div class="max-w-7xl mx-auto border-t border-slate-800 mt-10 pt-6 text-[10px] uppercase font-black tracking-widest text-center">
             <p>&copy; 2026 Department of Civil Engineering | Alumni Support Hub</p>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+    (() => {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        // Verified alumni profiles drawn strictly from existing site pages
+        const alumni = [
+            {
+                name: 'Er. Balasubramanian I',
+                batch: '2012–2016',
+                role: 'Senior Engineer (Civil)',
+                org: 'GAIL (India) Limited',
+                sector: 'Govt / PSU',
+                note: 'Ex NPCIL · Ex BEL · Ex CSIR-SERC',
+                photo: 'assets/bala.jpg'
+            },
+            {
+                name: 'Er. Maria Joseph',
+                batch: '2013–2017',
+                role: 'Urban Planner / Environmental Specialist',
+                org: 'Public Sector Urban Planning',
+                sector: 'Urban / Env',
+                note: 'Leading green infrastructure initiatives'
+            },
+            {
+                name: 'Er. Mohammed Yasir M B A',
+                batch: '2012–2016',
+                role: 'Structural Lead',
+                org: 'Structural Engineering Industry',
+                sector: 'Structural',
+                note: 'Alumni testimonial contributor'
+            },
+            {
+                name: 'Er. Arul Selvan',
+                batch: '2012–2016',
+                role: 'Structural Lead',
+                org: 'Structural Design Industry',
+                sector: 'Structural',
+                note: 'Alumni testimonial contributor'
+            },
+            {
+                name: 'Er. Subash M',
+                batch: '2014–2018',
+                role: 'Site Engineer',
+                org: 'Civil Construction Sector',
+                sector: 'Site / Const',
+                note: 'Alumni testimonial contributor'
+            }
+        ];
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const grid = document.getElementById('directory-grid');
+        const search = document.getElementById('alumni-search');
+        const chips = document.querySelectorAll('[data-sector]');
+        let sector = 'All';
+
+        function renderDir() {
+            const q = search.value.trim().toLowerCase();
+            const list = alumni.filter(a => {
+                const matchSector = sector === 'All' || a.sector === sector;
+                const matchQ = !q || `${a.name} ${a.batch} ${a.role} ${a.org} ${a.sector} ${a.note}`.toLowerCase().includes(q);
+                return matchSector && matchQ;
+            });
+            if (!list.length) {
+                grid.innerHTML = `<p class="text-sm text-slate-600 col-span-full py-6 text-center">No featured alumni match your filter.</p>`;
+                return;
+            }
+            grid.innerHTML = list.map(a => `
+                <article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start gap-4 alumni-card">
+                    <div class="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center flex-shrink-0">
+                        ${a.photo
+                            ? `<img src="${esc(a.photo)}" alt="${esc(a.name)}" class="w-full h-full object-cover" loading="lazy" decoding="async" width="56" height="56">`
+                            : `<span class="text-sm font-black text-[#002147]">${esc(a.name.replace(/^Er\.\s*/, '').split(' ').map(p => p[0]).slice(0, 2).join(''))}</span>`}
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-sm font-black text-[#002147] leading-snug">${esc(a.name)}</h3>
+                        <p class="text-[11px] font-bold text-blue-700 mt-0.5">${esc(a.role)}</p>
+                        <p class="text-xs text-slate-600">${esc(a.org)}</p>
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">Batch ${esc(a.batch)}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">${esc(a.sector)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">${esc(a.note)}</p>
+                    </div>
+                </article>`).join('');
+        }
+
+        chips.forEach(btn => btn.addEventListener('click', () => {
+            sector = btn.dataset.sector;
+            chips.forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
+            renderDir();
+        }));
+        search.addEventListener('input', renderDir);
+        renderDir();
+
+        // Working Registration Form (mailto + copy)
+        const form = document.getElementById('alumni-form');
+        const status = document.getElementById('al-status');
+        function buildPayload() {
+            const name = document.getElementById('al-name').value.trim();
+            const batch = document.getElementById('al-batch').value.trim();
+            const org = document.getElementById('al-org').value.trim();
+            const role = document.getElementById('al-role').value.trim();
+            const city = document.getElementById('al-city').value.trim();
+            const contact = document.getElementById('al-contact').value.trim();
+            const interest = document.getElementById('al-interest').value;
+            if (!name || !batch || !org || !role) {
+                return { error: 'Please fill in Full Name, Batch Year, Current Organization, and Designation.' };
+            }
+            const subject = `[Alumni Registry] ${name} (${batch})`;
+            const body = [
+                'Hello Department of Civil Engineering,',
+                '',
+                'Please add/update my profile in the PETEC Civil Alumni Network:',
+                `Name: ${name}`,
+                `Batch: ${batch}`,
+                `Organization: ${org}`,
+                `Designation: ${role}`,
+                city ? `Location: ${city}` : null,
+                contact ? `Email / LinkedIn: ${contact}` : null,
+                `Contribution Interest: ${interest}`,
+                '',
+                'Thank you!'
+            ].filter(Boolean).join('\n');
+            return { to: 'peteccivil@petengg.ac.in', subject, body };
+        }
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const res = buildPayload();
+            if (res.error) {
+                status.className = 'md:col-span-2 text-xs font-semibold text-amber-300';
+                status.textContent = res.error;
+                return;
+            }
+            status.className = 'md:col-span-2 text-xs font-semibold text-emerald-300';
+            status.textContent = `Opening your email app addressed to ${res.to}…`;
+            window.location.href = `mailto:${encodeURIComponent(res.to)}?subject=${encodeURIComponent(res.subject)}&body=${encodeURIComponent(res.body)}`;
+        });
+        document.getElementById('al-copy').addEventListener('click', async () => {
+            const res = buildPayload();
+            if (res.error) {
+                status.className = 'md:col-span-2 text-xs font-semibold text-amber-300';
+                status.textContent = res.error;
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(`To: ${res.to}\nSubject: ${res.subject}\n\n${res.body}`);
+                status.className = 'md:col-span-2 text-xs font-semibold text-emerald-300';
+                status.textContent = `Registration details copied for ${res.to}.`;
+            } catch {
+                status.className = 'md:col-span-2 text-xs font-semibold text-amber-300';
+                status.textContent = `Clipboard unavailable. Please email ${res.to} directly.`;
+            }
+        });
+    })();
     </script>
 </body>
 </html>
