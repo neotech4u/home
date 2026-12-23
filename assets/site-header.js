@@ -88,7 +88,7 @@
             href: "civiliic.html",
             label: "Innovation Cell (IIC)",
             category: "Innovation",
-            keywords: "iic innovation cell repository idea submission trl yukti startup mentorship"
+            keywords: "iic innovation cell repository idea submission trl yukti startup mentorship patent sih smart india hackathon msme dst sathi nidhi prayas tnscst kapila startuptn tanseed seed fund aim jalsathi grants"
         },
         {
             href: "livic.html",

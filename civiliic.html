@@ -3,40 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IIC | Department of Civil Engineering - PETEC</title>
+    <title>IIC Innovation Hub | Civil Engineering | PETEC</title>
+    <meta name="description" content="Institution's Innovation Council (IIC) Innovation Hub for Civil Engineering at PET Engineering College. Explore grants, DST schemes, Smart India Hackathon, MSME Hackathon, Indian patent filing guide, TRL checker, and idea submission.">
+    <link rel="canonical" href="https://peteccivil.github.io/home/civiliic.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PETEC Civil Engineering">
+    <meta property="og:title" content="Innovation Cell (IIC) | Civil Engineering | PETEC">
+    <meta property="og:description" content="Grants, DST &amp; NIDHI-PRAYAS, Smart India Hackathon, MSME Hackathon, Indian Patent Process guide, TRL tracker, and idea pitching for Civil Engineering students.">
+    <meta property="og:url" content="https://peteccivil.github.io/home/civiliic.html">
+    <meta property="og:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Innovation Cell (IIC) | Civil Engineering | PETEC">
+    <meta name="twitter:description" content="IIC Innovation Hub: grants, hackathons, patent filing guide, TRL checker, and mentors for Civil Engineering innovators.">
+    <meta name="twitter:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
+    <link rel="icon" type="image/png" href="assets/favilogo.png">
     <link rel="stylesheet" href="assets/tailwind.css">
+    <link rel="stylesheet" href="assets/site.css">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/site-header.js" defer></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        
+
         .iic-hero {
-            background: linear-gradient(135deg, #002147 0%, #004080 100%);
+            background: linear-gradient(135deg, #092947 0%, #0d3b6e 100%);
+        }
+        .site-shell .iic-hero-logo {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
         }
 
-        /* Flash Card Styles */
+        /* Properly framed Ambassador Flip Cards (overrides .site-shell img height:auto) */
         .card-container { perspective: 1000px; }
         .card-inner {
             position: relative;
             width: 100%;
-            height: 380px;
+            height: 360px;
             text-align: center;
-            transition: transform 0.8s;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
             cursor: pointer;
         }
-        .card-container:hover .card-inner { transform: rotateY(180deg); }
-        
+        .card-container:hover .card-inner,
+        .card-container.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
         .card-front, .card-back {
             position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(9, 41, 71, 0.08);
+            border: 1px solid #dce5ed;
+        }
+        .card-front {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+        .amb-photo-box {
+            flex: 0 0 215px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .site-shell .amb-photo-box img {
             width: 100%;
             height: 100%;
-            backface-visibility: hidden;
-            border-radius: 1.5rem;
-            overflow: hidden;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            max-width: none;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            transition: filter 0.35s ease, transform 0.45s ease;
         }
-        
+        .site-shell .amb-photo-box img.is-placeholder {
+            object-fit: contain;
+            padding: 1.5rem;
+            background: #eff6ff;
+        }
+        .card-container:hover .amb-photo-box img {
+            transform: scale(1.03);
+        }
+        .amb-body {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1rem 1rem;
+        }
         .card-back {
             background: #f8fafc;
             transform: rotateY(180deg);
@@ -45,253 +106,736 @@
             justify-content: center;
             align-items: center;
             padding: 1.5rem;
-            border: 2px solid #3b82f6;
+            border: 2px solid #2563eb;
         }
 
-        .glass-nav {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.8);
+        .iic-chip {
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #092947;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
         }
+        .iic-chip:hover { background: #eaf2f9; border-color: #1d5b96; color: #1d5b96; }
+        .iic-chip[aria-pressed="true"] { background: #092947; border-color: #092947; color: #fff; }
+
+        .iic-search {
+            width: 100%;
+            max-width: 22rem;
+            min-height: 40px;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.6rem;
+            background: #fff;
+            color: #092947;
+            font-size: 0.88rem;
+        }
+        .iic-search:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
+
+        .trl-btn {
+            min-width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 0.6rem;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #092947;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .trl-btn:hover { background: #eaf2f9; border-color: #1d5b96; }
+        .trl-btn[aria-pressed="true"] {
+            background: #092947;
+            border-color: #092947;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(9, 41, 71, 0.22);
+        }
+
+        .iic-input {
+            width: 100%;
+            min-height: 42px;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.65rem;
+            background: #f8fafc;
+            color: #092947;
+            font-size: 0.9rem;
+        }
+        .iic-input:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fff; }
+        .iic-table-wrap { overflow-x: auto; border: 1px solid #dce5ed; border-radius: 0.85rem; background: #fff; }
+        .iic-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.84rem; }
+        .iic-table th {
+            padding: 0.7rem 0.9rem;
+            background: #f1f5f9;
+            color: #092947;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-align: left;
+            text-transform: uppercase;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .iic-table td { padding: 0.65rem 0.9rem; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+        .iic-table tr:last-child td { border-bottom: 0; }
     </style>
-    <link rel="stylesheet" href="assets/site.css">
-    <script src="assets/site-header.js" defer></script>
-    <link rel="icon" type="image/png" href="assets/favilogo.png">
-    <meta name="description" content="Institution's Innovation Council (IIC) Innovation Repository for Civil Engineering at PET Engineering College. Submit ideas and get TRL and mentorship support.">
-    <link rel="canonical" href="https://peteccivil.github.io/home/civiliic.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PETEC Civil Engineering">
-    <meta property="og:title" content="Innovation Cell (IIC) | Civil Engineering | PETEC">
-    <meta property="og:description" content="Institution's Innovation Council (IIC) Innovation Repository for Civil Engineering at PET Engineering College. Submit ideas and get TRL and mentorship support.">
-    <meta property="og:url" content="https://peteccivil.github.io/home/civiliic.html">
-    <meta property="og:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Innovation Cell (IIC) | Civil Engineering | PETEC">
-    <meta name="twitter:description" content="Institution's Innovation Council (IIC) Innovation Repository for Civil Engineering at PET Engineering College. Submit ideas and get TRL and mentorship support.">
-    <meta name="twitter:image" content="https://peteccivil.github.io/home/assets/header-bg.jpg">
 </head>
 <body class="bg-slate-50 text-slate-900">
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
-            <a href="index.html" class="flex flex-col group">
-                <span class="text-xl md:text-2xl font-bold text-[#002147] uppercase leading-none tracking-tighter group-hover:text-blue-600 transition">PETEC CIVIL</span>
-                <span class="text-[10px] font-semibold text-blue-600 uppercase tracking-[0.2em] mt-1">Innovation Council</span>
-            </a>
-            <div class="hidden lg:flex gap-6 text-[10px] font-bold uppercase tracking-widest">
-                <a href="index.html" class="hover:text-blue-600 transition">Home</a>
-                <a href="bvisor.html" class="hover:text-blue-600 transition">Bvisor</a>
-                <a href="consultancy.html" class="hover:text-blue-600 transition">Consultancy</a>
-                <a href="alumni.html" class="hover:text-blue-600 transition">Alumni</a>
-                <a href="faculty.html" class="hover:text-blue-600 transition">Faculty</a>
-                <a href="labs.html" class="hover:text-blue-600 transition">Labs</a>
-                <a href="department_calendar.html" class="hover:text-blue-600 transition">Calendar</a>
-                <a href="erace.html" class="hover:text-blue-600 transition">Erace</a>
+    <!-- Compact Hero -->
+    <header class="iic-hero text-white py-14 md:py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <div class="w-28 h-28 mx-auto bg-white p-3 rounded-2xl shadow-xl flex items-center justify-center">
+                <img src="assets/iicpet.png" alt="IIC PETEC Logo" class="iic-hero-logo" loading="eager" decoding="async" width="360" height="360">
             </div>
-            <!-- Mobile Menu Placeholder -->
-            <div class="lg:hidden text-[#002147]">
-                <i data-lucide="menu" class="w-6 h-6"></i>
+            <h1 class="text-3xl md:text-5xl font-black uppercase tracking-tight">Institution&rsquo;s <span class="text-blue-300">Innovation</span> Council</h1>
+            <p class="text-blue-100 font-medium text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                Fostering ideation, hackathons, patent literacy, grants, and startup incubation for Civil Engineering innovators at PET Engineering College.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <a href="#opportunities" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider transition">Grants &amp; Hackathons</a>
+                <a href="#patent-guide" class="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold uppercase tracking-wider transition">Patent Filing Guide</a>
+                <a href="#submit-idea" class="px-6 py-3 rounded-lg bg-white text-[#092947] hover:bg-blue-50 text-xs font-bold uppercase tracking-wider transition">Pitch Your Idea</a>
             </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="iic-hero text-white py-20 px-4 text-center">
-        <div class="max-w-4xl mx-auto">
-            <img src="assets/iicpet.png" alt="IIC Logo" class="w-32 mx-auto mb-8 bg-white p-4 rounded-2xl shadow-xl" loading="lazy" decoding="async" width="360" height="360">
-            <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">Institution's <span class="text-blue-400">Innovation</span> Council</h1>
-            <p class="text-blue-100 font-medium text-lg leading-relaxed">Systematically fostering a culture of innovation and start-up ecosystem at the Department of Civil Engineering.</p>
         </div>
     </header>
 
-    <!-- About IIC PETEC -->
-    <section id="about" class="py-20 px-4 bg-white">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div class="space-y-6">
-                <span class="text-blue-600 font-black uppercase tracking-[0.3em] text-xs">Innovation Hub</span>
-                <h2 class="text-4xl font-black text-[#002147] uppercase leading-tight">Empowering Civil <br> Entrepreneurs</h2>
-                <p class="text-slate-600 leading-relaxed">
-                    Established in 2022-23 in collaboration with MIC and AICTE, IIC-PETEC systematically fosters innovation through <strong>Ideation, Problem Solving, and Design Thinking</strong>. 
-                </p>
-                <p class="text-slate-600 leading-relaxed font-semibold">
-                    Specifically for Civil Engineering, we focus on scouting sustainable ideas in Structural Engineering, Green Building, and Infrastructure Management, guiding concepts through TRL levels toward commercialization.
-                </p>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5 mb-2"></i>
-                        <p class="text-[10px] font-black uppercase text-slate-400">Status</p>
-                        <p class="text-sm font-bold text-[#002147]">Established 2022</p>
-                    </div>
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                        <i data-lucide="shield-check" class="text-blue-500 w-5 h-5 mb-2"></i>
-                        <p class="text-[10px] font-black uppercase text-slate-400">Approval</p>
-                        <p class="text-sm font-bold text-[#002147]">AICTE & MoE Cell</p>
-                    </div>
-                </div>
+    <!-- Highlights Strip -->
+    <section class="max-w-6xl mx-auto px-4 mt-6 md:-mt-7 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-xl font-black text-[#002147]">2022–23</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Established (MIC/AICTE)</div>
             </div>
-            <div class="bg-[#002147] p-10 rounded-[3rem] text-white shadow-2xl relative overflow-hidden group">
-                <i data-lucide="building-2" class="absolute -right-8 -bottom-8 w-64 h-64 opacity-5 group-hover:scale-110 transition duration-1000"></i>
-                <h3 class="text-blue-400 font-black uppercase text-xs tracking-widest mb-6">Major Focus</h3>
-                <ul class="space-y-4 text-sm font-medium">
-                    <li class="flex gap-3"><i data-lucide="zap" class="text-blue-400 shrink-0"></i> Vibrant local innovation ecosystem</li>
-                    <li class="flex gap-3"><i data-lucide="zap" class="text-blue-400 shrink-0"></i> Start-up supporting mechanisms</li>
-                    <li class="flex gap-3"><i data-lucide="zap" class="text-blue-400 shrink-0"></i> Pre-incubation idea scouting</li>
-                    <li class="flex gap-3"><i data-lucide="zap" class="text-blue-400 shrink-0"></i> Enhanced cognitive abilities</li>
-                </ul>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-xl font-black text-[#002147]">TRL 1–9</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Idea to Prototype Support</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-xl font-black text-[#002147]">14 Portals</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Grants, SIH, DST &amp; IP</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="text-xl font-black text-[#002147]">IPR Ready</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">7-Step Patent Roadmap</div>
             </div>
         </div>
     </section>
 
-    <!-- Ambassadors Section -->
-    <section id="ambassadors" class="py-20 px-4 bg-slate-50">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-black text-[#002147] uppercase tracking-tighter">Innovation Ambassadors</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto mt-4"></div>
-                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Our certified pool of experts providing mentorship and guidance for student-led innovation.</p>
+    <main>
+        <!-- About IIC PETEC -->
+        <section id="about" class="py-12 md:py-14 px-4 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="space-y-4">
+                    <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Innovation Hub</span>
+                    <h2 class="text-3xl font-black text-[#002147] uppercase leading-tight">Empowering Civil Entrepreneurs</h2>
+                    <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                        Established in 2022–23 in collaboration with MoE&rsquo;s Innovation Cell (MIC) and AICTE, IIC-PETEC systematically nurtures <strong>Ideation, Problem Solving, and Design Thinking</strong>.
+                    </p>
+                    <p class="text-slate-700 text-sm leading-relaxed font-medium">
+                        In Civil Engineering, we scout practical, sustainable concepts in <strong>Structural Engineering, Green Building Materials, Water &amp; Sanitation, Smart Infrastructure, and Construction Tech</strong>—guiding teams from concept to patent filing, grants, and incubation.
+                    </p>
+                </div>
+                <div class="bg-[#002147] p-7 md:p-8 rounded-3xl text-white shadow-xl">
+                    <h3 class="text-blue-300 font-black uppercase text-xs tracking-widest mb-4 border-b border-white/15 pb-3">Major Focus Areas</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-3 items-start"><i data-lucide="zap" class="text-blue-300 w-4 h-4 shrink-0 mt-0.5"></i><span>Vibrant local innovation &amp; hackathon culture (SIH, MSME, YUKTI)</span></li>
+                        <li class="flex gap-3 items-start"><i data-lucide="zap" class="text-blue-300 w-4 h-4 shrink-0 mt-0.5"></i><span>Pre-incubation, mentoring &amp; DST / TNSCST grant readiness</span></li>
+                        <li class="flex gap-3 items-start"><i data-lucide="zap" class="text-blue-300 w-4 h-4 shrink-0 mt-0.5"></i><span>IPR awareness &amp; Indian patent filing support (IP India / KAPILA)</span></li>
+                        <li class="flex gap-3 items-start"><i data-lucide="zap" class="text-blue-300 w-4 h-4 shrink-0 mt-0.5"></i><span>Industry–academia prototyping via labs &amp; Bvisor startup wing</span></li>
+                    </ul>
+                </div>
             </div>
+        </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                
-                <!-- Faculty Ambassador 1 -->
-                <div class="card-container">
-                    <div class="card-inner">
-                        <div class="card-front bg-white">
-                            <div class="h-1/2 bg-blue-100 flex items-center justify-center overflow-hidden">
-                                <img src="assets/faculty-usman.jpeg" alt="Ambassador" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500" loading="lazy" decoding="async" width="200" height="200">
+        <!-- Ambassadors Section (Fixed photo framing + tap-to-flip!) -->
+        <section id="ambassadors" class="py-12 md:py-14 px-4 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Mentorship Pool</span>
+                    <h2 class="text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Innovation Ambassadors</h2>
+                    <div class="w-16 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+                    <p class="text-slate-600 text-sm mt-3 max-w-2xl mx-auto">Hover (or tap on mobile) any card to view expertise and contact details.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Faculty Ambassador 1 -->
+                    <div class="card-container" tabindex="0" role="button" aria-label="Flip card for Dr. T. M. Mohamed Usman">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="amb-photo-box bg-blue-50">
+                                    <img src="assets/faculty-usman.jpeg" alt="Dr. T. M. Mohamed Usman" style="object-position: 50% 18%;" loading="lazy" decoding="async" width="200" height="200">
+                                </div>
+                                <div class="amb-body">
+                                    <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">Faculty Mentor</span>
+                                    <h3 class="text-base font-black text-[#002147] mt-2.5 leading-snug">Dr. T. M. Mohamed Usman</h3>
+                                    <p class="text-[11px] text-blue-700 font-semibold mt-1">Department of Civil Engineering</p>
+                                </div>
                             </div>
-                            <div class="p-6">
-                                <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">Faculty Mentor</span>
-                                <h3 class="text-xl font-black text-[#002147] mt-3 tracking-tight">Dr. T.M. Mohamed Usman</h3>
-                                <p class="text-xs text-blue-600 font-bold mt-1 uppercase">Department of Civil Engineering</p>
+                            <div class="card-back">
+                                <h4 class="text-blue-700 font-black text-xs uppercase mb-3 tracking-widest">Expertise</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-5">Structural innovation, design thinking, and IPR / patent management for civil engineering projects.</p>
+                                <a href="mailto:civil.usman@petengg.ac.in" class="bg-[#002147] text-white w-full py-2.5 px-4 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-blue-600 transition inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4"></i> Contact via Email
+                                </a>
                             </div>
                         </div>
-                        <div class="card-back">
-                            <h4 class="text-blue-600 font-black text-xs uppercase mb-4 tracking-widest">Expertise</h4>
-                            <p class="text-[11px] text-slate-600 leading-relaxed mb-6">Structural Innovation, Design Thinking, and IPR management for Civil Projects.</p>
-                            <a href="mailto:civil.usman@petengg.ac.in" class="bg-[#002147] text-white w-full py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-blue-600 transition flex items-center justify-center gap-2">
-                                <i data-lucide="mail" class="w-4 h-4"></i> Contact via Email
-                            </a>
+                    </div>
+
+                    <!-- Faculty Ambassador 2 -->
+                    <div class="card-container" tabindex="0" role="button" aria-label="Flip card for Mr. E. Petchimuthu">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="amb-photo-box bg-blue-50">
+                                    <img src="assets/profile-placeholder.svg" alt="Mr. E. Petchimuthu" class="is-placeholder" loading="lazy" decoding="async" width="240" height="240">
+                                </div>
+                                <div class="amb-body">
+                                    <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">Faculty Mentor</span>
+                                    <h3 class="text-base font-black text-[#002147] mt-2.5 leading-snug">Mr. E. Petchimuthu</h3>
+                                    <p class="text-[11px] text-blue-700 font-semibold mt-1">Department of Civil Engineering</p>
+                                </div>
+                            </div>
+                            <div class="card-back">
+                                <h4 class="text-blue-700 font-black text-xs uppercase mb-3 tracking-widest">Expertise</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-5">Sustainable construction materials, environmental engineering, and physical prototype development.</p>
+                                <a href="mailto:civil.petchimuthu@petengg.ac.in" class="bg-[#002147] text-white w-full py-2.5 px-4 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-blue-600 transition inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4"></i> Contact via Email
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Ambassador -->
+                    <div class="card-container" tabindex="0" role="button" aria-label="Flip card for Gokulraj V">
+                        <div class="card-inner">
+                            <div class="card-front border-t-4 border-orange-500">
+                                <div class="amb-photo-box bg-orange-50">
+                                    <img src="assets/gokul.jpeg" alt="Gokulraj V" style="object-position: 50% 18%;" loading="lazy" decoding="async" width="431" height="500">
+                                </div>
+                                <div class="amb-body">
+                                    <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">Student Innovator</span>
+                                    <h3 class="text-base font-black text-[#002147] mt-2.5 leading-snug">Gokulraj V</h3>
+                                    <p class="text-[11px] text-orange-700 font-semibold mt-1">Civil Student Ambassador</p>
+                                </div>
+                            </div>
+                            <div class="card-back" style="border-color:#f97316;">
+                                <h4 class="text-orange-700 font-black text-xs uppercase mb-3 tracking-widest">Role</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-5">Ideation scouting, hackathon team formation, and peer-to-peer mentoring within the student body.</p>
+                                <a href="mailto:peteccivil@petengg.ac.in" class="bg-orange-600 text-white w-full py-2.5 px-4 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-orange-500 transition inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4"></i> Send Query
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alumni Ambassador -->
+                    <div class="card-container" tabindex="0" role="button" aria-label="Flip card for Mohamed Althaf S">
+                        <div class="card-inner">
+                            <div class="card-front border-t-4 border-emerald-600">
+                                <div class="amb-photo-box bg-emerald-50">
+                                    <i data-lucide="graduation-cap" class="w-20 h-20 text-emerald-300"></i>
+                                </div>
+                                <div class="amb-body">
+                                    <span class="bg-emerald-600 text-white px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">Alumni Mentor</span>
+                                    <h3 class="text-base font-black text-[#002147] mt-2.5 leading-snug">Mohamed Althaf S</h3>
+                                    <p class="text-[11px] text-emerald-700 font-semibold mt-1">Industry Connector</p>
+                                </div>
+                            </div>
+                            <div class="card-back" style="border-color:#16a34a;">
+                                <h4 class="text-emerald-700 font-black text-xs uppercase mb-3 tracking-widest">Impact</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-5">Technical support and sharing industrial success stories to motivate budding student innovators.</p>
+                                <a href="mailto:peteccivil@petengg.ac.in" class="bg-emerald-600 text-white w-full py-2.5 px-4 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-emerald-500 transition inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="award" class="w-4 h-4"></i> Industry Support
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Faculty Ambassador 2 -->
-                <div class="card-container">
-                    <div class="card-inner">
-                        <div class="card-front bg-white">
-                            <div class="h-1/2 bg-blue-100 flex items-center justify-center overflow-hidden">
-                                <img src="assets/profile-placeholder.svg" alt="Ambassador portrait placeholder" class="w-full h-full object-cover grayscale" loading="lazy" decoding="async" width="240" height="240">
-                            </div>
-                            <div class="p-6">
-                                <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">Faculty Mentor</span>
-                                <h3 class="text-xl font-black text-[#002147] mt-3 tracking-tight">Mr. Petchimuthu</h3>
-                                <p class="text-xs text-blue-600 font-bold mt-1 uppercase">Department of Civil Engineering</p>
-                            </div>
-                        </div>
-                        <div class="card-back">
-                            <h4 class="text-blue-600 font-black text-xs uppercase mb-4 tracking-widest">Expertise</h4>
-                            <p class="text-[11px] text-slate-600 leading-relaxed mb-6">Sustainable Materials, Environmental Engineering, and Prototype Development.</p>
-                            <a href="mailto:civil.petchimuthu@petengg.ac.in" class="bg-[#002147] text-white w-full py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-blue-600 transition flex items-center justify-center gap-2">
-                                <i data-lucide="mail" class="w-4 h-4"></i> Contact via Email
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Student Ambassador -->
-                <div class="card-container">
-                    <div class="card-inner">
-                        <div class="card-front bg-white border-t-4 border-orange-500">
-                            <div class="h-1/2 bg-orange-50 flex items-center justify-center overflow-hidden">
-                                <img src="assets/gokul.jpeg" alt="Ambassador" class="w-full h-full object-cover grayscale" loading="lazy" decoding="async" width="431" height="500">
-                            </div>
-                            <div class="p-6">
-                                <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">Student Innovator</span>
-                                <h3 class="text-xl font-black text-[#002147] mt-3 uppercase tracking-tight">Gokulraj V</h3>
-                                <p class="text-xs text-orange-600 font-bold mt-1 uppercase">Civil Student Ambassador</p>
-                            </div>
-                        </div>
-                        <div class="card-back border-[#f97316]">
-                            <h4 class="text-orange-600 font-black text-xs uppercase mb-4 tracking-widest">Role</h4>
-                            <p class="text-[11px] text-slate-600 leading-relaxed mb-6">Ideation scouting and peer-to-peer mentoring within the student body.</p>
-                            <a href="mailto:peteccivil@petengg.ac.in" class="bg-orange-600 text-white w-full py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-orange-500 transition flex items-center justify-center gap-2">
-                                <i data-lucide="mail" class="w-4 h-4"></i> Send Query
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Alumni Ambassador -->
-                <div class="card-container">
-                    <div class="card-inner">
-                        <div class="card-front bg-white border-t-4 border-green-500">
-                            <div class="h-1/2 bg-green-50 flex items-center justify-center overflow-hidden">
-                                <i data-lucide="graduation-cap" class="w-20 h-20 text-green-200"></i>
-                            </div>
-                            <div class="p-6">
-                                <span class="bg-green-600 text-white px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">Alumni Mentor</span>
-                                <h3 class="text-xl font-black text-[#002147] mt-3 uppercase tracking-tight">MOHAMED ALTHAF S</h3>
-                                <p class="text-xs text-green-600 font-bold mt-1 uppercase">Industry Connector</p>
-                            </div>
-                        </div>
-                        <div class="card-back border-[#22c55e]">
-                            <h4 class="text-green-600 font-black text-xs uppercase mb-4 tracking-widest">Impact</h4>
-                            <p class="text-[11px] text-slate-600 leading-relaxed mb-6">Techinical support and sharing industrial success stories to motivate budding innovators.</p>
-                            <a href="mailto:peteccivil@petengg.ac.in" class="bg-green-600 text-white w-full py-3 rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-green-500 transition flex items-center justify-center gap-2">
-                                <i data-lucide="award" class="w-4 h-4"></i> Industry Support
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Portals & Links -->
-    <section id="portals" class="py-20 px-4 bg-white">
-        <div class="max-w-5xl mx-auto text-center">
-            <h2 class="text-2xl font-black text-[#002147] uppercase tracking-widest mb-12 italic">Quick Links</h2>
-            <div class="grid md:grid-cols-3 gap-6">
-                <a href="https://yukti.mic.gov.in/login/SUMyMDIyMTg3MDQ=" target="_blank" class="p-8 bg-slate-50 rounded-2xl border-2 border-slate-100 hover:border-blue-600 transition flex flex-col items-center group" rel="noopener noreferrer">
-                    <i data-lucide="folder-kanban" class="text-blue-600 w-8 h-8 mb-4 group-hover:scale-110 transition"></i>
-                    <span class="text-[10px] font-black uppercase text-slate-400 mb-1">Ideas</span>
-                    <span class="text-sm font-bold text-[#002147]">YUKTI Portal</span>
-                </a>
-                <a href="https://iic.mic.gov.in/incubators" target="_blank" class="p-8 bg-slate-50 rounded-2xl border-2 border-slate-100 hover:border-blue-600 transition flex flex-col items-center group" rel="noopener noreferrer">
-                    <i data-lucide="building" class="text-blue-600 w-8 h-8 mb-4 group-hover:scale-110 transition"></i>
-                    <span class="text-[10px] font-black uppercase text-slate-400 mb-1">Network</span>
-                    <span class="text-sm font-bold text-[#002147]">IIC Incubators</span>
-                </a>
-                <a href="https://petengg.ac.in/" target="_blank" class="p-8 bg-slate-50 rounded-2xl border-2 border-slate-100 hover:border-blue-600 transition flex flex-col items-center group" rel="noopener noreferrer">
-                    <i data-lucide="calendar" class="text-blue-600 w-8 h-8 mb-4 group-hover:scale-110 transition"></i>
-                    <span class="text-[10px] font-black uppercase text-slate-400 mb-1">Faculty</span>
-                    <span class="text-sm font-bold text-[#002147]">Event Management</span>
-                </a>
+        <!-- Grants, Hackathons & Official Innovation Portals -->
+        <section id="opportunities" class="py-12 md:py-16 px-4 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Verified National &amp; State Portals</span>
+                        <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Grants, Hackathons &amp; Innovation Schemes</h2>
+                        <p class="text-slate-600 text-sm mt-1">Filter official portals for student hackathons, DST funding, MSME incubation, SATHI R&amp;D centres, and startup seed support.</p>
+                    </div>
+                    <input id="opp-search" type="search" placeholder="Search SIH, DST, SATHI, MSME, patent…" class="iic-search" aria-label="Search grants and hackathons">
+                </div>
+
+                <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter opportunities by category">
+                    <button type="button" class="iic-chip" data-opp="All" aria-pressed="true">All</button>
+                    <button type="button" class="iic-chip" data-opp="Hackathons" aria-pressed="false">Hackathons</button>
+                    <button type="button" class="iic-chip" data-opp="Grants" aria-pressed="false">Grants &amp; DST</button>
+                    <button type="button" class="iic-chip" data-opp="Patents" aria-pressed="false">Patents &amp; IP</button>
+                    <button type="button" class="iic-chip" data-opp="Incubation" aria-pressed="false">Incubation &amp; TN</button>
+                    <button type="button" class="iic-chip" data-opp="R&D / Water" aria-pressed="false">SATHI &amp; Benchmarks</button>
+                </div>
+
+                <div id="opp-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Indian Patent Filing Process Guide (In-page!) -->
+        <section id="patent-guide" class="py-12 md:py-16 px-4 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Intellectual Property India (Patents Act, 1970)</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Indian Patent Filing Process — Step-by-Step</h2>
+                    <p class="text-slate-600 text-sm mt-1">A practical roadmap for students and faculty turning a novel material, device, or civil construction method into a granted Indian patent.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-[#092947] rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-700">Step 01</span>
+                        <h3 class="text-sm font-black text-[#002147]">Prior Art Search</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Verify novelty on IP India InPASS, Google Patents &amp; journals. <strong>Do not publish</strong> your paper or post photos publicly before filing!</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-[#092947] rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-700">Step 02</span>
+                        <h3 class="text-sm font-black text-[#002147]">Draft Specification</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Prepare a <strong>Provisional Spec</strong> (to lock priority date early) or <strong>Complete Spec</strong> (title, background, drawings, description &amp; claims).</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-[#092947] rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-700">Step 03</span>
+                        <h3 class="text-sm font-black text-[#002147]">E-Filing (IP India)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">File online with <strong>Form 1</strong> (Application), <strong>Form 2</strong> (Spec), <strong>Form 3</strong>, <strong>Form 5</strong>, and <strong>Form 28</strong> (for Educational Inst. / Startup fee concession).</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-[#092947] rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-700">Step 04</span>
+                        <h3 class="text-sm font-black text-[#002147]">Publication</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Published automatically after <strong>18 months</strong> in the Patent Journal—or file <strong>Form 9</strong> for early publication (typical ~1 month).</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-700">Step 05</span>
+                        <h3 class="text-sm font-black text-[#002147]">Examination Request</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">File <strong>Form 18</strong> (standard RFE) or <strong>Form 18A</strong> (expedited examination, eligible for startups &amp; recognized institutions).</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-700">Step 06</span>
+                        <h3 class="text-sm font-black text-[#002147]">FER &amp; Hearing Reply</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Respond to objections in the <strong>First Examination Report (FER)</strong> within 6 months (extendable) highlighting novelty &amp; inventive step.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 border-t-4 border-t-emerald-600 rounded-2xl p-5 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700">Step 07</span>
+                        <h3 class="text-sm font-black text-[#002147]">Grant &amp; Maintenance</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Once accepted, the patent is <strong>granted for 20 years</strong> from the filing date (subject to annual renewal fees &amp; working statement Form 27).</p>
+                    </div>
+                    <div class="bg-[#092947] text-white rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-blue-300">Official Guidance</span>
+                            <h3 class="text-sm font-black mt-1">Need Fee Reimbursement?</h3>
+                            <p class="text-xs text-blue-100 leading-relaxed mt-1">MoE&rsquo;s <strong>KAPILA</strong> scheme supports IP literacy &amp; filing fee reimbursement for eligible Higher Education Institutions.</p>
+                        </div>
+                        <div class="flex flex-col gap-1.5 text-xs font-bold">
+                            <a href="https://ipindia.gov.in/page-content/filing-process-1" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">IP India Filing Process ↗</a>
+                            <a href="https://kapila.mic.gov.in/" target="_blank" rel="noopener noreferrer" class="text-blue-200 hover:underline">KAPILA Portal ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicative Official E-Filing Fee Comparison -->
+                <div class="iic-table-wrap">
+                    <table class="iic-table">
+                        <thead>
+                            <tr>
+                                <th>Filing Stage (E-Filing, Patents Rules)</th>
+                                <th>Form</th>
+                                <th>Natural Person / Startup / Educational Institution</th>
+                                <th>Other Entity (Large)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold text-[#002147]">Patent Application Filing (up to 30 pages, 10 claims)</td>
+                                <td>Form 1 / 2</td>
+                                <td class="font-bold text-emerald-700">₹1,600</td>
+                                <td>₹8,000</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold text-[#002147]">Request for Examination (Standard)</td>
+                                <td>Form 18</td>
+                                <td class="font-bold text-emerald-700">₹4,000</td>
+                                <td>₹20,000</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold text-[#002147]">Expedited Examination (Eligible Applicants)</td>
+                                <td>Form 18A</td>
+                                <td class="font-bold text-emerald-700">₹8,000</td>
+                                <td>₹60,000</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold text-[#002147]">Claiming Concession Status</td>
+                                <td>Form 28</td>
+                                <td colspan="2" class="text-slate-600">Mandatory supporting proof for DPIIT Startup, Small Entity, or Recognized Educational Institution.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] text-slate-500">Indicative official e-filing fees per IP India First Schedule; always confirm the latest schedule on <a href="https://ipindia.gov.in/patents-before-you-apply-forms-official-fees" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">ipindia.gov.in</a> before filing.</p>
+            </div>
+        </section>
+
+        <!-- Interactive TRL (1-9) Self-Check Tool -->
+        <section id="trl-tool" class="py-12 md:py-14 px-4 bg-white border-b border-slate-200">
+            <div class="max-w-5xl mx-auto space-y-5">
+                <div class="text-center">
+                    <span class="text-blue-600 font-black uppercase tracking-[0.25em] text-[10px]">Interactive Readiness Tool</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-[#002147] uppercase tracking-tight mt-1">Where Is Your Idea? (TRL 1–9 Checker)</h2>
+                    <p class="text-slate-600 text-sm mt-1">Select a Technology Readiness Level to see what evidence to build next and which grant fits best.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Select TRL level 1 to 9" id="trl-buttons"></div>
+                <div id="trl-detail" class="bg-slate-50 border border-slate-200 border-l-4 border-l-blue-600 rounded-2xl p-6 shadow-sm" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Idea Submission / Pre-Incubation Form -->
+        <section id="submit-idea" class="py-12 md:py-16 px-4 bg-slate-50">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden grid lg:grid-cols-12">
+                    <div class="lg:col-span-5 bg-[#092947] text-white p-7 md:p-9 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <span class="text-blue-300 text-[10px] font-black uppercase tracking-[0.25em]">IIC Repository</span>
+                            <h2 class="text-2xl md:text-3xl font-black uppercase tracking-tight">Pitch Your Civil Innovation</h2>
+                            <p class="text-blue-100 text-sm leading-relaxed font-light">
+                                Have a green concrete mix, smart sensor, flood-resilient design, low-cost housing concept, or software tool? Submit your brief for faculty mentoring, YUKTI listing, and SIH / grant shortlisting.
+                            </p>
+                        </div>
+                        <div class="space-y-2.5 text-xs text-blue-100 border-t border-white/15 pt-4">
+                            <p><strong class="text-white">Faculty Desk:</strong> civil.usman@petengg.ac.in</p>
+                            <p><strong class="text-white">Department:</strong> peteccivil@petengg.ac.in</p>
+                            <a href="https://yukti.mic.gov.in/login/SUMyMDIyMTg3MDQ=" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-amber-300 font-bold hover:underline">Also submit on YUKTI Portal ↗</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-7 md:p-9">
+                        <form id="idea-form" class="space-y-4" novalidate>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="id-name" class="block text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1">Team Lead Name *</label>
+                                    <input id="id-name" type="text" required placeholder="Your name" class="iic-input">
+                                </div>
+                                <div>
+                                    <label for="id-year" class="block text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1">Year / Register No.</label>
+                                    <input id="id-year" type="text" placeholder="e.g., III Year · 9632..." class="iic-input">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="id-domain" class="block text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1">Domain</label>
+                                    <select id="id-domain" class="iic-input">
+                                        <option>Green Concrete / Materials</option>
+                                        <option>Structural &amp; Seismic Safety</option>
+                                        <option>Water, Wastewater &amp; Floods</option>
+                                        <option>Smart Roads &amp; Transport</option>
+                                        <option>BIM / GIS / AI in Civil</option>
+                                        <option>Low-Cost Housing &amp; Sustainability</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="id-trl" class="block text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1">Current Stage (TRL)</label>
+                                    <select id="id-trl" class="iic-input">
+                                        <option>TRL 1–2 (Concept / Idea)</option>
+                                        <option>TRL 3–4 (Lab Proof of Concept)</option>
+                                        <option>TRL 5–6 (Working Prototype)</option>
+                                        <option>TRL 7–9 (Field Trial / Market Ready)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="id-title" class="block text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1">Idea Title *</label>
+                                <input id="id-title" type="text" required placeholder="Concise title of your innovation" class="iic-input">
+                            </div>
+                            <div>
+                                <label for="id-desc" class="block text-[10px] font-black uppercase tracking-wider text-slate-600 mb-1">Problem &amp; Proposed Solution *</label>
+                                <textarea id="id-desc" rows="3" required placeholder="What real-world problem does it solve and what makes your approach novel?" class="iic-input"></textarea>
+                            </div>
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                <button type="submit" class="flex-1 min-w-[180px] bg-[#092947] hover:bg-blue-700 text-white py-3 px-6 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md">Send Idea Email</button>
+                                <button type="button" id="id-copy" class="border border-slate-300 text-[#092947] hover:bg-slate-100 py-3 px-5 rounded-xl text-xs font-black uppercase tracking-widest transition">Copy Pitch</button>
+                            </div>
+                            <p id="id-status" class="text-xs font-semibold" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-500 py-12 px-4 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left">
-                <p class="text-white font-black uppercase tracking-widest text-[10px]">Institution's Innovation Council</p>
-                <p class="text-[9px] uppercase mt-1">PET Engineering College - Civil Department</p>
+    <footer class="bg-slate-900 text-slate-400 py-10 px-4 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <div>
+                <p class="text-white font-black uppercase tracking-widest text-[11px]">Institution&rsquo;s Innovation Council</p>
+                <p class="text-slate-400 mt-0.5">PET Engineering College — Department of Civil Engineering</p>
             </div>
-            <div class="flex gap-4">
-                <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition"><i data-lucide="linkedin" class="w-4 h-4 text-white"></i></a>
-                <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-blue-600 transition"><i data-lucide="twitter" class="w-4 h-4 text-white"></i></a>
+            <div class="flex flex-wrap gap-4">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="bvisor.html" class="hover:text-white">Bvisor</a>
+                <a href="labs.html" class="hover:text-white">Labs</a>
+                <a href="student_portal.html" class="hover:text-white">Student Portal</a>
+                <a href="contact.html" class="hover:text-white">Contact</a>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto text-center mt-12 text-[9px] uppercase tracking-[0.4em] font-black">
+        <div class="max-w-7xl mx-auto text-center mt-8 pt-6 border-t border-slate-800 text-[10px] uppercase tracking-[0.25em] font-black text-slate-500">
             &copy; 2026 Department of Civil Engineering | PET Engineering College
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
+    (() => {
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        // Tap / keyboard flip support for Ambassador cards
+        document.querySelectorAll('.card-container').forEach(card => {
+            card.addEventListener('click', e => {
+                if (e.target.closest('a')) return;
+                card.classList.toggle('is-flipped');
+            });
+            card.addEventListener('keydown', e => {
+                if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) {
+                    e.preventDefault();
+                    card.classList.toggle('is-flipped');
+                }
+            });
+        });
+
+        // Verified Grants, Hackathons & Innovation Portals
+        const opportunities = [
+            {
+                cat: 'Hackathons',
+                tag: 'National · MoE / AICTE',
+                title: 'Smart India Hackathon (SIH)',
+                desc: 'India’s largest software & hardware student hackathon tackling ministry and industry problem statements including Smart Automation, Disaster Mgmt, Clean Tech & Mobility.',
+                url: 'https://www.sih.gov.in/'
+            },
+            {
+                cat: 'Hackathons',
+                tag: 'National · Ministry of MSME',
+                title: 'MSME Idea Hackathon',
+                desc: 'Annual theme-based idea challenge awarding prototype/incubation funding via approved Host Institutes for sustainable and tech-enabled engineering solutions.',
+                url: 'https://innovative.msme.gov.in/'
+            },
+            {
+                cat: 'Incubation',
+                tag: 'MoE Innovation Cell',
+                title: 'YUKTI National Innovation Repository',
+                desc: 'Deposit and showcase your civil engineering ideas, prototypes, and startups to get evaluated for national mentorship and funding calls.',
+                url: 'https://yukti.mic.gov.in/login/SUMyMDIyMTg3MDQ='
+            },
+            {
+                cat: 'Incubation',
+                tag: 'MoE / AICTE Network',
+                title: 'IIC Incubators Directory',
+                desc: 'Locate recognized higher-education incubators and pre-incubation centres across India to validate and pilot your innovation.',
+                url: 'https://iic.mic.gov.in/incubators'
+            },
+            {
+                cat: 'Grants',
+                tag: 'DST · Govt. of India',
+                title: 'DST NIDHI-PRAYAS 2.0',
+                desc: 'Converts promising science & engineering ideas into working physical prototypes (PoC) with funding support via PRAYAS Centres (up to ₹10–20 Lakhs per guidelines).',
+                url: 'https://nidhi.dst.gov.in/schemes-programmes/nidhiprayas/'
+            },
+            {
+                cat: 'Grants',
+                tag: 'DST · Central Portal',
+                title: 'DST Schemes & Services',
+                desc: 'Department of Science & Technology grants covering R&D calls, National Geospatial Programme (GIS/remote sensing), fellowships, and instrumentation.',
+                url: 'https://www.dst.gov.in/offerings'
+            },
+            {
+                cat: 'R&D / Water',
+                tag: 'DST · Shared Labs',
+                title: 'DST SATHI Centres',
+                desc: 'Sophisticated Analytical & Technical Help Institutes providing shared material testing, rapid prototyping, and advanced characterization infrastructure for academia & startups.',
+                url: 'https://www.dst.gov.in/offerings/schemes-and-services/details/sathi-sophisticated-analytical-technical-help-institutes-MjM2kjMtQWa'
+            },
+            {
+                cat: 'Grants',
+                tag: 'Tamil Nadu · TNSCST',
+                title: 'TNSCST Student Projects Scheme',
+                desc: 'State Council grant supporting final-year engineering students in Tamil Nadu (up to ₹10,000 per project) for socially relevant dissertation & prototype work.',
+                url: 'https://tanscst.tn.gov.in/'
+            },
+            {
+                cat: 'Incubation',
+                tag: 'Tamil Nadu · TANSEED',
+                title: 'StartupTN & TANSEED',
+                desc: 'Tamil Nadu’s state startup nodal agency offering TANSEED seed grants, mentorship, market access, and regional hub support for student founders.',
+                url: 'https://startuptn.in/'
+            },
+            {
+                cat: 'Incubation',
+                tag: 'DPIIT · Govt. of India',
+                title: 'Startup India & Seed Fund (SISFS)',
+                desc: 'DPIIT startup recognition, tax exemptions, patent fee rebates, MAARG mentorship, and early-stage proof-of-concept / market-entry funding.',
+                url: 'https://seedfund.startupindia.gov.in/'
+            },
+            {
+                cat: 'Incubation',
+                tag: 'NITI Aayog',
+                title: 'Atal Innovation Mission (AIM)',
+                desc: 'Supports Atal Incubation Centres (including AIC Anna University) with labs, seed support, and industry mentorship for deep-tech & civic startups.',
+                url: 'https://aim.gov.in/'
+            },
+            {
+                cat: 'Patents',
+                tag: 'Official · IP India',
+                title: 'IP India Patent Portal',
+                desc: 'Official Office of the Controller General of Patents, Designs & Trade Marks — e-filing, basics of patents, prior-art search, and Fee Schedule.',
+                url: 'https://ipindia.gov.in/'
+            },
+            {
+                cat: 'Patents',
+                tag: 'MoE / AICTE Scheme',
+                title: 'KAPILA Patent Literacy & Funding',
+                desc: 'Kalam Program for IP Literacy and Awareness offering patent filing literacy and reimbursement support for eligible Higher Education Institutions.',
+                url: 'https://kapila.mic.gov.in/'
+            },
+            {
+                cat: 'R&D / Water',
+                tag: 'Water & Civic Model',
+                title: 'Jal Sathi (Urban Water Delivery)',
+                desc: 'Reference case study of community-led last-mile water quality testing, digital metering & 24×7 piped water governance (WATCO / PHEO, Odisha).',
+                url: 'https://jalsathi.in/'
+            }
+        ];
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const oppGrid = document.getElementById('opp-grid');
+        const oppSearch = document.getElementById('opp-search');
+        const oppChips = document.querySelectorAll('[data-opp]');
+        let activeOppCat = 'All';
+
+        function renderOpps() {
+            const q = oppSearch.value.trim().toLowerCase();
+            const filtered = opportunities.filter(o => {
+                const matchCat = activeOppCat === 'All' || o.cat === activeOppCat;
+                const matchQ = !q || `${o.title} ${o.cat} ${o.tag} ${o.desc}`.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+            if (!filtered.length) {
+                oppGrid.innerHTML = `<p class="text-sm text-slate-600 col-span-full py-6 text-center">No schemes match &ldquo;${esc(oppSearch.value)}&rdquo;.</p>`;
+                return;
+            }
+            oppGrid.innerHTML = filtered.map(o => `
+                <article class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-blue-400 hover:shadow-md transition">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                            <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">${esc(o.cat)}</span>
+                            <span class="text-[10px] font-semibold text-slate-500">${esc(o.tag)}</span>
+                        </div>
+                        <h3 class="text-sm font-black text-[#002147]">${esc(o.title)}</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${esc(o.desc)}</p>
+                    </div>
+                    <a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1">Visit Official Portal ↗</a>
+                </article>`).join('');
+        }
+        oppChips.forEach(chip => chip.addEventListener('click', () => {
+            activeOppCat = chip.dataset.opp;
+            oppChips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+            renderOpps();
+        }));
+        oppSearch.addEventListener('input', renderOpps);
+        renderOpps();
+
+        // Interactive TRL 1-9 Checker
+        const trlData = [
+            [1, 'Basic Principles Observed', 'You spotted a civil engineering problem and identified scientific/material principles behind it.', 'Write a 1-page problem statement & literature notes.', 'YUKTI Idea Submission · Internal Ideation'],
+            [2, 'Technology Concept Formulated', 'You have a clear conceptual design (sketch, CAD block, or concrete mix hypothesis).', 'Prepare block diagrams, preliminary IS code check & pitch deck.', 'Smart India Hackathon · YUKTI'],
+            [3, 'Experimental Proof of Concept', 'Initial calculations or small lab trials confirm the concept can work (e.g., trial mortar cube or sensor bench test).', 'Document raw lab results, control comparison & cost estimate.', 'TNSCST Student Projects · MSME Idea Hackathon'],
+            [4, 'Lab-Validated Component', 'Core module validated in department labs (e.g., 28-day concrete strength, soil shear test, EPANET/STAAD model).', 'Compare vs. IS standards; consider Provisional Patent (Form 2) before publishing!', 'IP India (Provisional) · KAPILA · NIDHI-PRAYAS'],
+            [5, 'Simulated / Relevant Environment', 'Integrated sub-system tested under realistic loads, weather, or scale-model conditions (like campus testbed).', 'Safety check, durability data & stakeholder feedback.', 'DST NIDHI-PRAYAS 2.0 · DST SATHI Testing'],
+            [6, 'Prototype Demonstrated', 'Full working prototype demonstrated in a relevant site or field setting.', 'Prepare Complete Patent Spec, BOM & pilot partner letter.', 'NIDHI-PRAYAS 2.0 · AIC Incubation'],
+            [7, 'Field-Operational Pilot', 'Near-final system running in real construction/municipal conditions (e.g., live road patch, STP bypass, campus installation).', 'Validate reliability, O&M cost & code compliance.', 'StartupTN TANSEED · Startup India (SISFS)'],
+            [8, 'System Complete & Qualified', 'Tested and certified to applicable BIS/IRC/safety codes for commercial use.', 'Finalize manufacturing/consultancy partner & quality SOPs.', 'Startup India (SISFS) · Angel / Industry Pilots'],
+            [9, 'Proven in Full Deployment', 'Commercially deployed and scaled across real projects.', 'Focus on sales, IP licensing & continuous improvement.', 'Bvisor / Commercial Scaling · Global Markets']
+        ];
+        const trlBtns = document.getElementById('trl-buttons');
+        const trlDetail = document.getElementById('trl-detail');
+        function renderTrl(level) {
+            const [num, title, desc, next, funding] = trlData[level - 1];
+            trlBtns.querySelectorAll('.trl-btn').forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === num)));
+            trlDetail.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-lg font-black text-[#002147]">TRL ${num} — ${esc(title)}</h3>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase tracking-wider">Stage ${num <= 3 ? 'Early Ideation' : num <= 6 ? 'Prototype & IP' : 'Pilot & Scale'}</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed mb-4">${esc(desc)}</p>
+                <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5"><strong class="text-[#002147] block uppercase text-[10px] tracking-wider mb-1">Next Deliverable</strong><span class="text-slate-600">${esc(next)}</span></div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3.5"><strong class="text-[#002147] block uppercase text-[10px] tracking-wider mb-1">Best-Fit Portals / Grants</strong><span class="text-blue-700 font-semibold">${esc(funding)}</span></div>
+                </div>`;
+        }
+        trlBtns.innerHTML = trlData.map(([n]) => `<button type="button" class="trl-btn" data-trl="${n}" aria-pressed="${n === 3}">TRL ${n}</button>`).join('');
+        trlBtns.querySelectorAll('.trl-btn').forEach(b => b.addEventListener('click', () => renderTrl(Number(b.dataset.trl))));
+        renderTrl(3);
+
+        // Working Idea Pitch Form (mailto + copy)
+        const form = document.getElementById('idea-form');
+        const status = document.getElementById('id-status');
+        function buildPitch() {
+            const name = document.getElementById('id-name').value.trim();
+            const year = document.getElementById('id-year').value.trim();
+            const domain = document.getElementById('id-domain').value;
+            const trl = document.getElementById('id-trl').value;
+            const title = document.getElementById('id-title').value.trim();
+            const desc = document.getElementById('id-desc').value.trim();
+            if (!name || !title || !desc) {
+                return { error: 'Please fill in Team Lead Name, Idea Title, and Problem & Solution.' };
+            }
+            const subject = `[IIC Idea Pitch] ${title} — ${name}`;
+            const body = [
+                'Hello IIC Civil Coordinator,',
+                '',
+                `Team Lead: ${name}`,
+                year ? `Year / Register No.: ${year}` : null,
+                `Domain: ${domain}`,
+                `Current Stage: ${trl}`,
+                `Idea Title: ${title}`,
+                '',
+                'Problem & Proposed Solution:',
+                desc
+            ].filter(line => line !== null).join('\n');
+            return { to: 'civil.usman@petengg.ac.in', cc: 'peteccivil@petengg.ac.in', subject, body };
+        }
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const res = buildPitch();
+            if (res.error) {
+                status.className = 'text-xs font-semibold text-red-700';
+                status.textContent = res.error;
+                return;
+            }
+            status.className = 'text-xs font-semibold text-blue-700';
+            status.textContent = `Opening your email app addressed to ${res.to}…`;
+            window.location.href = `mailto:${encodeURIComponent(res.to)}?cc=${encodeURIComponent(res.cc)}&subject=${encodeURIComponent(res.subject)}&body=${encodeURIComponent(res.body)}`;
+        });
+        document.getElementById('id-copy').addEventListener('click', async () => {
+            const res = buildPitch();
+            if (res.error) {
+                status.className = 'text-xs font-semibold text-red-700';
+                status.textContent = res.error;
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(`To: ${res.to}\nCc: ${res.cc}\nSubject: ${res.subject}\n\n${res.body}`);
+                status.className = 'text-xs font-semibold text-emerald-700';
+                status.textContent = `Pitch copied to clipboard for ${res.to}.`;
+            } catch {
+                status.className = 'text-xs font-semibold text-amber-700';
+                status.textContent = `Clipboard unavailable. Please email ${res.to} directly.`;
+            }
+        });
+    })();
     </script>
 </body>
 </html>
